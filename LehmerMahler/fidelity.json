@@ -2,17 +2,11 @@
   "schema_version": 2,
   "target": "LehmerMahler",
   "spec_module": "Challenge",
-  "source_doc": "sources/claims.md",
   "sources_sha256": "6f87a229325be9affa6149338983e08cd70ae230dbfba78acfd5db464b8f39b4",
-  "packet_sha256": "12447b2bd678e163fa111810cf3f1a8abf7c60731e1a8f92f4128c86531c36ab",
-  "first_reading_sha256": "9f390c1eb1a6d19424681b8511bdefa2c5cb64d4ed723f103f4b1dc7977a66d8",
-  "backtranslation_sha256": "aab7b527b34dbef12dc5bf068f3e5683f2db8f80dc70db4acdcca787cfef8387",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "9f390c1eb1a6d19424681b8511bdefa2c5cb64d4ed723f103f4b1dc7977a66d8",
-      "backtranslation_sha256": "aab7b527b34dbef12dc5bf068f3e5683f2db8f80dc70db4acdcca787cfef8387"
+      "blocking_reds": 0
     }
   ],
   "scope": "60 compared theorems across 10 structural families: 22 main and 38 supporting, 54 unconditional and 6 conditional on SmythHypothesis. The surface has 37 pure-term public definitions. Verify.lean checks 244 declarations in a package of 10 Lean files and 9,731 lines. Sanity.lean has 115 public theorems and 5 private helpers, totaling 120 source declarations. The 116 kernel entries comprise the 115 public theorems plus LehmerMahler.lehmerPoly.eq_1. There are 43 witnesses for binder-bearing theorems, 17 zero-binder statements and 72 affirmative/negative tests across the 36 definitions other than the closed Prop.",
@@ -44,8 +38,7 @@
       "lean_statement_sha256": "731316657d79285ae91dd24ab170ef1ccb6def28a4f25a0c2bcfeafff82f2195",
       "nonvacuous_witness": "LehmerMahler.Sanity.log_mahlerMeasure_eq_circleAverage_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The average is over the complex unit circle, with real logarithm and a nonzero integer polynomial."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C02",
@@ -56,8 +49,7 @@
       "lean_statement_sha256": "98a5fef9c1ac40b73a92a851d975548e86cde5bdf1132994cb48bbb667c69b60",
       "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasureC_expand_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Expansion by a positive natural exponent preserves the complex root-product measure."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C03",
@@ -68,8 +60,7 @@
       "lean_statement_sha256": "fc871ca1bbe786d12b24e026a70d6051f434cbd01d60bdead4f5d97bb2ac773b",
       "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasure_expand_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The integer version uses complex algebraic roots and also requires g ≥ 1."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C04",
@@ -80,8 +71,7 @@
       "lean_statement_sha256": "3939a85047e67b9734b7785b36f14ce66153296f54b6f95ebbe33b62d956fe58",
       "nonvacuous_witness": "LehmerMahler.Sanity.recipPoly_eq_constCoeff_mul_of_mahler_eq_one_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Monicity, nonzero constant term and measure one give the exact scalar P(0) in the reversal."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C05",
@@ -92,8 +82,7 @@
       "lean_statement_sha256": "39abb646b9a535142e2be378bb45c93a2e0f73ac67903088ccd0afc1be2ec89e",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "A single real cubic root satisfies both strict brackets and equals θ₀."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C06",
@@ -104,8 +93,7 @@
       "lean_statement_sha256": "b0c013f5d5ec4e6757528f9d525e550721aaba9f82f2e33e0236951ae60478db",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Evaluation is rational, with the negative numerator and denominator 10³⁰."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C07",
@@ -116,8 +104,7 @@
       "lean_statement_sha256": "10fc83a32ebbae46b4f5b90e1f45a3d9c78cb485e08c17ee20cba3164f93f58f",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Four indexed interior roots enter the factorization with multiplicity. The strict exterior bracket and Ω₀ > 1 accompany the inverse identity."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C08",
@@ -128,8 +115,7 @@
       "lean_statement_sha256": "5dd04287c82c1f93f615db19c34568a42907358f976955a145b2dd3279f8a2da",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The strict lower endpoint is 1176280/1000000."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C09",
@@ -140,8 +126,7 @@
       "lean_statement_sha256": "1dca04a52a3410991c1ea4482ceb56bc00cbcb352345fa3e95bf6dba2c7c82f8",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The strict upper endpoint is 1176281/1000000."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C10",
@@ -152,8 +137,7 @@
       "lean_statement_sha256": "20d3eb2303f81b343efe9710888ba05d0477a8fae4cafd228f10e551030afafd",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The real cutoff 6/5 lies strictly above Ω₀."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C11",
@@ -164,8 +148,7 @@
       "lean_statement_sha256": "0ed0d642983012cc8288df90c81f3dc86663be128c3eef0d69fff46357c2b621",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The same cutoff lies strictly below θ₀."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C12",
@@ -176,8 +159,7 @@
       "lean_statement_sha256": "e48d8872d4ade9da5c5db2795810651c9a5c3d8721aa5f965f0c019160f2a451",
       "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasure_monomial_barrier_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The polynomial is a nonzero integer constant. The lower alternative includes equality at two."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C13",
@@ -188,8 +170,7 @@
       "lean_statement_sha256": "871e81aca1944b6389d4a4479906c653cc959e28c932653c11b0ae3089d2f1ed",
       "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasure_binomial_barrier_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both coefficients are nonzero and the natural exponent is positive."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C14",
@@ -200,8 +181,7 @@
       "lean_statement_sha256": "52ac1d3d3fc27f5826b642462048894fc587dad6c77aab65a788c8b1a7bc2093",
       "nonvacuous_witness": "LehmerMahler.Sanity.trinomial_unit_dichotomy_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Two centered quadratic substitutions distinguish endpoint signs. In the third case the unit-circle condition concerns nonzero roots of the nonzero difference polynomial."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C15",
@@ -212,8 +192,7 @@
       "lean_statement_sha256": "b4b2a76f937cbda5c66c4ea5da5d096e4421487cbff3f41d3e31d91ceb7fba72",
       "nonvacuous_witness": "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Smyth gives the disjunction for arbitrary nonzero leading, middle and constant coefficients with 0 < a < d."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C16",
@@ -224,8 +203,7 @@
       "lean_statement_sha256": "cd6cc3b4c9f454a5b203daaa5004c902335b940497844a239bc5e3041103968a",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both the Φ₃ factorization and attainment of θ₀ are present."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C17",
@@ -236,8 +214,7 @@
       "lean_statement_sha256": "2e0ea10c6ae765d6bba068375db502e9a4cab877de947066551e8b14970efa76",
       "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_diff_factorization_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The identity allows c₁ = 0. The strict order of exponents protects both differences."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C18",
@@ -248,8 +225,7 @@
       "lean_statement_sha256": "42bc61ad907448c3be6c3c4eaa7ac6dc0e9e9a87afa8b55e6cda1f0c358b69a2",
       "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_diff_eq_zero_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The equivalence uses c₁ ≠ 0 and requires both exponent symmetry and matching signs."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C19",
@@ -260,8 +236,7 @@
       "lean_statement_sha256": "8a30868b8aae471f63b8bbeb644a4f23c5b4205edb2c57385e91556cf95df9fd",
       "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_height1_selfRecip_factor_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The unit signs and a+b=d give the two displayed binomials and measure one."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C20",
@@ -272,8 +247,7 @@
       "lean_statement_sha256": "fa109d5d94ac3f102f1a647e0d24afb34a236201bd33e280ba3bd302dfe96690",
       "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The joint symmetry condition is negated. Under Smyth both the strict lower bound at one and the weak bound at θ₀ hold."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C21",
@@ -284,8 +258,7 @@
       "lean_statement_sha256": "b5b27583c2621ad1995ced4e27001c26ba9d2a6582f9cc5394a0651c7a9e60bb",
       "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_height1_barrier_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The three coefficients square to one. The Smyth-conditional alternative permits equality at θ₀."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C22",
@@ -296,8 +269,7 @@
       "lean_statement_sha256": "02573848bf6b74d15d61dee000b1b26dacb4d52b48d1d258f6c41a9fd66dd390",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The two fixed polynomials have their respective Φ₁ and Φ₂Φ₄ factorizations and both measures equal θ₀."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C23",
@@ -308,8 +280,7 @@
       "lean_statement_sha256": "3fcbf6ed50f8beb07a423b27917815e984c17f6a65f291038a9e977ac26499ee",
       "nonvacuous_witness": "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Smyth and the strict upper bound give the reversal σP for either unit constant term."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C24",
@@ -320,8 +291,7 @@
       "lean_statement_sha256": "28b8fb0167ced31b2f3c35a4f399afcf63d6d57b1649f8a96be47d5a87a8d076",
       "nonvacuous_witness": "LehmerMahler.Sanity.height1_pentanomial_selfRecip_canonical_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Signed reversal forces d=2b, σ=1, c=2b−a and equal outer interior coefficients, with the stated product-plus-middle-term identity."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C25",
@@ -332,8 +302,7 @@
       "lean_statement_sha256": "3009ba39c71c3f03865c1c8db19051c9d70caf06ae925da8862a4c1554933099",
       "nonvacuous_witness": "LehmerMahler.Sanity.prefilter_eval_four_lower_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both the real bound 47089/625 and the natural bound 75 are strict. The measure cutoff and the even-degree condition agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C26",
@@ -344,8 +313,7 @@
       "lean_statement_sha256": "1d73a1d32728246ada5040c469c2633ac68720ca3483a89f7c221e0be98f00a2",
       "nonvacuous_witness": "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The Smyth-conditional gcd statement allows measure one and tests natural absolute values after integer evaluation."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C27",
@@ -356,8 +324,7 @@
       "lean_statement_sha256": "84e7c322165099909054b697a206912c24446b77893cf3eaee448c685483ea1a",
       "nonvacuous_witness": "LehmerMahler.Sanity.prefilter_gcd_sound_independent_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The lower premise 1<M(P) is additional to C26. The disjunction and the gcd threshold are identical."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C28",
@@ -368,8 +335,7 @@
       "lean_statement_sha256": "4325c94da9c603f6702933f1079bc0aa062eb61b81087a5347b5bce92774be86",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The four cyclotomic factors are Φ₆, Φ₃, Φ₁₀ and Φ₅ respectively. Each support and coefficient condition is included."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C29",
@@ -380,8 +346,7 @@
       "lean_statement_sha256": "869b4d5854a8fbcb6da2839c6f4e60659a94310e2deae3355c992b22fc7a5ed4",
       "nonvacuous_witness": "LehmerMahler.Sanity.trace_eval_two_sub_neg_two_mod_four_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Divisibility by four holds in ℤ for every integer polynomial."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C30",
@@ -392,8 +357,7 @@
       "lean_statement_sha256": "f20b692a25f38fae189b63be35bf710d70c16010e44ef6700dcd4b4bb9a2840a",
       "nonvacuous_witness": "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The sum of the two endpoint values minus twice the central value is divisible by eight in ℤ."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C31",
@@ -404,8 +368,7 @@
       "lean_statement_sha256": "c95b4028e03ab327bacca7a869b7dbf768c63414c82f6d8132366a01f33d37d7",
       "nonvacuous_witness": "LehmerMahler.Sanity.salem_even_gross_mcmullen_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Normalization at even trace degree gives both the sum bound four and product bound three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C32",
@@ -416,8 +379,7 @@
       "lean_statement_sha256": "e73721ddc3a8ac36f3748e7510a304bd5f91ce7505a9baa0948454d5fddc26e1",
       "nonvacuous_witness": "LehmerMahler.Sanity.salem_even_mod8_second_branch_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The two absolute values equal two and Q(0) is nonzero. All five signed, divisibility and size consequences match."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C33",
@@ -428,8 +390,7 @@
       "lean_statement_sha256": "2c7c8064e54edb48e42f2bbe81ac662130a36595cffcdca3554a9be2c496e964",
       "nonvacuous_witness": "LehmerMahler.Sanity.salemPoly_mod8_dichotomy_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The endpoint inequalities are unconditional under normalization. The two complex-norm bounds require both endpoint equalities and P(i) ≠ 0."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C34",
@@ -440,8 +401,7 @@
       "lean_statement_sha256": "51cad3f9579cf1a30e45d54949a359c13226a7b79168d9d3df90a90752cc9eec",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The first named normalized witness has trace evaluations −1, 3 and 1 and attains product three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C35",
@@ -452,8 +412,7 @@
       "lean_statement_sha256": "a45915099a3f53649d8e8bcb66abc131b8c412763df1e595ab25b5d777c9aeae",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The second has evaluations −2, 2 and 4 and attains the weighted product 64."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C36",
@@ -464,8 +423,7 @@
       "lean_statement_sha256": "e09c9dc75d0cd1e61d3442a2b330607aa76794e378ee4ba3e84c9ba53970fef5",
       "nonvacuous_witness": "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_lower_bound_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The bound uses a real square root, a denominator of two, and includes |c|=4 with either unit sign."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C37",
@@ -476,8 +434,7 @@
       "lean_statement_sha256": "04d69ee9a95f5c83507283bdd62e0815d8cec60c89470463cb7a912a63daa315",
       "nonvacuous_witness": "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_ge_two_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The uniform lower bound is weak at two under the same exponent and coefficient restrictions."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C38",
@@ -488,8 +445,7 @@
       "lean_statement_sha256": "73b35ea6d36cbba12e39575fecd316e2efc21164282ba3e6920f757930e85c2d",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "At m=2, a=1 and c=2 both choices of ε give exactly the displayed cyclotomic products and measure one."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C39",
@@ -500,8 +456,7 @@
       "lean_statement_sha256": "3c8f230229921936f23380209dd7760443a86f6069204c12b953377178b88e11",
       "nonvacuous_witness": "LehmerMahler.Sanity.arcsine_jensen_eq_log_mahlerMeasure_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The reciprocal lift uses the natural degree of nonzero Ψ. The real logarithmic integral is normalized by π."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C40",
@@ -512,8 +467,7 @@
       "lean_statement_sha256": "23edbec4dc33068c2c2dd9e89242301ff0c47517e02a54b08444eb5793b1915d",
       "nonvacuous_witness": "LehmerMahler.Sanity.arcsine_jensen_nonneg_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The averaged logarithm is nonnegative, including for nonzero constants."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C41",
@@ -524,8 +478,7 @@
       "lean_statement_sha256": "92defa5631a0a92b9dc5533f78f576d5668500c3374b3725d04b91fa83b8531b",
       "nonvacuous_witness": "LehmerMahler.Sanity.theta_excision_duality_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "One positive margin works for all family members on a common compact measurable set of positive real volume, pointwise free of roots."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C42",
@@ -536,8 +489,7 @@
       "lean_statement_sha256": "7c56e790c8a79a65466970e28adfecf2249504a44bab610445216f87bc41e705",
       "nonvacuous_witness": "LehmerMahler.Sanity.finite_resultant_cone_pos_sup_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The margin is chosen before the weights. The interior point may depend on the weights and avoids every root."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C43",
@@ -548,8 +500,7 @@
       "lean_statement_sha256": "3a90884a764c6cc234dc086b3a0594c69e3caa7ee85d83a5cc55f230f073fe9a",
       "nonvacuous_witness": "LehmerMahler.Sanity.finite_resultant_cone_impossibility_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The common exterior γ and threshold precede m and the weights. Nonvanishing at u holds in the construction and is omitted from the formal conclusion."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C44",
@@ -560,8 +511,7 @@
       "lean_statement_sha256": "d2e910b0bebb14517ef32d6f78e461c5c69c269009ac6c794495a608add64795",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Irreducibility is stated after coefficient extension to ℚ."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C45",
@@ -572,8 +522,7 @@
       "lean_statement_sha256": "c0f54446f86982c1b4058c19e04bbec1a9b7c56319681bd5626ca973e016bf2b",
       "nonvacuous_witness": "LehmerMahler.Sanity.cyclotomicTracePoly_lehmer_resultant_ge_one_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The given five-factor real splitting and γ₁>2 suffice. The result includes nonvanishing at all four indexed roots."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C46",
@@ -584,8 +533,7 @@
       "lean_statement_sha256": "bb555b1755aae7c36b03a0c17d925ff5704d719d9a7dce3a96797133afae1089",
       "nonvacuous_witness": "LehmerMahler.Sanity.universal_d12_continuous_lp_collapse_all_B_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "For each nonempty set of positive orders, γ and all nodes are rational. Positive natural weights sum to 5N, and every order satisfies the product bound."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C47",
@@ -596,8 +544,7 @@
       "lean_statement_sha256": "298d8449b918c2e3e9872043d708feeabe717fc0c322fcab03e3a1dfd7e21f21",
       "nonvacuous_witness": "LehmerMahler.Sanity.universal_d12_lp_bound_all_B_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The rational γ depends on the finite order set. All nonnegative weights on that set and all interval majorants share the same γ and power M⁵."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C48",
@@ -608,8 +555,7 @@
       "lean_statement_sha256": "b98119ec8fa69342b508deda265c2c0ebbb594fc7b1d5a70e9034046eb30d73c",
       "nonvacuous_witness": "LehmerMahler.Sanity.mem_cyclotomicOrdersB8_iff_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The positive order and totient cutoff are jointly equivalent to list membership."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C49",
@@ -620,8 +566,7 @@
       "lean_statement_sha256": "97460cc6afe82f2fa985e70eba38f650197f56c51c1e8c5535c7441a1ff472fd",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The 16 triples have weight sum 60 and positive denominators. Their strict interior bounds use integer cross multiplication."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C50",
@@ -632,8 +577,7 @@
       "lean_statement_sha256": "8500d9e633e8588a8b38fe1fd967f014c32bb173765c4c6d0033917a228e83f5",
       "nonvacuous_witness": "LehmerMahler.Sanity.universalD12Cert_sound_B8_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The fixed exterior point has exponent 12. Interior real evaluations run over the list with natural multiplicities."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C51",
@@ -644,8 +588,7 @@
       "lean_statement_sha256": "bfa74a37df6abd30fc820a99ae66f384cfd87ac43550ef751c2de55bb7ffcfe1",
       "nonvacuous_witness": "LehmerMahler.Sanity.universalD12Cert_lp_collapse_B8_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The arbitrary weights need be nonnegative only on the named finite set. The interval is closed and the final factor is M⁵."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C52",
@@ -656,8 +599,7 @@
       "lean_statement_sha256": "dbb1cc6f8a9479c8174053879a0b3ba172ddcb7f378311198d9d7a3233671331",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both order-specific inequalities use the same real point −41/30 and exponent three."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C53",
@@ -668,8 +610,7 @@
       "lean_statement_sha256": "6174b20a33bde1768d0870cc6024cd454d978d1b82983921b57bdc68f20aedcf",
       "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both weights may be zero. The majorant holds on the closed interval and occurs cubed."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C54",
@@ -680,8 +621,7 @@
       "lean_statement_sha256": "4fb5ae0836743fe281a7b59889ea4b5242336e0c69e2990241a6a9bce00e9136",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Both Lean declarations type 27 as an integer polynomial. All factors and exponents agree with the closed identity."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C55",
@@ -692,8 +632,7 @@
       "lean_statement_sha256": "e4565358e35945936d1491de16cac22111c82861750037cff0304eb5e1429663",
       "nonvacuous_witness": "LehmerMahler.Sanity.deg8_salem_mahlerMeasure_gt_six_fifths_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Normalization at m=4 gives both strict real bounds."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C56",
@@ -704,8 +643,7 @@
       "lean_statement_sha256": "6920efd6b4eba21b2a07a350dec2e8be6a542412795dfc670c332420b6e88666",
       "nonvacuous_witness": "LehmerMahler.Sanity.deg8_barrier_crossing_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The leading-coefficient alternative applies at any degree. Each of the four signed or reflected Salem alternatives is normalized at m=4."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C57",
@@ -716,8 +654,7 @@
       "lean_statement_sha256": "7c4760a733441f86d3b46f15b53fd044038cea4043a5173547df6cb009756757",
       "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB2Deg16_lp_collapse_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The five-order basis, seven nodes, total weight seven, per-order certificate and M⁷ bound agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C58",
@@ -728,8 +665,7 @@
       "lean_statement_sha256": "04e5603a96720d8074536aae1e2dbd89130470921001821778ed16766c8ca7f8",
       "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB4Deg20_lp_collapse_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The nine-order basis, nine nodes, total weight nine, per-order certificate and M⁹ bound agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C59",
@@ -740,8 +676,7 @@
       "lean_statement_sha256": "99f85e535fb7dfa9566f0fcc6495451c96b3c416478edf1743b05b420de6bab3",
       "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB6Deg26_lp_collapse_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The thirteen-order basis, twelve nodes, total weight twelve, per-order certificate and M¹² bound agree."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C60",
@@ -752,8 +687,7 @@
       "lean_statement_sha256": "7e2c06df2eb688710d3d7fdc5c81ef6a543da242cf4bcc3140f10c89c7719241",
       "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB8Deg50_lp_collapse_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "The eighteen-order basis uses 22 nodes of total weight 24. The real majorant occurs to the 24th power."
+      "counts_as_lean": true
     }
   ],
   "footgun_signoffs": [

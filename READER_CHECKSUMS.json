@@ -3,20 +3,28 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "LehmerMahler/fidelity-packet.json",
+      "source_sha256": "abec79b0a9371f6f93d43bdd2dc655461b4256867fe40a310e750965a6690470",
+      "source_lines": 1020,
+      "reader_sha256": "7944492c83f60c516ab18413d2da50fa5f5237cd9c7c297c9c9f48732cd98525",
+      "reader_lines": 1020,
+      "summary": "1 internal workflow field removed"
+    },
+    {
       "path": "LehmerMahler/fidelity.json",
       "source_sha256": "d591fac609cc7ed6e88953561cb66b2d28228d7549b2e34e5951ade78b27aa99",
       "source_lines": 1034,
-      "reader_sha256": "7dfc1a504023b8fc0a41d72e7ef0ee1c4fba1905c37969d38c835bd4c26bb610",
-      "reader_lines": 1026,
-      "summary": "5 internal workflow fields removed"
+      "reader_sha256": "3cdb74adbd7a710b2c379b600ea59008e2c55274f1618883850723ac99ad50f5",
+      "reader_lines": 960,
+      "summary": "12 internal workflow fields removed"
     },
     {
       "path": "LehmerMahler/receipt.json",
       "source_sha256": "116d05d92aba8f6d929c3d8081d9222879237a7907a31880c3dbd7420838bd60",
       "source_lines": 4555,
-      "reader_sha256": "a6d8817c4886015caeae52cce8deaceee85770fedcd03a9b377eba69084ff02f",
-      "reader_lines": 4551,
-      "summary": "4 internal workflow fields removed"
+      "reader_sha256": "46c30fa40b0850de4f450fc3c83a03dcecfcee2aad99276a9a58001bf542077b",
+      "reader_lines": 4547,
+      "summary": "8 internal workflow fields removed"
     },
     {
       "path": "README.md",
@@ -27,11 +35,11 @@
       "summary": "reader checksum note added"
     },
     {
-      "path": "swh-archive.json",
-      "source_sha256": "4bdd65749e096bef1151475eee7c3ba25d7a1d13aa062e699feb3c0c0fa1073e",
-      "source_lines": 8,
-      "reader_sha256": "ae84b250f05b19cbb2ae7defd046b9233811de95de6103de788c7e7f057a6ae4",
-      "reader_lines": 8,
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3",
+      "reader_lines": 117,
       "summary": "1 internal workflow field removed"
     }
   ]

@@ -793,7 +793,6 @@
     "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "cab16e6fd3b1c75dd22c099b7b801163d190b3bd247da10835f2068a6888f009",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3539,7 +3538,6 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "12447b2bd678e163fa111810cf3f1a8abf7c60731e1a8f92f4128c86531c36ab",
     "cited_hypotheses": [
       "LehmerMahler.SmythHypothesis"
     ],
@@ -3567,7 +3565,6 @@
   "target": "LehmerMahler",
   "spec_file": "Challenge.lean",
   "sanity_file": "LehmerMahler/Sanity.lean",
-  "source_doc": "lean/sources/claims.md",
   "source_files": 8,
   "sources_sha256": "6f87a229325be9affa6149338983e08cd70ae230dbfba78acfd5db464b8f39b4",
   "per_file_sha256": {
@@ -4414,8 +4411,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
