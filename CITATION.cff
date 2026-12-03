@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Draft citation metadata for this Lean 4 formalization (planned repository and companion URL; not yet publicly released)."
+title: "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/lehmer-mahler-measure"
+url: "https://mathdiscoveries.org/results/lehmer-mahler-measure"

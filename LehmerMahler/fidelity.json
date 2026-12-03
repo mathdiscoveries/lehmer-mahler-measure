@@ -1,0 +1,1026 @@
+{
+  "schema_version": 2,
+  "target": "LehmerMahler",
+  "spec_module": "Challenge",
+  "source_doc": "sources/claims.md",
+  "sources_sha256": "6f87a229325be9affa6149338983e08cd70ae230dbfba78acfd5db464b8f39b4",
+  "packet_sha256": "12447b2bd678e163fa111810cf3f1a8abf7c60731e1a8f92f4128c86531c36ab",
+  "first_reading_sha256": "9f390c1eb1a6d19424681b8511bdefa2c5cb64d4ed723f103f4b1dc7977a66d8",
+  "backtranslation_sha256": "aab7b527b34dbef12dc5bf068f3e5683f2db8f80dc70db4acdcca787cfef8387",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "9f390c1eb1a6d19424681b8511bdefa2c5cb64d4ed723f103f4b1dc7977a66d8",
+      "backtranslation_sha256": "aab7b527b34dbef12dc5bf068f3e5683f2db8f80dc70db4acdcca787cfef8387"
+    }
+  ],
+  "scope": "60 compared theorems across 10 structural families: 22 main and 38 supporting, 54 unconditional and 6 conditional on SmythHypothesis. The surface has 37 pure-term public definitions. Verify.lean checks 244 declarations in a package of 10 Lean files and 9,731 lines. Sanity.lean has 115 public theorems and 5 private helpers, totaling 120 source declarations. The 116 kernel entries comprise the 115 public theorems plus LehmerMahler.lehmerPoly.eq_1. There are 43 witnesses for binder-bearing theorems, 17 zero-binder statements and 72 affirmative/negative tests across the 36 definitions other than the closed Prop.",
+  "external_hypotheses": [
+    {
+      "name": "LehmerMahler.SmythHypothesis",
+      "declaration": "LehmerMahler.SmythHypothesis",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "C. J. Smyth, On the product of the conjugates outside the unit circle of an algebraic integer, Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1 (doi:10.1112/blms/3.2.169).",
+      "barrier": "Formalizing Smyth (1971) Theorem 1 in Lean 4 + Mathlib v4.35.0 requires complex-analytic power-series and Blaschke-product Parseval/Caratheodory inequalities on the open unit disk absent from Mathlib v4.35.0 (see BARRIERS.md).",
+      "used_by": [
+        "LehmerMahler.trinomial_mahlerMeasure_barrier",
+        "LehmerMahler.quadrinomial_equal_inner_barrier",
+        "LehmerMahler.quadrinomial_height1_barrier",
+        "LehmerMahler.self_inversive_below_theta0",
+        "LehmerMahler.prefilter_gcd_sound",
+        "LehmerMahler.prefilter_gcd_sound_independent"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every nonzero integer polynomial P : Polynomial ℤ, Real.log (mahlerMeasure P) equals the unit-circle average circleAverage (fun z : ℂ => Real.log ‖aeval z P‖) 0 1 on the circle of center 0 and radius 1.",
+      "lean_theorem": "LehmerMahler.log_mahlerMeasure_eq_circleAverage",
+      "lean_statement_sha256": "731316657d79285ae91dd24ab170ef1ccb6def28a4f25a0c2bcfeafff82f2195",
+      "nonvacuous_witness": "LehmerMahler.Sanity.log_mahlerMeasure_eq_circleAverage_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The average is over the complex unit circle, with real logarithm and a nonzero integer polynomial."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every nonzero complex polynomial P : Polynomial ℂ and natural number g ≥ 1, mahlerMeasureC (Polynomial.expand ℂ g P) = mahlerMeasureC P.",
+      "lean_theorem": "LehmerMahler.mahlerMeasureC_expand",
+      "lean_statement_sha256": "98a5fef9c1ac40b73a92a851d975548e86cde5bdf1132994cb48bbb667c69b60",
+      "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasureC_expand_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Expansion by a positive natural exponent preserves the complex root-product measure."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every nonzero integer polynomial P : Polynomial ℤ and natural number g ≥ 1, mahlerMeasure (Polynomial.expand ℤ g P) = mahlerMeasure P.",
+      "lean_theorem": "LehmerMahler.mahlerMeasure_expand",
+      "lean_statement_sha256": "fc871ca1bbe786d12b24e026a70d6051f434cbd01d60bdead4f5d97bb2ac773b",
+      "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasure_expand_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The integer version uses complex algebraic roots and also requires g ≥ 1."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every monic integer polynomial P : Polynomial ℤ with P.coeff 0 ≠ 0 and mahlerMeasure P = 1, we have recipPoly P = C (P.coeff 0) * P.",
+      "lean_theorem": "LehmerMahler.recipPoly_eq_constCoeff_mul_of_mahler_eq_one",
+      "lean_statement_sha256": "3939a85047e67b9734b7785b36f14ce66153296f54b6f95ebbe33b62d956fe58",
+      "nonvacuous_witness": "LehmerMahler.Sanity.recipPoly_eq_constCoeff_mul_of_mahler_eq_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Monicity, nonzero constant term and measure one give the exact scalar P(0) in the reversal."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "There exists a real number r satisfying 1324717 / 1000000 < r, r < 1324718 / 1000000, r ^ 3 - r - 1 = 0, and theta0 = r.",
+      "lean_theorem": "LehmerMahler.plasticPoly_mahlerMeasure_bracket",
+      "lean_statement_sha256": "39abb646b9a535142e2be378bb45c93a2e0f73ac67903088ccd0afc1be2ec89e",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "A single real cubic root satisfies both strict brackets and equals θ₀."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Evaluating lehmerTracePoly at gammaSub = 2026417 / 1000000 in ℚ yields aeval gammaSub lehmerTracePoly = -(37717322096892811638008143 : ℚ) / 10 ^ 30.",
+      "lean_theorem": "LehmerMahler.lehmerTracePoly_eval_gammaSub",
+      "lean_statement_sha256": "b0c013f5d5ec4e6757528f9d525e550721aaba9f82f2e33e0236951ae60478db",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Evaluation is rational, with the negative numerator and denominator 10³⁰."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "There exist real numbers γ₁ and γs : Fin 4 → ℝ such that (gammaSub : ℝ) < γ₁ < (gammaSup : ℝ), -2 < γs i < 2 for all i : Fin 4, lehmerTracePoly.map (Int.castRingHom ℝ) = (X - C γ₁) * ∏ i : Fin 4, (X - C (γs i)), 1 < omega0, and omega0 + omega0⁻¹ = γ₁.",
+      "lean_theorem": "LehmerMahler.lehmerTracePoly_roots_structure",
+      "lean_statement_sha256": "10fc83a32ebbae46b4f5b90e1f45a3d9c78cb485e08c17ee20cba3164f93f58f",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Four indexed interior roots enter the factorization with multiplicity. The strict exterior bracket and Ω₀ > 1 accompany the inverse identity."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Lehmer constant satisfies (1176280 : ℝ) / 1000000 < omega0.",
+      "lean_theorem": "LehmerMahler.omega0_gt_lo",
+      "lean_statement_sha256": "5dd04287c82c1f93f615db19c34568a42907358f976955a145b2dd3279f8a2da",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The strict lower endpoint is 1176280/1000000."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Lehmer constant satisfies omega0 < (1176281 : ℝ) / 1000000.",
+      "lean_theorem": "LehmerMahler.omega0_lt_hi",
+      "lean_statement_sha256": "1dca04a52a3410991c1ea4482ceb56bc00cbcb352345fa3e95bf6dba2c7c82f8",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The strict upper endpoint is 1176281/1000000."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Lehmer constant satisfies omega0 < (6 : ℝ) / 5.",
+      "lean_theorem": "LehmerMahler.omega0_lt_six_fifths",
+      "lean_statement_sha256": "20d3eb2303f81b343efe9710888ba05d0477a8fae4cafd228f10e551030afafd",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The real cutoff 6/5 lies strictly above Ω₀."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The plastic constant satisfies (6 : ℝ) / 5 < theta0.",
+      "lean_theorem": "LehmerMahler.six_fifths_lt_theta0",
+      "lean_statement_sha256": "0ed0d642983012cc8288df90c81f3dc86663be128c3eef0d69fff46357c2b621",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The same cutoff lies strictly below θ₀."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every nonzero integer c, either mahlerMeasure (C c) = 1 or 2 ≤ mahlerMeasure (C c).",
+      "lean_theorem": "LehmerMahler.mahlerMeasure_monomial_barrier",
+      "lean_statement_sha256": "e48d8872d4ade9da5c5db2795810651c9a5c3d8721aa5f965f0c019160f2a451",
+      "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasure_monomial_barrier_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The polynomial is a nonzero integer constant. The lower alternative includes equality at two."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number d ≥ 1 and nonzero integers c₁, c₀, either mahlerMeasure (C c₁ * X ^ d + C c₀) = 1 or 2 ≤ mahlerMeasure (C c₁ * X ^ d + C c₀).",
+      "lean_theorem": "LehmerMahler.mahlerMeasure_binomial_barrier",
+      "lean_statement_sha256": "871e81aca1944b6389d4a4479906c653cc959e28c932653c11b0ae3089d2f1ed",
+      "nonvacuous_witness": "LehmerMahler.Sanity.mahlerMeasure_binomial_barrier_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both coefficients are nonzero and the natural exponent is positive."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers 0 < a < d and integers a_d, c, a_0 with a_d * a_d = 1, a_0 * a_0 = 1, and c ≠ 0, setting P = C a_d * X ^ d + C c * X ^ a + C a_0, one of three cases holds: (1) d = 2 * a, a_0 = a_d, and P = C a_d * Polynomial.expand ℤ a (X ^ 2 + C (a_d * c) * X + 1); (2) d = 2 * a, a_0 = -a_d, and P = C a_d * Polynomial.expand ℤ a (X ^ 2 + C (a_d * c) * X - 1); or (3) d ≠ 2 * a, C a_0 * P - C a_d * recipPoly P = C c * (C a_0 * X ^ a - C a_d * X ^ (d - a)), C a_0 * P - C a_d * recipPoly P ≠ 0, and every nonzero complex root z of C a_0 * P - C a_d * recipPoly P satisfies ‖z‖ = 1.",
+      "lean_theorem": "LehmerMahler.trinomial_unit_dichotomy",
+      "lean_statement_sha256": "52ac1d3d3fc27f5826b642462048894fc587dad6c77aab65a788c8b1a7bc2093",
+      "nonvacuous_witness": "LehmerMahler.Sanity.trinomial_unit_dichotomy_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Two centered quadratic substitutions distinguish endpoint signs. In the third case the unit-circle condition concerns nonzero roots of the nonzero difference polynomial."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SmythHypothesis (Smyth 1971, Theorem 1), for all natural numbers 0 < a < d and nonzero integers a_d, c, a_0, setting P = C a_d * X ^ d + C c * X ^ a + C a_0, either mahlerMeasure P = 1 or theta0 ≤ mahlerMeasure P.",
+      "lean_theorem": "LehmerMahler.trinomial_mahlerMeasure_barrier",
+      "lean_statement_sha256": "b4b2a76f937cbda5c66c4ea5da5d096e4421487cbff3f41d3e31d91ceb7fba72",
+      "nonvacuous_witness": "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Smyth gives the disjunction for arbitrary nonzero leading, middle and constant coefficients with 0 < a < d."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "We have X ^ 5 + X ^ 4 + (1 : Polynomial ℤ) = cyclotomic 3 ℤ * (X ^ 3 - X + 1) and mahlerMeasure (X ^ 5 + X ^ 4 + 1) = theta0.",
+      "lean_theorem": "LehmerMahler.newmanTrinomial_deg5_mahlerMeasure",
+      "lean_statement_sha256": "cd6cc3b4c9f454a5b203daaa5004c902335b940497844a239bc5e3041103968a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both the Φ₃ factorization and attainment of θ₀ are present."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all natural numbers 0 < a < b < d, any integer c₁, and integers σ, η with σ * σ = 1 and η * η = 1, setting P = X ^ d + C (η * c₁) * X ^ b + C c₁ * X ^ a + C σ gives C σ * P - recipPoly P = C c₁ * (C σ * X ^ a - C η * X ^ (d - b)) * (C η * X ^ (b - a) + 1).",
+      "lean_theorem": "LehmerMahler.quadrinomial_diff_factorization",
+      "lean_statement_sha256": "2e0ea10c6ae765d6bba068375db502e9a4cab877de947066551e8b14970efa76",
+      "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_diff_factorization_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The identity allows c₁ = 0. The strict order of exponents protects both differences."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers 0 < a < b < d and integers c₁, σ, η with c₁ ≠ 0, σ * σ = 1, and η * η = 1, setting P = X ^ d + C (η * c₁) * X ^ b + C c₁ * X ^ a + C σ, we have C σ * P = recipPoly P if and only if a + b = d and σ = η.",
+      "lean_theorem": "LehmerMahler.quadrinomial_diff_eq_zero_iff",
+      "lean_statement_sha256": "42bc61ad907448c3be6c3c4eaa7ac6dc0e9e9a87afa8b55e6cda1f0c358b69a2",
+      "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_diff_eq_zero_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The equivalence uses c₁ ≠ 0 and requires both exponent symmetry and matching signs."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers 0 < a < b < d with a + b = d and integers c₁, σ with c₁ * c₁ = 1 and σ * σ = 1, setting P = X ^ d + C (σ * c₁) * X ^ b + C c₁ * X ^ a + C σ gives P = (X ^ (d - a) + C c₁) * (X ^ a + C (σ * c₁)) and mahlerMeasure P = 1.",
+      "lean_theorem": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
+      "lean_statement_sha256": "8a30868b8aae471f63b8bbeb644a4f23c5b4205edb2c57385e91556cf95df9fd",
+      "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_height1_selfRecip_factor_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The unit signs and a+b=d give the two displayed binomials and measure one."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SmythHypothesis (Smyth 1971, Theorem 1), for all natural numbers 0 < a < b < d and integers c₁, σ, η with c₁ ≠ 0, σ * σ = 1, η * η = 1, and ¬(a + b = d ∧ σ = η), setting P = X ^ d + C (η * c₁) * X ^ b + C c₁ * X ^ a + C σ gives 1 < mahlerMeasure P and theta0 ≤ mahlerMeasure P.",
+      "lean_theorem": "LehmerMahler.quadrinomial_equal_inner_barrier",
+      "lean_statement_sha256": "fa109d5d94ac3f102f1a647e0d24afb34a236201bd33e280ba3bd302dfe96690",
+      "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The joint symmetry condition is negated. Under Smyth both the strict lower bound at one and the weak bound at θ₀ hold."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SmythHypothesis (Smyth 1971, Theorem 1), for all natural numbers 0 < a < b < d and integers c₂, c₁, σ with c₂ * c₂ = 1, c₁ * c₁ = 1, and σ * σ = 1, setting P = X ^ d + C c₂ * X ^ b + C c₁ * X ^ a + C σ, either mahlerMeasure P = 1 or theta0 ≤ mahlerMeasure P.",
+      "lean_theorem": "LehmerMahler.quadrinomial_height1_barrier",
+      "lean_statement_sha256": "b5b27583c2621ad1995ced4e27001c26ba9d2a6582f9cc5394a0651c7a9e60bb",
+      "nonvacuous_witness": "LehmerMahler.Sanity.quadrinomial_height1_barrier_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The three coefficients square to one. The Smyth-conditional alternative permits equality at θ₀."
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Both X ^ 4 - X ^ 2 - X + (1 : Polynomial ℤ) = cyclotomic 1 ℤ * (X ^ 3 + X ^ 2 - 1) with mahlerMeasure (X ^ 4 - X ^ 2 - X + 1) = theta0 and X ^ 6 + X ^ 5 + X ^ 3 + (1 : Polynomial ℤ) = cyclotomic 2 ℤ * cyclotomic 4 ℤ * (X ^ 3 - X + 1) with mahlerMeasure (X ^ 6 + X ^ 5 + X ^ 3 + 1) = theta0 hold.",
+      "lean_theorem": "LehmerMahler.quadrinomial_theta0_witnesses",
+      "lean_statement_sha256": "02573848bf6b74d15d61dee000b1b26dacb4d52b48d1d258f6c41a9fd66dd390",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The two fixed polynomials have their respective Φ₁ and Φ₂Φ₄ factorizations and both measures equal θ₀."
+    },
+    {
+      "claim_id": "C23",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SmythHypothesis (Smyth 1971, Theorem 1), for every monic integer polynomial P : Polynomial ℤ and σ ∈ {1, -1} with P.coeff 0 = σ and mahlerMeasure P < theta0, we have recipPoly P = C σ * P.",
+      "lean_theorem": "LehmerMahler.self_inversive_below_theta0",
+      "lean_statement_sha256": "3fcbf6ed50f8beb07a423b27917815e984c17f6a65f291038a9e977ac26499ee",
+      "nonvacuous_witness": "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Smyth and the strict upper bound give the reversal σP for either unit constant term."
+    },
+    {
+      "claim_id": "C24",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers 0 < a < b < c < d and integers c₁, c₂, c₃, σ with c₁ * c₁ = 1, c₂ * c₂ = 1, c₃ * c₃ = 1, and σ * σ = 1, if recipPoly (X ^ d + C c₃ * X ^ c + C c₂ * X ^ b + C c₁ * X ^ a + C σ) = C σ * (X ^ d + C c₃ * X ^ c + C c₂ * X ^ b + C c₁ * X ^ a + C σ), then d = 2 * b, σ = 1, c = 2 * b - a, c₃ = c₁, and X ^ d + C c₃ * X ^ c + C c₂ * X ^ b + C c₁ * X ^ a + C σ = (X ^ (2 * b - a) + C c₁) * (X ^ a + C c₁) + C c₂ * X ^ b.",
+      "lean_theorem": "LehmerMahler.height1_pentanomial_selfRecip_canonical",
+      "lean_statement_sha256": "28b8fb0167ced31b2f3c35a4f399afcf63d6d57b1649f8a96be47d5a87a8d076",
+      "nonvacuous_witness": "LehmerMahler.Sanity.height1_pentanomial_selfRecip_canonical_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Signed reversal forces d=2b, σ=1, c=2b−a and equal outer interior coefficients, with the stated product-plus-middle-term identity."
+    },
+    {
+      "claim_id": "C25",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every monic self-reciprocal integer polynomial R : Polynomial ℤ and natural number r ≥ 2 with R.natDegree = 2 * r and mahlerMeasure R < (1324718 : ℝ) / 1000000, we have (47089 : ℝ) / 625 < |((R.eval 4 : ℤ) : ℝ)| and 75 < (R.eval 4).natAbs.",
+      "lean_theorem": "LehmerMahler.prefilter_eval_four_lower_bound",
+      "lean_statement_sha256": "3009ba39c71c3f03865c1c8db19051c9d70caf06ae925da8862a4c1554933099",
+      "nonvacuous_witness": "LehmerMahler.Sanity.prefilter_eval_four_lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both the real bound 47089/625 and the natural bound 75 are strict. The measure cutoff and the even-degree condition agree."
+    },
+    {
+      "claim_id": "C26",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SmythHypothesis (Smyth 1971, Theorem 1), for every monic integer polynomial P : Polynomial ℤ and σ ∈ {1, -1} with P.coeff 0 = σ and mahlerMeasure P < theta0, setting Q = C σ * P - recipPoly P, either Q.eval 4 = 0 or 75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs.",
+      "lean_theorem": "LehmerMahler.prefilter_gcd_sound",
+      "lean_statement_sha256": "1d73a1d32728246ada5040c469c2633ac68720ca3483a89f7c221e0be98f00a2",
+      "nonvacuous_witness": "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The Smyth-conditional gcd statement allows measure one and tests natural absolute values after integer evaluation."
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Assuming the cited external literature hypothesis SmythHypothesis (Smyth 1971, Theorem 1), for every monic integer polynomial P : Polynomial ℤ and σ ∈ {1, -1} with P.coeff 0 = σ, 1 < mahlerMeasure P, and mahlerMeasure P < theta0, setting Q = C σ * P - recipPoly P, either Q.eval 4 = 0 or 75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs.",
+      "lean_theorem": "LehmerMahler.prefilter_gcd_sound_independent",
+      "lean_statement_sha256": "84e7c322165099909054b697a206912c24446b77893cf3eaee448c685483ea1a",
+      "nonvacuous_witness": "LehmerMahler.Sanity.prefilter_gcd_sound_independent_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The lower premise 1<M(P) is additional to C26. The disjunction and the gcd threshold are identical."
+    },
+    {
+      "claim_id": "C28",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "All four pentanomials satisfy their exact cyclotomic factorizations, Mahler measure omega0, 5-term supports, and coefficient bounds: (1) pentaDeg12A = cyclotomic 6 ℤ * lehmerPoly with mahlerMeasure = omega0, support = {0, 5, 6, 7, 12} of cardinality 5, and all coefficients in {-1, 0, 1}; (2) pentaDeg12B = cyclotomic 3 ℤ * lehmerPoly.comp (-X) with mahlerMeasure = omega0, support = {0, 5, 6, 7, 12} of cardinality 5, and all coefficients in {-1, 0, 1}; (3) pentaDeg14Neg = cyclotomic 10 ℤ * lehmerPoly with mahlerMeasure = omega0, support = {0, 3, 7, 11, 14} of cardinality 5, and all coefficients in {-1, 0, 1}; and (4) pentaNewmanDeg14 = cyclotomic 5 ℤ * lehmerPoly.comp (-X) with mahlerMeasure = omega0, support = {0, 3, 7, 11, 14} of cardinality 5, and all coefficients in {0, 1}.",
+      "lean_theorem": "LehmerMahler.prop1C_pentanomial_omega0_witnesses",
+      "lean_statement_sha256": "4325c94da9c603f6702933f1079bc0aa062eb61b81087a5347b5bce92774be86",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The four cyclotomic factors are Φ₆, Φ₃, Φ₁₀ and Φ₅ respectively. Each support and coefficient condition is included."
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer polynomial Q : Polynomial ℤ, (4 : ℤ) divides Q.eval 2 - Q.eval (-2).",
+      "lean_theorem": "LehmerMahler.trace_eval_two_sub_neg_two_mod_four",
+      "lean_statement_sha256": "869b4d5854a8fbcb6da2839c6f4e60659a94310e2deae3355c992b22fc7a5ed4",
+      "nonvacuous_witness": "LehmerMahler.Sanity.trace_eval_two_sub_neg_two_mod_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Divisibility by four holds in ℤ for every integer polynomial."
+    },
+    {
+      "claim_id": "C30",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer polynomial Q : Polynomial ℤ, (8 : ℤ) divides Q.eval 2 + Q.eval (-2) - 2 * Q.eval 0.",
+      "lean_theorem": "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight",
+      "lean_statement_sha256": "f20b692a25f38fae189b63be35bf710d70c16010e44ef6700dcd4b4bb9a2840a",
+      "nonvacuous_witness": "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The sum of the two endpoint values minus twice the central value is divisible by eight in ℤ."
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer polynomial Q : Polynomial ℤ and natural number s satisfying IsNormalizedSalemTrace Q (2 * s), we have 4 ≤ |Q.eval 2| + |Q.eval (-2)| and 3 ≤ |Q.eval 2 * Q.eval (-2)|.",
+      "lean_theorem": "LehmerMahler.salem_even_gross_mcmullen",
+      "lean_statement_sha256": "c95b4028e03ab327bacca7a869b7dbf768c63414c82f6d8132366a01f33d37d7",
+      "nonvacuous_witness": "LehmerMahler.Sanity.salem_even_gross_mcmullen_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Normalization at even trace degree gives both the sum bound four and product bound three."
+    },
+    {
+      "claim_id": "C32",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer polynomial Q : Polynomial ℤ and natural number s satisfying IsNormalizedSalemTrace Q (2 * s), |Q.eval 2| = 2, |Q.eval (-2)| = 2, and Q.eval 0 ≠ 0, we have Q.eval 2 = -2, Q.eval (-2) = 2, (4 : ℤ) ∣ Q.eval 0, 4 ≤ |Q.eval 0|, and 64 ≤ |Q.eval 2 * Q.eval (-2) * Q.eval 0 ^ 2|.",
+      "lean_theorem": "LehmerMahler.salem_even_mod8_second_branch",
+      "lean_statement_sha256": "e73721ddc3a8ac36f3748e7510a304bd5f91ce7505a9baa0948454d5fddc26e1",
+      "nonvacuous_witness": "LehmerMahler.Sanity.salem_even_mod8_second_branch_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The two absolute values equal two and Q(0) is nonzero. All five signed, divisibility and size consequences match."
+    },
+    {
+      "claim_id": "C33",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer polynomial P : Polynomial ℤ and natural number s satisfying IsNormalizedSalemPoly P (2 * s), we have P.eval 1 ≤ -1, 1 ≤ P.eval (-1), 4 ≤ |P.eval 1| + |P.eval (-1)|, 3 ≤ |P.eval 1 * P.eval (-1)|, and whenever |P.eval 1| = 2, |P.eval (-1)| = 2, and aeval Complex.I P ≠ 0, we have (4 : ℝ) ≤ ‖aeval Complex.I P‖ and (64 : ℝ) ≤ |((P.eval 1 : ℤ) : ℝ)| * |((P.eval (-1) : ℤ) : ℝ)| * ‖aeval Complex.I P‖ ^ 2.",
+      "lean_theorem": "LehmerMahler.salemPoly_mod8_dichotomy",
+      "lean_statement_sha256": "2c7c8064e54edb48e42f2bbe81ac662130a36595cffcdca3554a9be2c496e964",
+      "nonvacuous_witness": "LehmerMahler.Sanity.salemPoly_mod8_dichotomy_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The endpoint inequalities are unconditional under normalization. The two complex-norm bounds require both endpoint equalities and P(i) ≠ 0."
+    },
+    {
+      "claim_id": "C34",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "salemDeg8Branch1Poly satisfies IsNormalizedSalemPoly salemDeg8Branch1Poly 4, tracePoly salemDeg8Branch1Poly = salemDeg8Branch1Trace, salemDeg8Branch1Trace.eval 2 = -1, salemDeg8Branch1Trace.eval (-2) = 3, salemDeg8Branch1Trace.eval 0 = 1, and |salemDeg8Branch1Trace.eval 2 * salemDeg8Branch1Trace.eval (-2)| = 3.",
+      "lean_theorem": "LehmerMahler.salemDeg8Branch1_sharp",
+      "lean_statement_sha256": "51cad3f9579cf1a30e45d54949a359c13226a7b79168d9d3df90a90752cc9eec",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The first named normalized witness has trace evaluations −1, 3 and 1 and attains product three."
+    },
+    {
+      "claim_id": "C35",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "salemDeg8Branch2Poly satisfies IsNormalizedSalemPoly salemDeg8Branch2Poly 4, tracePoly salemDeg8Branch2Poly = salemDeg8Branch2Trace, salemDeg8Branch2Trace.eval 2 = -2, salemDeg8Branch2Trace.eval (-2) = 2, salemDeg8Branch2Trace.eval 0 = 4, and |salemDeg8Branch2Trace.eval 2 * salemDeg8Branch2Trace.eval (-2) * salemDeg8Branch2Trace.eval 0 ^ 2| = 64.",
+      "lean_theorem": "LehmerMahler.salemDeg8Branch2_sharp",
+      "lean_statement_sha256": "a45915099a3f53649d8e8bcb66abc131b8c412763df1e595ab25b5d777c9aeae",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The second has evaluations −2, 2 and 4 and attains the weighted product 64."
+    },
+    {
+      "claim_id": "C36",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all natural numbers 1 ≤ a < m and integers ε, c with ε ∈ {1, -1} and 4 ≤ |c|, we have (|(c : ℝ)| + Real.sqrt ((c : ℝ) ^ 2 - 16)) / 2 ≤ mahlerMeasure (twoBlockPoly m a ε c).",
+      "lean_theorem": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "lean_statement_sha256": "e09c9dc75d0cd1e61d3442a2b330607aa76794e378ee4ba3e84c9ba53970fef5",
+      "nonvacuous_witness": "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The bound uses a real square root, a denominator of two, and includes |c|=4 with either unit sign."
+    },
+    {
+      "claim_id": "C37",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers 1 ≤ a < m and integers ε, c with ε ∈ {1, -1} and 4 ≤ |c|, we have (2 : ℝ) ≤ mahlerMeasure (twoBlockPoly m a ε c).",
+      "lean_theorem": "LehmerMahler.twoBlockPoly_mahlerMeasure_ge_two",
+      "lean_statement_sha256": "04d69ee9a95f5c83507283bdd62e0815d8cec60c89470463cb7a912a63daa315",
+      "nonvacuous_witness": "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_ge_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The uniform lower bound is weak at two under the same exponent and coefficient restrictions."
+    },
+    {
+      "claim_id": "C38",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "We have twoBlockPoly 2 1 (-1) 2 = cyclotomic 4 ℤ * cyclotomic 6 ℤ with mahlerMeasure (twoBlockPoly 2 1 (-1) 2) = 1, and twoBlockPoly 2 1 1 2 = cyclotomic 3 ℤ * cyclotomic 4 ℤ with mahlerMeasure (twoBlockPoly 2 1 1 2) = 1.",
+      "lean_theorem": "LehmerMahler.twoBlockPoly_c2_deg4_cyclotomic",
+      "lean_statement_sha256": "73b35ea6d36cbba12e39575fecd316e2efc21164282ba3e6920f757930e85c2d",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "At m=2, a=1 and c=2 both choices of ε give exactly the displayed cyclotomic products and measure one."
+    },
+    {
+      "claim_id": "C39",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every nonzero integer polynomial Ψ : Polynomial ℤ, (1 / π) * ∫ θ in (0 : ℝ)..π, Real.log |aeval (2 * Real.cos θ) Ψ| = Real.log (mahlerMeasure (recipFromTrace Ψ.natDegree Ψ)).",
+      "lean_theorem": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
+      "lean_statement_sha256": "3c8f230229921936f23380209dd7760443a86f6069204c12b953377178b88e11",
+      "nonvacuous_witness": "LehmerMahler.Sanity.arcsine_jensen_eq_log_mahlerMeasure_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The reciprocal lift uses the natural degree of nonzero Ψ. The real logarithmic integral is normalized by π."
+    },
+    {
+      "claim_id": "C40",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every nonzero integer polynomial Ψ : Polynomial ℤ, 0 ≤ (1 / π) * ∫ θ in (0 : ℝ)..π, Real.log |aeval (2 * Real.cos θ) Ψ|.",
+      "lean_theorem": "LehmerMahler.arcsine_jensen_nonneg",
+      "lean_statement_sha256": "23edbec4dc33068c2c2dd9e89242301ff0c47517e02a54b08444eb5793b1915d",
+      "nonvacuous_witness": "LehmerMahler.Sanity.arcsine_jensen_nonneg_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The averaged logarithm is nonnegative, including for nonzero constants."
+    },
+    {
+      "claim_id": "C41",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every natural number J ≥ 1 and finite family Ψs : Fin J → Polynomial ℤ of nonconstant integer polynomials (∀ j : Fin J, 1 ≤ (Ψs j).natDegree), there exist reals δ > 0 and κ > 0 and a compact measurable set E ⊆ Set.Icc δ (π - δ) with 0 < (volume E).toReal such that aeval (2 * Real.cos θ) (Ψs j) ≠ 0 for all θ ∈ E and j : Fin J, and κ ≤ (1 / (volume E).toReal) * ∫ θ in E, Real.log |aeval (2 * Real.cos θ) (Ψs j)| for all j : Fin J.",
+      "lean_theorem": "LehmerMahler.theta_excision_duality",
+      "lean_statement_sha256": "92defa5631a0a92b9dc5533f78f576d5668500c3374b3725d04b91fa83b8531b",
+      "nonvacuous_witness": "LehmerMahler.Sanity.theta_excision_duality_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "One positive margin works for all family members on a common compact measurable set of positive real volume, pointwise free of roots."
+    },
+    {
+      "claim_id": "C42",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number J ≥ 1 and finite family Ψs : Fin J → Polynomial ℤ with 1 ≤ (Ψs j).natDegree for all j : Fin J, there exists κ > 0 such that for every weight vector c : Fin J → ℝ with 0 ≤ c j for all j and 0 < ∑ j : Fin J, c j, there exists u ∈ Set.Ioo (-2 : ℝ) 2 such that aeval u (Ψs j) ≠ 0 for all j and κ * (∑ j : Fin J, c j) ≤ ∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|.",
+      "lean_theorem": "LehmerMahler.finite_resultant_cone_pos_sup",
+      "lean_statement_sha256": "7c56e790c8a79a65466970e28adfecf2249504a44bab610445216f87bc41e705",
+      "nonvacuous_witness": "LehmerMahler.Sanity.finite_resultant_cone_pos_sup_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The margin is chosen before the weights. The interior point may depend on the weights and avoids every root."
+    },
+    {
+      "claim_id": "C43",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every natural number J ≥ 1, finite family Ψs : Fin J → Polynomial ℤ with 1 ≤ (Ψs j).natDegree for all j : Fin J, and real η > 0, there exist γ : ℝ and M₀ : ℕ such that 2 < γ < (1 + η) + (1 + η)⁻¹, aeval γ (Ψs j) ≠ 0 for all j : Fin J, and for every m ≥ M₀ and every weight vector c : Fin J → ℝ with 0 ≤ c j for all j and 0 < ∑ j : Fin J, c j, there exists u ∈ Set.Ioo (-2 : ℝ) 2 satisfying 0 ≤ (∑ j : Fin J, c j * Real.log |aeval γ (Ψs j)|) + ((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|).",
+      "lean_theorem": "LehmerMahler.finite_resultant_cone_impossibility",
+      "lean_statement_sha256": "3a90884a764c6cc234dc086b3a0594c69e3caa7ee85d83a5cc55f230f073fe9a",
+      "nonvacuous_witness": "LehmerMahler.Sanity.finite_resultant_cone_impossibility_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The common exterior γ and threshold precede m and the weights. Nonvanishing at u holds in the construction and is omitted from the formal conclusion."
+    },
+    {
+      "claim_id": "C44",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The rational polynomial lehmerTracePoly.map (Int.castRingHom ℚ) is irreducible over ℚ.",
+      "lean_theorem": "LehmerMahler.lehmerTracePoly_irreducible_rat",
+      "lean_statement_sha256": "d2e910b0bebb14517ef32d6f78e461c5c69c269009ac6c794495a608add64795",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Irreducibility is stated after coefficient extension to ℚ."
+    },
+    {
+      "claim_id": "C45",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all reals γ₁ > 2 and γs : Fin 4 → ℝ satisfying lehmerTracePoly.map (Int.castRingHom ℝ) = (X - C γ₁) * ∏ i : Fin 4, (X - C (γs i)) and every natural number n ≥ 1, we have aeval (γs i) (cyclotomicTracePoly n) ≠ 0 for all i : Fin 4 and (1 : ℝ) ≤ |aeval γ₁ (cyclotomicTracePoly n)| * ∏ i : Fin 4, |aeval (γs i) (cyclotomicTracePoly n)|.",
+      "lean_theorem": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
+      "lean_statement_sha256": "c0f54446f86982c1b4058c19e04bbec1a9b7c56319681bd5626ca973e016bf2b",
+      "nonvacuous_witness": "LehmerMahler.Sanity.cyclotomicTracePoly_lehmer_resultant_ge_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The given five-factor real splitting and γ₁>2 suffice. The result includes nonvanishing at all four indexed roots."
+    },
+    {
+      "claim_id": "C46",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every nonempty finite set S : Finset ℕ with 1 ≤ n for all n ∈ S, there exist γ : ℚ, N K : ℕ, u : Fin K → ℚ, and p : Fin K → ℕ satisfying (2 : ℝ) < (γ : ℝ) < omega0 + omega0⁻¹, 1 ≤ N, -2 < u k < 2 for all k : Fin K, 1 ≤ p k for all k : Fin K, ∑ k : Fin K, p k = 5 * N, and (1 : ℝ) ≤ |aeval (γ : ℝ) (cyclotomicTracePoly n)| ^ N * ∏ k : Fin K, |aeval (u k : ℝ) (cyclotomicTracePoly n)| ^ (p k) for all n ∈ S.",
+      "lean_theorem": "LehmerMahler.universal_d12_continuous_lp_collapse_all_B",
+      "lean_statement_sha256": "bb555b1755aae7c36b03a0c17d925ff5704d719d9a7dce3a96797133afae1089",
+      "nonvacuous_witness": "LehmerMahler.Sanity.universal_d12_continuous_lp_collapse_all_B_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For each nonempty set of positive orders, γ and all nodes are rational. Positive natural weights sum to 5N, and every order satisfies the product bound."
+    },
+    {
+      "claim_id": "C47",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every nonempty finite set S : Finset ℕ with 1 ≤ n for all n ∈ S, there exists γ : ℚ satisfying (2 : ℝ) < (γ : ℝ) < omega0 + omega0⁻¹ such that for every w : ℕ → ℝ and M : ℝ with 0 ≤ w n for all n ∈ S, 0 ≤ M, and ∏ n ∈ S, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2, we have (1 : ℝ) ≤ (∏ n ∈ S, |aeval (γ : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 5.",
+      "lean_theorem": "LehmerMahler.universal_d12_lp_bound_all_B",
+      "lean_statement_sha256": "298d8449b918c2e3e9872043d708feeabe717fc0c322fcab03e3a1dfd7e21f21",
+      "nonvacuous_witness": "LehmerMahler.Sanity.universal_d12_lp_bound_all_B_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The rational γ depends on the finite order set. All nonnegative weights on that set and all interval majorants share the same γ and power M⁵."
+    },
+    {
+      "claim_id": "C48",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number n, 1 ≤ n ∧ Nat.totient n ≤ 8 holds if and only if n ∈ cyclotomicOrdersB8.",
+      "lean_theorem": "LehmerMahler.mem_cyclotomicOrdersB8_iff",
+      "lean_statement_sha256": "b98119ec8fa69342b508deda265c2c0ebbb594fc7b1d5a70e9034046eb30d73c",
+      "nonvacuous_witness": "LehmerMahler.Sanity.mem_cyclotomicOrdersB8_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The positive order and totient cutoff are jointly equivalent to list membership."
+    },
+    {
+      "claim_id": "C49",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "universalD12CertNodes has length 16, its integer weights sum to 60, and every entry t ∈ universalD12CertNodes satisfies 0 < t.2.1, 1 ≤ t.2.2, -2 * (t.2.1 : ℤ) < t.1, and t.1 < 2 * (t.2.1 : ℤ).",
+      "lean_theorem": "LehmerMahler.universalD12Cert_weights_and_domain",
+      "lean_statement_sha256": "97460cc6afe82f2fa985e70eba38f650197f56c51c1e8c5535c7441a1ff472fd",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The 16 triples have weight sum 60 and positive denominators. Their strict interior bounds use integer cross multiplication."
+    },
+    {
+      "claim_id": "C50",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number n with 1 ≤ n and Nat.totient n ≤ 8, we have (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ 12 * (universalD12CertNodes.map fun t => |aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod.",
+      "lean_theorem": "LehmerMahler.universalD12Cert_sound_B8",
+      "lean_statement_sha256": "8500d9e633e8588a8b38fe1fd967f014c32bb173765c4c6d0033917a228e83f5",
+      "nonvacuous_witness": "LehmerMahler.Sanity.universalD12Cert_sound_B8_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The fixed exterior point has exponent 12. Interior real evaluations run over the list with natural multiplicities."
+    },
+    {
+      "claim_id": "C51",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every w : ℕ → ℝ and M : ℝ with 0 ≤ w n for all n ∈ cyclotomicOrdersB8.toFinset, 0 ≤ M, and ∏ n ∈ cyclotomicOrdersB8.toFinset, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2, we have (1 : ℝ) ≤ (∏ n ∈ cyclotomicOrdersB8.toFinset, |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 5.",
+      "lean_theorem": "LehmerMahler.universalD12Cert_lp_collapse_B8",
+      "lean_statement_sha256": "bfa74a37df6abd30fc820a99ae66f384cfd87ac43550ef751c2de55bb7ffcfe1",
+      "nonvacuous_witness": "LehmerMahler.Sanity.universalD12Cert_lp_collapse_B8_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The arbitrary weights need be nonnegative only on the named finite set. The interval is closed and the final factor is M⁵."
+    },
+    {
+      "claim_id": "C52",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Both (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly 1)| * |aeval ((-41 : ℝ) / 30) (cyclotomicTracePoly 1)| ^ 3 and (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly 2)| * |aeval ((-41 : ℝ) / 30) (cyclotomicTracePoly 2)| ^ 3 hold.",
+      "lean_theorem": "LehmerMahler.singleCopyB1Deg8_cert",
+      "lean_statement_sha256": "dbb1cc6f8a9479c8174053879a0b3ba172ddcb7f378311198d9d7a3233671331",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both order-specific inequalities use the same real point −41/30 and exponent three."
+    },
+    {
+      "claim_id": "C53",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all reals w₁, w₂, M with 0 ≤ w₁, 0 ≤ w₂, 0 ≤ M, and |u - 2| ^ w₁ * |u + 2| ^ w₂ ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2, we have (1 : ℝ) ≤ |(gammaSub : ℝ) - 2| ^ w₁ * |(gammaSub : ℝ) + 2| ^ w₂ * M ^ 3.",
+      "lean_theorem": "LehmerMahler.singleCopyB1Deg8_lp_collapse",
+      "lean_statement_sha256": "6174b20a33bde1768d0870cc6024cd454d978d1b82983921b57bdc68f20aedcf",
+      "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both weights may be zero. The majorant holds on the closed interval and occurs cubed."
+    },
+    {
+      "claim_id": "C54",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "In Polynomial ℤ, (27 : Polynomial ℤ) - (2 - X) ^ 3 * (2 + X) = (X + 1) ^ 2 * ((X - 3) ^ 2 + 2).",
+      "lean_theorem": "LehmerMahler.sos_deg8_poly_identity",
+      "lean_statement_sha256": "4fb5ae0836743fe281a7b59889ea4b5242336e0c69e2990241a6a9bce00e9136",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Both Lean declarations type 27 as an integer polynomial. All factors and exponents agree with the closed identity."
+    },
+    {
+      "claim_id": "C55",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer polynomial P : Polynomial ℤ satisfying IsNormalizedSalemPoly P 4, we have (6 : ℝ) / 5 < mahlerMeasure P and omega0 < mahlerMeasure P.",
+      "lean_theorem": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
+      "lean_statement_sha256": "e4565358e35945936d1491de16cac22111c82861750037cff0304eb5e1429663",
+      "nonvacuous_witness": "LehmerMahler.Sanity.deg8_salem_mahlerMeasure_gt_six_fifths_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Normalization at m=4 gives both strict real bounds."
+    },
+    {
+      "claim_id": "C56",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer polynomial P : Polynomial ℤ such that 2 ≤ |P.leadingCoeff|, IsNormalizedSalemPoly P 4, IsNormalizedSalemPoly (-P) 4, IsNormalizedSalemPoly (P.comp (-X)) 4, or IsNormalizedSalemPoly ((-P).comp (-X)) 4, we have (6 : ℝ) / 5 < mahlerMeasure P and omega0 < mahlerMeasure P.",
+      "lean_theorem": "LehmerMahler.deg8_barrier_crossing",
+      "lean_statement_sha256": "6920efd6b4eba21b2a07a350dec2e8be6a542412795dfc670c332420b6e88666",
+      "nonvacuous_witness": "LehmerMahler.Sanity.deg8_barrier_crossing_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The leading-coefficient alternative applies at any degree. Each of the four signed or reflected Salem alternatives is normalized at m=4."
+    },
+    {
+      "claim_id": "C57",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every w : ℕ → ℝ and M : ℝ with 0 ≤ w n for all n ∈ cyclotomicOrdersB2.toFinset, 0 ≤ M, and ∏ n ∈ cyclotomicOrdersB2.toFinset, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2: (1) for every n : ℕ, 1 ≤ n ∧ Nat.totient n ≤ 2 ↔ n ∈ cyclotomicOrdersB2; (2) singleCopyB2Deg16CertNodes has length 7, positive integer weights summing to 7, positive denominators, and every rational node strictly in (-2, 2); (3) for every n : ℕ with 1 ≤ n and Nat.totient n ≤ 2, (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| * (singleCopyB2Deg16CertNodes.map fun t => |aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod; and (4) (1 : ℝ) ≤ (∏ n ∈ cyclotomicOrdersB2.toFinset, |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 7.",
+      "lean_theorem": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
+      "lean_statement_sha256": "7c4760a733441f86d3b46f15b53fd044038cea4043a5173547df6cb009756757",
+      "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB2Deg16_lp_collapse_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The five-order basis, seven nodes, total weight seven, per-order certificate and M⁷ bound agree."
+    },
+    {
+      "claim_id": "C58",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every w : ℕ → ℝ and M : ℝ with 0 ≤ w n for all n ∈ cyclotomicOrdersB4.toFinset, 0 ≤ M, and ∏ n ∈ cyclotomicOrdersB4.toFinset, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2: (1) for every n : ℕ, 1 ≤ n ∧ Nat.totient n ≤ 4 ↔ n ∈ cyclotomicOrdersB4; (2) singleCopyB4Deg20CertNodes has length 9, positive integer weights summing to 9, positive denominators, and every rational node strictly in (-2, 2); (3) for every n : ℕ with 1 ≤ n and Nat.totient n ≤ 4, (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| * (singleCopyB4Deg20CertNodes.map fun t => |aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod; and (4) (1 : ℝ) ≤ (∏ n ∈ cyclotomicOrdersB4.toFinset, |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 9.",
+      "lean_theorem": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
+      "lean_statement_sha256": "04e5603a96720d8074536aae1e2dbd89130470921001821778ed16766c8ca7f8",
+      "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB4Deg20_lp_collapse_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The nine-order basis, nine nodes, total weight nine, per-order certificate and M⁹ bound agree."
+    },
+    {
+      "claim_id": "C59",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every w : ℕ → ℝ and M : ℝ with 0 ≤ w n for all n ∈ cyclotomicOrdersB6.toFinset, 0 ≤ M, and ∏ n ∈ cyclotomicOrdersB6.toFinset, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2: (1) for every n : ℕ, 1 ≤ n ∧ Nat.totient n ≤ 6 ↔ n ∈ cyclotomicOrdersB6; (2) singleCopyB6Deg26CertNodes has length 12, positive integer weights summing to 12, positive denominators, and every rational node strictly in (-2, 2); (3) for every n : ℕ with 1 ≤ n and Nat.totient n ≤ 6, (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| * (singleCopyB6Deg26CertNodes.map fun t => |aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod; and (4) (1 : ℝ) ≤ (∏ n ∈ cyclotomicOrdersB6.toFinset, |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 12.",
+      "lean_theorem": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
+      "lean_statement_sha256": "99f85e535fb7dfa9566f0fcc6495451c96b3c416478edf1743b05b420de6bab3",
+      "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB6Deg26_lp_collapse_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The thirteen-order basis, twelve nodes, total weight twelve, per-order certificate and M¹² bound agree."
+    },
+    {
+      "claim_id": "C60",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every w : ℕ → ℝ and M : ℝ with 0 ≤ w n for all n ∈ cyclotomicOrdersB8.toFinset, 0 ≤ M, and ∏ n ∈ cyclotomicOrdersB8.toFinset, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M for all u ∈ Set.Icc (-2 : ℝ) 2: (1) for every n : ℕ, 1 ≤ n ∧ Nat.totient n ≤ 8 ↔ n ∈ cyclotomicOrdersB8; (2) singleCopyB8Deg50CertNodes has length 22, positive integer weights summing to 24, positive denominators, and every rational node strictly in (-2, 2); (3) for every n : ℕ with 1 ≤ n and Nat.totient n ≤ 8, (1 : ℝ) ≤ |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| * (singleCopyB8Deg50CertNodes.map fun t => |aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod; and (4) (1 : ℝ) ≤ (∏ n ∈ cyclotomicOrdersB8.toFinset, |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 24.",
+      "lean_theorem": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
+      "lean_statement_sha256": "7e2c06df2eb688710d3d7fdc5c81ef6a543da242cf4bcc3140f10c89c7719241",
+      "nonvacuous_witness": "LehmerMahler.Sanity.singleCopyB8Deg50_lp_collapse_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "The eighteen-order basis uses 22 nodes of total weight 24. The real majorant occurs to the 24th power."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
+      "justification": "The factor is real and π is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.arcsine_jensen_nonneg",
+      "justification": "The factor is real and π is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.deg8_barrier_crossing",
+      "justification": "The threshold is a real quotient with denominator 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
+      "justification": "The threshold is a real quotient with denominator 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
+      "justification": "The real reciprocal is totalized at zero. Here η > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.gammaSub",
+      "justification": "The quotient is rational and its denominator is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.gammaSup",
+      "justification": "The quotient is rational and its denominator is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.lehmerTracePoly_eval_gammaSub",
+      "justification": "The evaluation and quotient are rational, and the denominator is nonzero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.lehmerTracePoly_roots_structure",
+      "justification": "The real inverse has positive argument by the conjunct 1 < omega0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.omega0_gt_lo",
+      "justification": "The quotient is real and its denominator is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.omega0_lt_hi",
+      "justification": "The quotient is real and its denominator is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.omega0_lt_six_fifths",
+      "justification": "The threshold is a real quotient with denominator 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.plasticPoly_mahlerMeasure_bracket",
+      "justification": "Both endpoints are real quotients with positive denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
+      "justification": "The upper measure threshold and lower evaluation threshold are real quotients with positive denominators."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.singleCopyB1Deg8_cert",
+      "justification": "Both evaluations use the real rational point −41/30. The denominator 30 is positive and the point lies strictly inside (−2,2)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
+      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
+      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
+      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
+      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.six_fifths_lt_theta0",
+      "justification": "The threshold is a real quotient with denominator 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.theta_excision_duality",
+      "justification": "The set lies in a bounded closed interval. Its real Lebesgue volume is finite and explicitly positive, so its reciprocal normalizes an actual average."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.tracePoly",
+      "justification": "Division is in ℕ and rounds down. The denominator is 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "justification": "The whole numerator is divided by 2 in ℝ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.universalD12Cert_sound_B8",
+      "justification": "This divides real casts. Each denominator in the named list is positive, although this formula includes no denominator guard."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.universal_d12_continuous_lp_collapse_all_B",
+      "justification": "The real inverse is totalized by 0 at zero. There is no nonzero premise here. The separate roots statement gives 1 < omega0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LehmerMahler.universal_d12_lp_bound_all_B",
+      "justification": "The real inverse is totalized by 0 at zero. There is no nonzero premise here. The separate roots statement gives 1 < omega0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.IsNormalizedSalemPoly",
+      "justification": "The natural degree of zero is 0. Monicity and the size condition exclude it."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.IsNormalizedSalemTrace",
+      "justification": "The degree of zero is 0. The predicate requires monicity and degree at least 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
+      "justification": "Nonzero Ψ has its ordinary degree. The lift is nonzero and has positive measure. The logarithm has only finitely many possible root singularities on [0,π] since cosine is injective there. The integrability lemma justifies the interval integral."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.arcsine_jensen_nonneg",
+      "justification": "The logarithm can meet zeros of Ψ only on a finite set of angles. Integrability on [0,π] is proved in the library, so the sign follows from Jensen even with the total real logarithm at isolated zeros."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
+      "justification": "Positive natural degrees exclude zero polynomials. Nonvanishing at γ is explicit. The proof obtains u from C42, whose nonvanishing conjunct guards every logarithm at that point, even though C43 drops this conjunct."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.finite_resultant_cone_pos_sup",
+      "justification": "Positive degree excludes the zero polynomial, and the chosen u avoids all zeros."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.log_mahlerMeasure_eq_circleAverage",
+      "justification": "A nonzero integer polynomial has positive measure. Finitely many possible unit-circle roots give a null set of angles. The Jensen proof uses circle integrability of the meromorphic logarithmic norm."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
+      "justification": "Monicity and the required natural degree 2r with r ≥ 2 exclude the zero polynomial."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.theta_excision_duality",
+      "justification": "Positive degrees exclude zero polynomials. Compactness bounds the volume and its real value is positive. On E every evaluation is nonzero and its log norm is continuous and integrable."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.tracePoly",
+      "justification": "At the zero polynomial the natural degree and the recursion index are both zero."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "justification": "Real square root returns 0 on negative arguments. Here the bound on |c| makes the argument nonnegative."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.IsNormalizedSalemTrace",
+      "justification": "This is the size of the real-root index type. Natural subtraction saturates at zero, and the predicate requires m ≥ 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.cyclotomicTracePoly",
+      "justification": "The two explicit shifts X−2 and X+2 are integer polynomials. The other branch calls the total trace map. No natural difference appears in the case split."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
+      "justification": "The factors X−C γ₁ and X−C(γs i) are taken in ℝ[X]. The four indices form Fin 4, with fixed cardinality."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
+      "justification": "The subtraction is natural before casting. The proof chooses M₀ strictly above max(0,−Lmin/κ)+1 and m≥M₀, so Nat.cast_sub agrees with real subtraction there."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.height1_pentanomial_selfRecip_canonical",
+      "justification": "The natural difference occurs both as a value and as an exponent. The strict ordering gives a < b."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.lehmerTracePoly_roots_structure",
+      "justification": "The factorization subtracts constants from X over ℝ and the lower interior endpoint is the real −2. The root family uses Fin 4."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.prefilter_gcd_sound",
+      "justification": "Q is formed by subtraction in ℤ[X]. Natural absolute values appear only after integer evaluation at four, as arguments of gcd."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.prefilter_gcd_sound_independent",
+      "justification": "The stricter lower bound on measure leaves the subtraction in ℤ[X] unchanged. The gcd is taken on natural absolute values, with no natural subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.quadrinomial_diff_factorization",
+      "justification": "Both exponents are natural differences. The strict ordering makes each positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
+      "justification": "This exponent is positive because a < b < d."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.recipFromTrace",
+      "justification": "The index range includes precisely j ≤ m, so no term underflows."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.theta_excision_duality",
+      "justification": "π−δ is a real endpoint of the excision interval. J indexes a finite family and the degree condition uses a natural inequality."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.tracePolyAux",
+      "justification": "At a successor the expression passed to divX is a difference in ℤ[X]. Returning to the predecessor uses pattern matching on m+1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.trinomial_unit_dichotomy",
+      "justification": "Natural subtraction occurs in the exponent of the difference polynomial. The ordering a < d gives a positive difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.twoBlockPoly",
+      "justification": "There is no bound on a here. For a > 2m, this natural exponent becomes zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "justification": "The radicand t²−16 is real and nonnegative for |c|≥4. Inside the defined polynomial, a<m ensures 2m−a is positive in ℕ."
+    }
+  ]
+}

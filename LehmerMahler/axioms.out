@@ -1,0 +1,1153 @@
+LehmerMahler.recipPoly : Polynomial ℤ → Polynomial ℤ
+'LehmerMahler.recipPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPolyQ : Polynomial ℚ → Polynomial ℚ
+'LehmerMahler.recipPolyQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPolyC : Polynomial ℂ → Polynomial ℂ
+'LehmerMahler.recipPolyC' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.IsSelfRecip : Polynomial ℤ → Prop
+'LehmerMahler.IsSelfRecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.IsAntiRecip : Polynomial ℤ → Prop
+'LehmerMahler.IsAntiRecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.IsSignedSelfRecip : Polynomial ℤ → Prop
+'LehmerMahler.IsSignedSelfRecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_zero : LehmerMahler.recipPoly 0 = 0
+'LehmerMahler.recipPoly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_one : LehmerMahler.recipPoly 1 = 1
+'LehmerMahler.recipPoly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_C : ∀ (a : ℤ), LehmerMahler.recipPoly (Polynomial.C a) = Polynomial.C a
+'LehmerMahler.recipPoly_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_mul : ∀ (P Q : Polynomial ℤ),
+  LehmerMahler.recipPoly (P * Q) = LehmerMahler.recipPoly P * LehmerMahler.recipPoly Q
+'LehmerMahler.recipPoly_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_neg : ∀ (P : Polynomial ℤ), LehmerMahler.recipPoly (-P) = -LehmerMahler.recipPoly P
+'LehmerMahler.recipPoly_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_C_mul : ∀ (c : ℤ) (P : Polynomial ℤ),
+  LehmerMahler.recipPoly (Polynomial.C c * P) = Polynomial.C c * LehmerMahler.recipPoly P
+'LehmerMahler.recipPoly_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_coeff_zero : ∀ (P : Polynomial ℤ), (LehmerMahler.recipPoly P).coeff 0 = P.leadingCoeff
+'LehmerMahler.recipPoly_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_natDegree : ∀ {P : Polynomial ℤ},
+  P.coeff 0 ≠ 0 → (LehmerMahler.recipPoly P).natDegree = P.natDegree
+'LehmerMahler.recipPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_leadingCoeff : ∀ {P : Polynomial ℤ},
+  P.coeff 0 ≠ 0 → (LehmerMahler.recipPoly P).leadingCoeff = P.coeff 0
+'LehmerMahler.recipPoly_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_recipPoly : ∀ {P : Polynomial ℤ},
+  P.coeff 0 ≠ 0 → LehmerMahler.recipPoly (LehmerMahler.recipPoly P) = P
+'LehmerMahler.recipPoly_recipPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_map_eq : ∀ {K : Type u_1} [inst : Semiring K] (f : ℤ →+* K),
+  Function.Injective ⇑f →
+    ∀ (P : Polynomial ℤ), (Polynomial.map f P).reverse = Polynomial.map f (LehmerMahler.recipPoly P)
+'LehmerMahler.recipPoly_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_aeval_inv : ∀ {K : Type u_1} [inst : Field K] [CharZero K] (P : Polynomial ℤ) {x : K},
+  x ≠ 0 → (Polynomial.aeval x) (LehmerMahler.recipPoly P) = x ^ P.natDegree * (Polynomial.aeval x⁻¹) P
+'LehmerMahler.recipPoly_aeval_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_eval_one : ∀ (P : Polynomial ℤ),
+  Polynomial.eval 1 (LehmerMahler.recipPoly P) = Polynomial.eval 1 P
+'LehmerMahler.recipPoly_eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_eval_neg_one : ∀ (P : Polynomial ℤ),
+  Polynomial.eval (-1) (LehmerMahler.recipPoly P) = (-1) ^ P.natDegree * Polynomial.eval (-1) P
+'LehmerMahler.recipPoly_eval_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipPoly_cyclotomic_one : LehmerMahler.recipPoly (Polynomial.cyclotomic 1 ℤ) = -Polynomial.cyclotomic 1 ℤ
+'LehmerMahler.recipPoly_cyclotomic_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_cyclotomic_of_two_le : ∀ {n : ℕ},
+  2 ≤ n → LehmerMahler.recipPoly (Polynomial.cyclotomic n ℤ) = Polynomial.cyclotomic n ℤ
+'LehmerMahler.recipPoly_cyclotomic_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_cyclotomic : ∀ {n : ℕ},
+  1 ≤ n →
+    LehmerMahler.recipPoly (Polynomial.cyclotomic n ℤ) =
+      Polynomial.C ((Polynomial.cyclotomic n ℤ).coeff 0) * Polynomial.cyclotomic n ℤ
+'LehmerMahler.recipPoly_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace : ℕ → Polynomial ℤ → Polynomial ℤ
+'LehmerMahler.recipFromTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_zero : ∀ (Q : Polynomial ℤ), LehmerMahler.recipFromTrace 0 Q = Polynomial.C (Q.coeff 0)
+'LehmerMahler.recipFromTrace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_succ : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  LehmerMahler.recipFromTrace (m + 1) Q =
+    Polynomial.X * LehmerMahler.recipFromTrace m Q + Polynomial.C (Q.coeff (m + 1)) * (Polynomial.X ^ 2 + 1) ^ (m + 1)
+'LehmerMahler.recipFromTrace_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipFromTrace_aeval : ∀ {K : Type u_1} [inst : Field K] (m : ℕ) (Q : Polynomial ℤ),
+  Q.natDegree ≤ m →
+    ∀ {x : K}, x ≠ 0 → (Polynomial.aeval x) (LehmerMahler.recipFromTrace m Q) = x ^ m * (Polynomial.aeval (x + x⁻¹)) Q
+'LehmerMahler.recipFromTrace_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_natDegree_le : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  (LehmerMahler.recipFromTrace m Q).natDegree ≤ 2 * m
+'LehmerMahler.recipFromTrace_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_reflect : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  Polynomial.reflect (2 * m) (LehmerMahler.recipFromTrace m Q) = LehmerMahler.recipFromTrace m Q
+'LehmerMahler.recipFromTrace_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_coeff_top : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  (LehmerMahler.recipFromTrace m Q).coeff (2 * m) = Q.coeff m
+'LehmerMahler.recipFromTrace_coeff_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipFromTrace_natDegree : ∀ {m : ℕ} {Q : Polynomial ℤ},
+  Q.natDegree = m → Q ≠ 0 → (LehmerMahler.recipFromTrace m Q).natDegree = 2 * m
+'LehmerMahler.recipFromTrace_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipFromTrace_leadingCoeff : ∀ {m : ℕ} {Q : Polynomial ℤ},
+  Q.natDegree = m → Q ≠ 0 → (LehmerMahler.recipFromTrace m Q).leadingCoeff = Q.leadingCoeff
+'LehmerMahler.recipFromTrace_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipFromTrace_isSelfRecip : ∀ {m : ℕ} {Q : Polynomial ℤ},
+  Q.natDegree = m → Q ≠ 0 → LehmerMahler.IsSelfRecip (LehmerMahler.recipFromTrace m Q)
+'LehmerMahler.recipFromTrace_isSelfRecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_eval_one : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  Q.natDegree ≤ m → Polynomial.eval 1 (LehmerMahler.recipFromTrace m Q) = Polynomial.eval 2 Q
+'LehmerMahler.recipFromTrace_eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_eval_neg_one : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  Q.natDegree ≤ m → Polynomial.eval (-1) (LehmerMahler.recipFromTrace m Q) = (-1) ^ m * Polynomial.eval (-2) Q
+'LehmerMahler.recipFromTrace_eval_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_eval_I : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  Q.natDegree ≤ m →
+    (Polynomial.aeval Complex.I) (LehmerMahler.recipFromTrace m Q) = Complex.I ^ m * ↑(Polynomial.eval 0 Q)
+'LehmerMahler.recipFromTrace_eval_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.tracePolyAux : ℕ → Polynomial ℤ → Polynomial ℤ
+'LehmerMahler.tracePolyAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.tracePoly : Polynomial ℤ → Polynomial ℤ
+'LehmerMahler.tracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.tracePolyAux_natDegree_le : ∀ (m : ℕ) (P : Polynomial ℤ), (LehmerMahler.tracePolyAux m P).natDegree ≤ m
+'LehmerMahler.tracePolyAux_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.recipFromTrace_tracePolyAux : ∀ (m : ℕ) (P : Polynomial ℤ),
+  P.natDegree ≤ 2 * m →
+    Polynomial.reflect (2 * m) P = P → LehmerMahler.recipFromTrace m (LehmerMahler.tracePolyAux m P) = P
+'LehmerMahler.recipFromTrace_tracePolyAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.tracePolyAux_recipFromTrace : ∀ (m : ℕ) (Q : Polynomial ℤ),
+  Q.natDegree ≤ m → LehmerMahler.tracePolyAux m (LehmerMahler.recipFromTrace m Q) = Q
+'LehmerMahler.tracePolyAux_recipFromTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipFromTrace_tracePoly : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P → P.natDegree = 2 * m → LehmerMahler.recipFromTrace m (LehmerMahler.tracePoly P) = P
+'LehmerMahler.recipFromTrace_tracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_eq_of_recipFromTrace : ∀ {P Q : Polynomial ℤ} {m : ℕ},
+  Q.natDegree = m → Q ≠ 0 → LehmerMahler.recipFromTrace m Q = P → LehmerMahler.tracePoly P = Q
+'LehmerMahler.tracePoly_eq_of_recipFromTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_natDegree : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P → P ≠ 0 → P.natDegree = 2 * m → (LehmerMahler.tracePoly P).natDegree = m
+'LehmerMahler.tracePoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_leadingCoeff : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P → P ≠ 0 → P.natDegree = 2 * m → (LehmerMahler.tracePoly P).leadingCoeff = P.leadingCoeff
+'LehmerMahler.tracePoly_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_monic : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P → P.Monic → P.natDegree = 2 * m → (LehmerMahler.tracePoly P).Monic
+'LehmerMahler.tracePoly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_spec : ∀ {K : Type u_1} [inst : Field K] {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P →
+    P.natDegree = 2 * m →
+      ∀ {x : K}, x ≠ 0 → (Polynomial.aeval x) P = x ^ m * (Polynomial.aeval (x + x⁻¹)) (LehmerMahler.tracePoly P)
+'LehmerMahler.tracePoly_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_eval_two : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P → P.natDegree = 2 * m → Polynomial.eval 2 (LehmerMahler.tracePoly P) = Polynomial.eval 1 P
+'LehmerMahler.tracePoly_eval_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.tracePoly_eval_neg_two : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsSelfRecip P →
+    P.natDegree = 2 * m → (-1) ^ m * Polynomial.eval (-2) (LehmerMahler.tracePoly P) = Polynomial.eval (-1) P
+'LehmerMahler.tracePoly_eval_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC : Polynomial ℂ → ℝ
+'LehmerMahler.mahlerMeasureC' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure : Polynomial ℤ → ℝ
+'LehmerMahler.mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_eq_mahlerMeasureC : ∀ (P : Polynomial ℤ),
+  LehmerMahler.mahlerMeasure P = LehmerMahler.mahlerMeasureC (Polynomial.map (Int.castRingHom ℂ) P)
+'LehmerMahler.mahlerMeasure_eq_mahlerMeasureC' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_zero : LehmerMahler.mahlerMeasureC 0 = 0
+'LehmerMahler.mahlerMeasureC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_zero : LehmerMahler.mahlerMeasure 0 = 0
+'LehmerMahler.mahlerMeasure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_C : ∀ (c : ℂ), LehmerMahler.mahlerMeasureC (Polynomial.C c) = ‖c‖
+'LehmerMahler.mahlerMeasureC_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_one : LehmerMahler.mahlerMeasureC 1 = 1
+'LehmerMahler.mahlerMeasureC_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_C : ∀ (c : ℤ), LehmerMahler.mahlerMeasure (Polynomial.C c) = |↑c|
+'LehmerMahler.mahlerMeasure_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_one : LehmerMahler.mahlerMeasure 1 = 1
+'LehmerMahler.mahlerMeasure_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_X_sub_C : ∀ (r : ℂ), LehmerMahler.mahlerMeasureC (Polynomial.X - Polynomial.C r) = max 1 ‖r‖
+'LehmerMahler.mahlerMeasureC_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_X : LehmerMahler.mahlerMeasure Polynomial.X = 1
+'LehmerMahler.mahlerMeasure_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_mul : ∀ (P Q : Polynomial ℂ),
+  LehmerMahler.mahlerMeasureC (P * Q) = LehmerMahler.mahlerMeasureC P * LehmerMahler.mahlerMeasureC Q
+'LehmerMahler.mahlerMeasureC_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_mul : ∀ (P Q : Polynomial ℤ),
+  LehmerMahler.mahlerMeasure (P * Q) = LehmerMahler.mahlerMeasure P * LehmerMahler.mahlerMeasure Q
+'LehmerMahler.mahlerMeasure_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_neg : ∀ (P : Polynomial ℤ), LehmerMahler.mahlerMeasure (-P) = LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_ge_leadingCoeff : ∀ (P : Polynomial ℂ), ‖P.leadingCoeff‖ ≤ LehmerMahler.mahlerMeasureC P
+'LehmerMahler.mahlerMeasureC_ge_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasureC_pos : ∀ {P : Polynomial ℂ}, P ≠ 0 → 0 < LehmerMahler.mahlerMeasureC P
+'LehmerMahler.mahlerMeasureC_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_ge_leadingCoeff : ∀ (P : Polynomial ℤ), |↑P.leadingCoeff| ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_ge_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_ge_one : ∀ {P : Polynomial ℤ}, P ≠ 0 → 1 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_pos : ∀ {P : Polynomial ℤ}, P ≠ 0 → 0 < LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_dvd_le : ∀ {P Q : Polynomial ℤ},
+  Q ≠ 0 → P ∣ Q → LehmerMahler.mahlerMeasure P ≤ LehmerMahler.mahlerMeasure Q
+'LehmerMahler.mahlerMeasure_dvd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasureC_root_le : ∀ {P : Polynomial ℂ},
+  P ≠ 0 → ∀ {r : ℂ}, P.IsRoot r → ‖P.leadingCoeff‖ * max 1 ‖r‖ ≤ LehmerMahler.mahlerMeasureC P
+'LehmerMahler.mahlerMeasureC_root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_root_le : ∀ {P : Polynomial ℤ},
+  P ≠ 0 → ∀ {r : ℂ}, (Polynomial.aeval r) P = 0 → max 1 ‖r‖ ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasureC_prod_linear : ∀ (P : Polynomial ℂ),
+  P = Polynomial.C P.leadingCoeff * (Multiset.map (fun r => Polynomial.X - Polynomial.C r) P.roots).prod
+'LehmerMahler.mahlerMeasureC_prod_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasureC_reverse : ∀ {P : Polynomial ℂ},
+  P.coeff 0 ≠ 0 → LehmerMahler.mahlerMeasureC P.reverse = LehmerMahler.mahlerMeasureC P
+'LehmerMahler.mahlerMeasureC_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_recip : ∀ {P : Polynomial ℤ},
+  P.coeff 0 ≠ 0 → LehmerMahler.mahlerMeasure (LehmerMahler.recipPoly P) = LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_ge_constCoeff : ∀ {P : Polynomial ℤ},
+  P.coeff 0 ≠ 0 → |↑(P.coeff 0)| ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_ge_constCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_comp_neg_X : ∀ (P : Polynomial ℤ),
+  LehmerMahler.mahlerMeasure (P.comp (-Polynomial.X)) = LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_comp_neg_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_cyclotomic : ∀ {n : ℕ}, 1 ≤ n → LehmerMahler.mahlerMeasure (Polynomial.cyclotomic n ℤ) = 1
+'LehmerMahler.mahlerMeasure_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.log_mahlerMeasureC_eq_circleAverage : ∀ {P : Polynomial ℂ},
+  P ≠ 0 → Real.log (LehmerMahler.mahlerMeasureC P) = Real.circleAverage (fun z => Real.log ‖Polynomial.eval z P‖) 0 1
+'LehmerMahler.log_mahlerMeasureC_eq_circleAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.log_mahlerMeasure_eq_circleAverage : ∀ {P : Polynomial ℤ},
+  P ≠ 0 → Real.log (LehmerMahler.mahlerMeasure P) = Real.circleAverage (fun z => Real.log ‖(Polynomial.aeval z) P‖) 0 1
+'LehmerMahler.log_mahlerMeasure_eq_circleAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasureC_expand : ∀ {P : Polynomial ℂ},
+  P ≠ 0 → ∀ {g : ℕ}, 1 ≤ g → LehmerMahler.mahlerMeasureC ((Polynomial.expand ℂ g) P) = LehmerMahler.mahlerMeasureC P
+'LehmerMahler.mahlerMeasureC_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_expand : ∀ {P : Polynomial ℤ},
+  P ≠ 0 → ∀ {g : ℕ}, 1 ≤ g → LehmerMahler.mahlerMeasure ((Polynomial.expand ℤ g) P) = LehmerMahler.mahlerMeasure P
+'LehmerMahler.mahlerMeasure_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.plasticPoly : Polynomial ℤ
+'LehmerMahler.plasticPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.theta0 : ℝ
+'LehmerMahler.theta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.plasticPoly_mahlerMeasure_bracket : ∃ r,
+  1324717 / 1000000 < r ∧ r < 1324718 / 1000000 ∧ r ^ 3 - r - 1 = 0 ∧ LehmerMahler.theta0 = r
+'LehmerMahler.plasticPoly_mahlerMeasure_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.theta0_gt_lo : 1324717 / 1000000 < LehmerMahler.theta0
+'LehmerMahler.theta0_gt_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.theta0_lt_hi : LehmerMahler.theta0 < 1324718 / 1000000
+'LehmerMahler.theta0_lt_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerPoly : Polynomial ℤ
+'LehmerMahler.lehmerPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly : Polynomial ℤ
+'LehmerMahler.lehmerTracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0 : ℝ
+'LehmerMahler.omega0' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.gammaSub : ℚ
+'LehmerMahler.gammaSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.gammaSup : ℚ
+'LehmerMahler.gammaSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_natDegree : LehmerMahler.lehmerTracePoly.natDegree = 5
+'LehmerMahler.lehmerTracePoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_ne_zero : LehmerMahler.lehmerTracePoly ≠ 0
+'LehmerMahler.lehmerTracePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerPoly_eq_recipFromTrace : LehmerMahler.recipFromTrace 5 LehmerMahler.lehmerTracePoly =
+  LehmerMahler.lehmerPoly
+'LehmerMahler.lehmerPoly_eq_recipFromTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerPoly_isSelfRecip : LehmerMahler.IsSelfRecip LehmerMahler.lehmerPoly
+'LehmerMahler.lehmerPoly_isSelfRecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerPoly_natDegree : LehmerMahler.lehmerPoly.natDegree = 10
+'LehmerMahler.lehmerPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerPoly_tracePoly : LehmerMahler.tracePoly LehmerMahler.lehmerPoly = LehmerMahler.lehmerTracePoly
+'LehmerMahler.lehmerPoly_tracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_eval_gammaSub : (Polynomial.aeval LehmerMahler.gammaSub) LehmerMahler.lehmerTracePoly =
+  -37717322096892811638008143 / 10 ^ 30
+'LehmerMahler.lehmerTracePoly_eval_gammaSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_eval_gammaSub_neg : (Polynomial.aeval LehmerMahler.gammaSub) LehmerMahler.lehmerTracePoly <
+  0
+'LehmerMahler.lehmerTracePoly_eval_gammaSub_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_eval_gammaSup_pos : 0 <
+  (Polynomial.aeval LehmerMahler.gammaSup) LehmerMahler.lehmerTracePoly
+'LehmerMahler.lehmerTracePoly_eval_gammaSup_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasureC_quad_of_abs_lt_two : ∀ {γ : ℝ},
+  -2 < γ → γ < 2 → LehmerMahler.mahlerMeasureC (Polynomial.X ^ 2 - Polynomial.C ↑γ * Polynomial.X + 1) = 1
+'LehmerMahler.mahlerMeasureC_quad_of_abs_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasureC_quad_of_two_lt : ∀ {γ : ℝ},
+  2 < γ →
+    ∃ τ, 1 < τ ∧ τ + τ⁻¹ = γ ∧ LehmerMahler.mahlerMeasureC (Polynomial.X ^ 2 - Polynomial.C ↑γ * Polynomial.X + 1) = τ
+'LehmerMahler.mahlerMeasureC_quad_of_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipFromTrace_eq_prod_quad : ∀ {m : ℕ} {Q : Polynomial ℤ} {γs : Fin m → ℝ},
+  Q.natDegree ≤ m →
+    Polynomial.map (Int.castRingHom ℝ) Q = ∏ i, (Polynomial.X - Polynomial.C (γs i)) →
+      Polynomial.map (Int.castRingHom ℂ) (LehmerMahler.recipFromTrace m Q) =
+        ∏ i, (Polynomial.X ^ 2 - Polynomial.C ↑(γs i) * Polynomial.X + 1)
+'LehmerMahler.recipFromTrace_eq_prod_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_roots_structure : ∃ γ₁ γs,
+  ↑LehmerMahler.gammaSub < γ₁ ∧
+    γ₁ < ↑LehmerMahler.gammaSup ∧
+      (∀ (i : Fin 4), -2 < γs i ∧ γs i < 2) ∧
+        Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly =
+            (Polynomial.X - Polynomial.C γ₁) * ∏ i, (Polynomial.X - Polynomial.C (γs i)) ∧
+          1 < LehmerMahler.omega0 ∧ LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ = γ₁
+'LehmerMahler.lehmerTracePoly_roots_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0_gt_one : 1 < LehmerMahler.omega0
+'LehmerMahler.omega0_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0_trace_gt_gammaSub : ↑LehmerMahler.gammaSub < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹
+'LehmerMahler.omega0_trace_gt_gammaSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0_trace_lt_gammaSup : LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ < ↑LehmerMahler.gammaSup
+'LehmerMahler.omega0_trace_lt_gammaSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0_gt_lo : 1176280 / 1000000 < LehmerMahler.omega0
+'LehmerMahler.omega0_gt_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0_lt_hi : LehmerMahler.omega0 < 1176281 / 1000000
+'LehmerMahler.omega0_lt_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.omega0_lt_six_fifths : LehmerMahler.omega0 < 6 / 5
+'LehmerMahler.omega0_lt_six_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.six_fifths_lt_theta0 : 6 / 5 < LehmerMahler.theta0
+'LehmerMahler.six_fifths_lt_theta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.SmythHypothesis : Prop
+'LehmerMahler.SmythHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_eq_constCoeff_mul_of_mahler_eq_one : ∀ {P : Polynomial ℤ},
+  P.Monic → P.coeff 0 ≠ 0 → LehmerMahler.mahlerMeasure P = 1 → LehmerMahler.recipPoly P = Polynomial.C (P.coeff 0) * P
+'LehmerMahler.recipPoly_eq_constCoeff_mul_of_mahler_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.exists_irreducible_factor_mahler_gt_one : ∀ {P : Polynomial ℤ},
+  P ≠ 0 →
+    P.coeff 0 ≠ 0 →
+      1 < LehmerMahler.mahlerMeasure P → ∃ R, Irreducible R ∧ R ∣ P ∧ R.coeff 0 ≠ 0 ∧ 1 < LehmerMahler.mahlerMeasure R
+'LehmerMahler.exists_irreducible_factor_mahler_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.cyclotomic_four_int : Polynomial.cyclotomic 4 ℤ = Polynomial.X ^ 2 + 1
+'LehmerMahler.cyclotomic_four_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_monomial_barrier : ∀ {c : ℤ},
+  c ≠ 0 → LehmerMahler.mahlerMeasure (Polynomial.C c) = 1 ∨ 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.C c)
+'LehmerMahler.mahlerMeasure_monomial_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_binomial : ∀ {d : ℕ},
+  1 ≤ d →
+    ∀ {c₁ c₀ : ℤ},
+      c₁ ≠ 0 →
+        c₀ ≠ 0 → LehmerMahler.mahlerMeasure (Polynomial.C c₁ * Polynomial.X ^ d + Polynomial.C c₀) = max |↑c₁| |↑c₀|
+'LehmerMahler.mahlerMeasure_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_binomial_barrier : ∀ {d : ℕ},
+  1 ≤ d →
+    ∀ {c₁ c₀ : ℤ},
+      c₁ ≠ 0 →
+        c₀ ≠ 0 →
+          LehmerMahler.mahlerMeasure (Polynomial.C c₁ * Polynomial.X ^ d + Polynomial.C c₀) = 1 ∨
+            2 ≤ LehmerMahler.mahlerMeasure (Polynomial.C c₁ * Polynomial.X ^ d + Polynomial.C c₀)
+'LehmerMahler.mahlerMeasure_binomial_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mahlerMeasure_unit_quad_pos : ∀ (c : ℤ),
+  (|c| ≤ 2 → LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X + 1) = 1) ∧
+    (3 ≤ |c| →
+      (|↑c| + √(↑c ^ 2 - 4)) / 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X + 1) ∧
+        (3 + √5) / 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X + 1) ∧
+          LehmerMahler.theta0 < LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X + 1))
+'LehmerMahler.mahlerMeasure_unit_quad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.mahlerMeasure_unit_quad_neg : ∀ {c : ℤ},
+  c ≠ 0 →
+    (|↑c| + √(↑c ^ 2 + 4)) / 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X - 1) ∧
+      (1 + √5) / 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X - 1) ∧
+        LehmerMahler.theta0 < LehmerMahler.mahlerMeasure (Polynomial.X ^ 2 + Polynomial.C c * Polynomial.X - 1)
+'LehmerMahler.mahlerMeasure_unit_quad_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.unit_root_divisor_mahler_eq_one : ∀ {P R Q : Polynomial ℤ},
+  |P.leadingCoeff| = 1 →
+    R ∣ P →
+      R.coeff 0 ≠ 0 →
+        Q ≠ 0 → R ∣ Q → (∀ (z : ℂ), z ≠ 0 → (Polynomial.aeval z) Q = 0 → ‖z‖ = 1) → LehmerMahler.mahlerMeasure R = 1
+'LehmerMahler.unit_root_divisor_mahler_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.binomial_unit_diff_roots_norm_one : ∀ {a b : ℕ},
+  a ≠ b →
+    ∀ {σ η : ℤ},
+      σ * σ = 1 →
+        η * η = 1 →
+          ∀ {z : ℂ},
+            z ≠ 0 →
+              (Polynomial.aeval z) (Polynomial.C σ * Polynomial.X ^ a - Polynomial.C η * Polynomial.X ^ b) = 0 → ‖z‖ = 1
+'LehmerMahler.binomial_unit_diff_roots_norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_trinomial : ∀ {a d : ℕ},
+  0 < a →
+    a < d →
+      ∀ {a_d c a_0 : ℤ},
+        a_d ≠ 0 →
+          LehmerMahler.recipPoly
+              (Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0) =
+            Polynomial.C a_0 * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ (d - a) + Polynomial.C a_d
+'LehmerMahler.recipPoly_trinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.trinomial_unit_dichotomy : ∀ {a d : ℕ},
+  0 < a →
+    a < d →
+      ∀ {a_d c a_0 : ℤ},
+        a_d * a_d = 1 →
+          a_0 * a_0 = 1 →
+            c ≠ 0 →
+              have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;
+              d = 2 * a ∧
+                  a_0 = a_d ∧
+                    P =
+                      Polynomial.C a_d *
+                        (Polynomial.expand ℤ a) (Polynomial.X ^ 2 + Polynomial.C (a_d * c) * Polynomial.X + 1) ∨
+                d = 2 * a ∧
+                    a_0 = -a_d ∧
+                      P =
+                        Polynomial.C a_d *
+                          (Polynomial.expand ℤ a) (Polynomial.X ^ 2 + Polynomial.C (a_d * c) * Polynomial.X - 1) ∨
+                  d ≠ 2 * a ∧
+                    Polynomial.C a_0 * P - Polynomial.C a_d * LehmerMahler.recipPoly P =
+                        Polynomial.C c *
+                          (Polynomial.C a_0 * Polynomial.X ^ a - Polynomial.C a_d * Polynomial.X ^ (d - a)) ∧
+                      Polynomial.C a_0 * P - Polynomial.C a_d * LehmerMahler.recipPoly P ≠ 0 ∧
+                        ∀ (z : ℂ),
+                          z ≠ 0 →
+                            (Polynomial.aeval z) (Polynomial.C a_0 * P - Polynomial.C a_d * LehmerMahler.recipPoly P) =
+                                0 →
+                              ‖z‖ = 1
+'LehmerMahler.trinomial_unit_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.trinomial_mahlerMeasure_barrier : LehmerMahler.SmythHypothesis →
+  ∀ {a d : ℕ},
+    0 < a →
+      a < d →
+        ∀ {a_d c a_0 : ℤ},
+          a_d ≠ 0 →
+            c ≠ 0 →
+              a_0 ≠ 0 →
+                have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;
+                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.trinomial_mahlerMeasure_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.newmanTrinomial_deg5_mahlerMeasure : Polynomial.X ^ 5 + Polynomial.X ^ 4 + 1 =
+    Polynomial.cyclotomic 3 ℤ * (Polynomial.X ^ 3 - Polynomial.X + 1) ∧
+  LehmerMahler.mahlerMeasure (Polynomial.X ^ 5 + Polynomial.X ^ 4 + 1) = LehmerMahler.theta0
+'LehmerMahler.newmanTrinomial_deg5_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.recipPoly_quadrinomial : ∀ {a b d : ℕ},
+  0 < a →
+    a < b →
+      b < d →
+        ∀ (c₂ c₁ σ : ℤ),
+          LehmerMahler.recipPoly
+              (Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                Polynomial.C σ) =
+            Polynomial.C σ * Polynomial.X ^ d + Polynomial.C c₁ * Polynomial.X ^ (d - a) +
+                Polynomial.C c₂ * Polynomial.X ^ (d - b) +
+              1
+'LehmerMahler.recipPoly_quadrinomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.quadrinomial_diff_factorization : ∀ {a b d : ℕ},
+  0 < a →
+    a < b →
+      b < d →
+        ∀ (c₁ : ℤ) {σ η : ℤ},
+          σ * σ = 1 →
+            η * η = 1 →
+              have P :=
+                Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                  Polynomial.C σ;
+              Polynomial.C σ * P - LehmerMahler.recipPoly P =
+                Polynomial.C c₁ * (Polynomial.C σ * Polynomial.X ^ a - Polynomial.C η * Polynomial.X ^ (d - b)) *
+                  (Polynomial.C η * Polynomial.X ^ (b - a) + 1)
+'LehmerMahler.quadrinomial_diff_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.quadrinomial_diff_eq_zero_iff : ∀ {a b d : ℕ},
+  0 < a →
+    a < b →
+      b < d →
+        ∀ {c₁ σ η : ℤ},
+          c₁ ≠ 0 →
+            σ * σ = 1 →
+              η * η = 1 →
+                have P :=
+                  Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                    Polynomial.C σ;
+                Polynomial.C σ * P = LehmerMahler.recipPoly P ↔ a + b = d ∧ σ = η
+'LehmerMahler.quadrinomial_diff_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.quadrinomial_height1_selfRecip_factor : ∀ {a b d : ℕ},
+  0 < a →
+    a < b →
+      b < d →
+        ∀ {c₁ σ : ℤ},
+          c₁ * c₁ = 1 →
+            σ * σ = 1 →
+              a + b = d →
+                have P :=
+                  Polynomial.X ^ d + Polynomial.C (σ * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                    Polynomial.C σ;
+                P = (Polynomial.X ^ (d - a) + Polynomial.C c₁) * (Polynomial.X ^ a + Polynomial.C (σ * c₁)) ∧
+                  LehmerMahler.mahlerMeasure P = 1
+'LehmerMahler.quadrinomial_height1_selfRecip_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.quadrinomial_equal_inner_barrier : LehmerMahler.SmythHypothesis →
+  ∀ {a b d : ℕ},
+    0 < a →
+      a < b →
+        b < d →
+          ∀ {c₁ σ η : ℤ},
+            c₁ ≠ 0 →
+              σ * σ = 1 →
+                η * η = 1 →
+                  ¬(a + b = d ∧ σ = η) →
+                    have P :=
+                      Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                        Polynomial.C σ;
+                    1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.quadrinomial_equal_inner_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.quadrinomial_height1_barrier : LehmerMahler.SmythHypothesis →
+  ∀ {a b d : ℕ},
+    0 < a →
+      a < b →
+        b < d →
+          ∀ {c₂ c₁ σ : ℤ},
+            c₂ * c₂ = 1 →
+              c₁ * c₁ = 1 →
+                σ * σ = 1 →
+                  have P :=
+                    Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                      Polynomial.C σ;
+                  LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.quadrinomial_height1_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.quadrinomial_theta0_witnesses : (Polynomial.X ^ 4 - Polynomial.X ^ 2 - Polynomial.X + 1 =
+      Polynomial.cyclotomic 1 ℤ * (Polynomial.X ^ 3 + Polynomial.X ^ 2 - 1) ∧
+    LehmerMahler.mahlerMeasure (Polynomial.X ^ 4 - Polynomial.X ^ 2 - Polynomial.X + 1) = LehmerMahler.theta0) ∧
+  Polynomial.X ^ 6 + Polynomial.X ^ 5 + Polynomial.X ^ 3 + 1 =
+      Polynomial.cyclotomic 2 ℤ * Polynomial.cyclotomic 4 ℤ * (Polynomial.X ^ 3 - Polynomial.X + 1) ∧
+    LehmerMahler.mahlerMeasure (Polynomial.X ^ 6 + Polynomial.X ^ 5 + Polynomial.X ^ 3 + 1) = LehmerMahler.theta0
+'LehmerMahler.quadrinomial_theta0_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.self_inversive_below_theta0 : LehmerMahler.SmythHypothesis →
+  ∀ {P : Polynomial ℤ},
+    P.Monic →
+      ∀ {σ : ℤ},
+        σ = 1 ∨ σ = -1 →
+          P.coeff 0 = σ →
+            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P
+'LehmerMahler.self_inversive_below_theta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.height1_pentanomial_selfRecip_canonical : ∀ {a b c d : ℕ},
+  0 < a →
+    a < b →
+      b < c →
+        c < d →
+          ∀ {c₁ c₂ c₃ σ : ℤ},
+            c₁ * c₁ = 1 →
+              c₂ * c₂ = 1 →
+                c₃ * c₃ = 1 →
+                  σ * σ = 1 →
+                    LehmerMahler.recipPoly
+                          (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b +
+                              Polynomial.C c₁ * Polynomial.X ^ a +
+                            Polynomial.C σ) =
+                        Polynomial.C σ *
+                          (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b +
+                              Polynomial.C c₁ * Polynomial.X ^ a +
+                            Polynomial.C σ) →
+                      d = 2 * b ∧
+                        σ = 1 ∧
+                          c = 2 * b - a ∧
+                            c₃ = c₁ ∧
+                              Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c +
+                                      Polynomial.C c₂ * Polynomial.X ^ b +
+                                    Polynomial.C c₁ * Polynomial.X ^ a +
+                                  Polynomial.C σ =
+                                (Polynomial.X ^ (2 * b - a) + Polynomial.C c₁) * (Polynomial.X ^ a + Polynomial.C c₁) +
+                                  Polynomial.C c₂ * Polynomial.X ^ b
+'LehmerMahler.height1_pentanomial_selfRecip_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.trace_root_bound_of_mahler_lt_plastic : ∀ {R : Polynomial ℤ} {r : ℕ},
+  LehmerMahler.IsSelfRecip R →
+    R.Monic →
+      R.natDegree = 2 * r →
+        LehmerMahler.mahlerMeasure R < 1324718 / 1000000 →
+          ∀ {γ : ℂ}, (Polynomial.aeval γ) (LehmerMahler.tracePoly R) = 0 → ‖γ‖ < 52 / 25
+'LehmerMahler.trace_root_bound_of_mahler_lt_plastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.prefilter_eval_four_lower_bound : ∀ {R : Polynomial ℤ} {r : ℕ},
+  LehmerMahler.IsSelfRecip R →
+    R.Monic →
+      R.natDegree = 2 * r →
+        2 ≤ r →
+          LehmerMahler.mahlerMeasure R < 1324718 / 1000000 →
+            47089 / 625 < |↑(Polynomial.eval 4 R)| ∧ 75 < (Polynomial.eval 4 R).natAbs
+'LehmerMahler.prefilter_eval_four_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.prefilter_gcd_sound : LehmerMahler.SmythHypothesis →
+  ∀ {P : Polynomial ℤ},
+    P.Monic →
+      ∀ {σ : ℤ},
+        σ = 1 ∨ σ = -1 →
+          P.coeff 0 = σ →
+            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →
+              have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;
+              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs
+'LehmerMahler.prefilter_gcd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.prefilter_gcd_sound_independent : LehmerMahler.SmythHypothesis →
+  ∀ {P : Polynomial ℤ},
+    P.Monic →
+      ∀ {σ : ℤ},
+        σ = 1 ∨ σ = -1 →
+          P.coeff 0 = σ →
+            1 < LehmerMahler.mahlerMeasure P →
+              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →
+                have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;
+                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs
+'LehmerMahler.prefilter_gcd_sound_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12A : Polynomial ℤ
+'LehmerMahler.pentaDeg12A' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12B : Polynomial ℤ
+'LehmerMahler.pentaDeg12B' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg14Neg : Polynomial ℤ
+'LehmerMahler.pentaDeg14Neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaNewmanDeg14 : Polynomial ℤ
+'LehmerMahler.pentaNewmanDeg14' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.cyclotomic_five_int : Polynomial.cyclotomic 5 ℤ =
+  Polynomial.X ^ 4 + Polynomial.X ^ 3 + Polynomial.X ^ 2 + Polynomial.X + 1
+'LehmerMahler.cyclotomic_five_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.cyclotomic_ten_int : Polynomial.cyclotomic 10 ℤ =
+  Polynomial.X ^ 4 - Polynomial.X ^ 3 + Polynomial.X ^ 2 - Polynomial.X + 1
+'LehmerMahler.cyclotomic_ten_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12A_eq : LehmerMahler.pentaDeg12A = Polynomial.cyclotomic 6 ℤ * LehmerMahler.lehmerPoly
+'LehmerMahler.pentaDeg12A_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12B_eq : LehmerMahler.pentaDeg12B =
+  Polynomial.cyclotomic 3 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X)
+'LehmerMahler.pentaDeg12B_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg14Neg_eq : LehmerMahler.pentaDeg14Neg = Polynomial.cyclotomic 10 ℤ * LehmerMahler.lehmerPoly
+'LehmerMahler.pentaDeg14Neg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaNewmanDeg14_eq : LehmerMahler.pentaNewmanDeg14 =
+  Polynomial.cyclotomic 5 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X)
+'LehmerMahler.pentaNewmanDeg14_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12A_mahlerMeasure : LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12A = LehmerMahler.omega0
+'LehmerMahler.pentaDeg12A_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12B_mahlerMeasure : LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12B = LehmerMahler.omega0
+'LehmerMahler.pentaDeg12B_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg14Neg_mahlerMeasure : LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg14Neg = LehmerMahler.omega0
+'LehmerMahler.pentaDeg14Neg_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaNewmanDeg14_mahlerMeasure : LehmerMahler.mahlerMeasure LehmerMahler.pentaNewmanDeg14 =
+  LehmerMahler.omega0
+'LehmerMahler.pentaNewmanDeg14_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaNewmanDeg14_sparsity_and_newman : LehmerMahler.pentaNewmanDeg14.support = {0, 3, 7, 11, 14} ∧
+  LehmerMahler.pentaNewmanDeg14.support.card = 5 ∧
+    ∀ (k : ℕ), LehmerMahler.pentaNewmanDeg14.coeff k = 0 ∨ LehmerMahler.pentaNewmanDeg14.coeff k = 1
+'LehmerMahler.pentaNewmanDeg14_sparsity_and_newman' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12A_sparsity_and_height1 : LehmerMahler.pentaDeg12A.support = {0, 5, 6, 7, 12} ∧
+  LehmerMahler.pentaDeg12A.support.card = 5 ∧
+    ∀ (k : ℕ),
+      LehmerMahler.pentaDeg12A.coeff k = -1 ∨
+        LehmerMahler.pentaDeg12A.coeff k = 0 ∨ LehmerMahler.pentaDeg12A.coeff k = 1
+'LehmerMahler.pentaDeg12A_sparsity_and_height1' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg12B_sparsity_and_height1 : LehmerMahler.pentaDeg12B.support = {0, 5, 6, 7, 12} ∧
+  LehmerMahler.pentaDeg12B.support.card = 5 ∧
+    ∀ (k : ℕ),
+      LehmerMahler.pentaDeg12B.coeff k = -1 ∨
+        LehmerMahler.pentaDeg12B.coeff k = 0 ∨ LehmerMahler.pentaDeg12B.coeff k = 1
+'LehmerMahler.pentaDeg12B_sparsity_and_height1' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.pentaDeg14Neg_sparsity_and_height1 : LehmerMahler.pentaDeg14Neg.support = {0, 3, 7, 11, 14} ∧
+  LehmerMahler.pentaDeg14Neg.support.card = 5 ∧
+    ∀ (k : ℕ),
+      LehmerMahler.pentaDeg14Neg.coeff k = -1 ∨
+        LehmerMahler.pentaDeg14Neg.coeff k = 0 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 1
+'LehmerMahler.pentaDeg14Neg_sparsity_and_height1' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.prop1C_pentanomial_omega0_witnesses : (LehmerMahler.pentaDeg12A =
+      Polynomial.cyclotomic 6 ℤ * LehmerMahler.lehmerPoly ∧
+    LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12A = LehmerMahler.omega0 ∧
+      LehmerMahler.pentaDeg12A.support = {0, 5, 6, 7, 12} ∧
+        LehmerMahler.pentaDeg12A.support.card = 5 ∧
+          ∀ (k : ℕ),
+            LehmerMahler.pentaDeg12A.coeff k = -1 ∨
+              LehmerMahler.pentaDeg12A.coeff k = 0 ∨ LehmerMahler.pentaDeg12A.coeff k = 1) ∧
+  (LehmerMahler.pentaDeg12B = Polynomial.cyclotomic 3 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧
+      LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12B = LehmerMahler.omega0 ∧
+        LehmerMahler.pentaDeg12B.support = {0, 5, 6, 7, 12} ∧
+          LehmerMahler.pentaDeg12B.support.card = 5 ∧
+            ∀ (k : ℕ),
+              LehmerMahler.pentaDeg12B.coeff k = -1 ∨
+                LehmerMahler.pentaDeg12B.coeff k = 0 ∨ LehmerMahler.pentaDeg12B.coeff k = 1) ∧
+    (LehmerMahler.pentaDeg14Neg = Polynomial.cyclotomic 10 ℤ * LehmerMahler.lehmerPoly ∧
+        LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg14Neg = LehmerMahler.omega0 ∧
+          LehmerMahler.pentaDeg14Neg.support = {0, 3, 7, 11, 14} ∧
+            LehmerMahler.pentaDeg14Neg.support.card = 5 ∧
+              ∀ (k : ℕ),
+                LehmerMahler.pentaDeg14Neg.coeff k = -1 ∨
+                  LehmerMahler.pentaDeg14Neg.coeff k = 0 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 1) ∧
+      LehmerMahler.pentaNewmanDeg14 = Polynomial.cyclotomic 5 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧
+        LehmerMahler.mahlerMeasure LehmerMahler.pentaNewmanDeg14 = LehmerMahler.omega0 ∧
+          LehmerMahler.pentaNewmanDeg14.support = {0, 3, 7, 11, 14} ∧
+            LehmerMahler.pentaNewmanDeg14.support.card = 5 ∧
+              ∀ (k : ℕ), LehmerMahler.pentaNewmanDeg14.coeff k = 0 ∨ LehmerMahler.pentaNewmanDeg14.coeff k = 1
+'LehmerMahler.prop1C_pentanomial_omega0_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.trace_eval_two_sub_neg_two_mod_four : ∀ (Q : Polynomial ℤ),
+  4 ∣ Polynomial.eval 2 Q - Polynomial.eval (-2) Q
+'LehmerMahler.trace_eval_two_sub_neg_two_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight : ∀ (Q : Polynomial ℤ),
+  8 ∣ Polynomial.eval 2 Q + Polynomial.eval (-2) Q - 2 * Polynomial.eval 0 Q
+'LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LehmerMahler.recipFromTrace_even_evals : ∀ (s : ℕ) (Q : Polynomial ℤ),
+  Q.natDegree ≤ 2 * s →
+    Polynomial.eval 1 (LehmerMahler.recipFromTrace (2 * s) Q) = Polynomial.eval 2 Q ∧
+      Polynomial.eval (-1) (LehmerMahler.recipFromTrace (2 * s) Q) = Polynomial.eval (-2) Q ∧
+        (Polynomial.aeval Complex.I) (LehmerMahler.recipFromTrace (2 * s) Q) = ↑((-1) ^ s * Polynomial.eval 0 Q) ∧
+          ‖(Polynomial.aeval Complex.I) (LehmerMahler.recipFromTrace (2 * s) Q)‖ = |↑(Polynomial.eval 0 Q)|
+'LehmerMahler.recipFromTrace_even_evals' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.IsNormalizedSalemTrace : Polynomial ℤ → ℕ → Prop
+'LehmerMahler.IsNormalizedSalemTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.IsNormalizedSalemPoly : Polynomial ℤ → ℕ → Prop
+'LehmerMahler.IsNormalizedSalemPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.salemPoly_mahlerMeasure_trace : ∀ {P : Polynomial ℤ} {m : ℕ},
+  LehmerMahler.IsNormalizedSalemPoly P m →
+    ∀ {γ₁ : ℝ} {γs : Fin (m - 1) → ℝ},
+      2 < γ₁ →
+        (∀ (i : Fin (m - 1)), -2 < γs i ∧ γs i < 2) →
+          Polynomial.map (Int.castRingHom ℝ) (LehmerMahler.tracePoly P) =
+              (Polynomial.X - Polynomial.C γ₁) * ∏ i, (Polynomial.X - Polynomial.C (γs i)) →
+            1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.mahlerMeasure P + (LehmerMahler.mahlerMeasure P)⁻¹ = γ₁
+'LehmerMahler.salemPoly_mahlerMeasure_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.salem_even_Q_signs : ∀ {Q : Polynomial ℤ} {s : ℕ},
+  LehmerMahler.IsNormalizedSalemTrace Q (2 * s) → Polynomial.eval 2 Q ≤ -1 ∧ 1 ≤ Polynomial.eval (-2) Q
+'LehmerMahler.salem_even_Q_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.salem_even_gross_mcmullen : ∀ {Q : Polynomial ℤ} {s : ℕ},
+  LehmerMahler.IsNormalizedSalemTrace Q (2 * s) →
+    4 ≤ |Polynomial.eval 2 Q| + |Polynomial.eval (-2) Q| ∧ 3 ≤ |Polynomial.eval 2 Q * Polynomial.eval (-2) Q|
+'LehmerMahler.salem_even_gross_mcmullen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.salem_even_mod8_second_branch : ∀ {Q : Polynomial ℤ} {s : ℕ},
+  LehmerMahler.IsNormalizedSalemTrace Q (2 * s) →
+    |Polynomial.eval 2 Q| = 2 →
+      |Polynomial.eval (-2) Q| = 2 →
+        Polynomial.eval 0 Q ≠ 0 →
+          Polynomial.eval 2 Q = -2 ∧
+            Polynomial.eval (-2) Q = 2 ∧
+              4 ∣ Polynomial.eval 0 Q ∧
+                4 ≤ |Polynomial.eval 0 Q| ∧
+                  64 ≤ |Polynomial.eval 2 Q * Polynomial.eval (-2) Q * Polynomial.eval 0 Q ^ 2|
+'LehmerMahler.salem_even_mod8_second_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.salemPoly_mod8_dichotomy : ∀ {P : Polynomial ℤ} {s : ℕ},
+  LehmerMahler.IsNormalizedSalemPoly P (2 * s) →
+    Polynomial.eval 1 P ≤ -1 ∧
+      1 ≤ Polynomial.eval (-1) P ∧
+        4 ≤ |Polynomial.eval 1 P| + |Polynomial.eval (-1) P| ∧
+          3 ≤ |Polynomial.eval 1 P * Polynomial.eval (-1) P| ∧
+            (|Polynomial.eval 1 P| = 2 →
+              |Polynomial.eval (-1) P| = 2 →
+                (Polynomial.aeval Complex.I) P ≠ 0 →
+                  4 ≤ ‖(Polynomial.aeval Complex.I) P‖ ∧
+                    64 ≤ |↑(Polynomial.eval 1 P)| * |↑(Polynomial.eval (-1) P)| * ‖(Polynomial.aeval Complex.I) P‖ ^ 2)
+'LehmerMahler.salemPoly_mod8_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.salemDeg8Branch1Poly : Polynomial ℤ
+'LehmerMahler.salemDeg8Branch1Poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.salemDeg8Branch1Trace : Polynomial ℤ
+'LehmerMahler.salemDeg8Branch1Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.salemDeg8Branch2Poly : Polynomial ℤ
+'LehmerMahler.salemDeg8Branch2Poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.salemDeg8Branch2Trace : Polynomial ℤ
+'LehmerMahler.salemDeg8Branch2Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.salemDeg8Branch1_sharp : LehmerMahler.IsNormalizedSalemPoly LehmerMahler.salemDeg8Branch1Poly 4 ∧
+  LehmerMahler.tracePoly LehmerMahler.salemDeg8Branch1Poly = LehmerMahler.salemDeg8Branch1Trace ∧
+    Polynomial.eval 2 LehmerMahler.salemDeg8Branch1Trace = -1 ∧
+      Polynomial.eval (-2) LehmerMahler.salemDeg8Branch1Trace = 3 ∧
+        Polynomial.eval 0 LehmerMahler.salemDeg8Branch1Trace = 1 ∧
+          |Polynomial.eval 2 LehmerMahler.salemDeg8Branch1Trace *
+                Polynomial.eval (-2) LehmerMahler.salemDeg8Branch1Trace| =
+            3
+'LehmerMahler.salemDeg8Branch1_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.salemDeg8Branch2_sharp : LehmerMahler.IsNormalizedSalemPoly LehmerMahler.salemDeg8Branch2Poly 4 ∧
+  LehmerMahler.tracePoly LehmerMahler.salemDeg8Branch2Poly = LehmerMahler.salemDeg8Branch2Trace ∧
+    Polynomial.eval 2 LehmerMahler.salemDeg8Branch2Trace = -2 ∧
+      Polynomial.eval (-2) LehmerMahler.salemDeg8Branch2Trace = 2 ∧
+        Polynomial.eval 0 LehmerMahler.salemDeg8Branch2Trace = 4 ∧
+          |Polynomial.eval 2 LehmerMahler.salemDeg8Branch2Trace *
+                  Polynomial.eval (-2) LehmerMahler.salemDeg8Branch2Trace *
+                Polynomial.eval 0 LehmerMahler.salemDeg8Branch2Trace ^ 2| =
+            64
+'LehmerMahler.salemDeg8Branch2_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.twoBlockPoly : ℕ → ℕ → ℤ → ℤ → Polynomial ℤ
+'LehmerMahler.twoBlockPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound : ∀ {m a : ℕ},
+  1 ≤ a →
+    a < m →
+      ∀ {ε c : ℤ},
+        ε = 1 ∨ ε = -1 →
+          4 ≤ |c| → (|↑c| + √(↑c ^ 2 - 16)) / 2 ≤ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly m a ε c)
+'LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.twoBlockPoly_mahlerMeasure_ge_two : ∀ {m a : ℕ},
+  1 ≤ a →
+    a < m → ∀ {ε c : ℤ}, ε = 1 ∨ ε = -1 → 4 ≤ |c| → 2 ≤ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly m a ε c)
+'LehmerMahler.twoBlockPoly_mahlerMeasure_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.twoBlockPoly_c2_deg4_cyclotomic : (LehmerMahler.twoBlockPoly 2 1 (-1) 2 =
+      Polynomial.cyclotomic 4 ℤ * Polynomial.cyclotomic 6 ℤ ∧
+    LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly 2 1 (-1) 2) = 1) ∧
+  LehmerMahler.twoBlockPoly 2 1 1 2 = Polynomial.cyclotomic 3 ℤ * Polynomial.cyclotomic 4 ℤ ∧
+    LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly 2 1 1 2) = 1
+'LehmerMahler.twoBlockPoly_c2_deg4_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure : ∀ {Ψ : Polynomial ℤ},
+  Ψ ≠ 0 →
+    1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ)) Ψ| =
+      Real.log (LehmerMahler.mahlerMeasure (LehmerMahler.recipFromTrace Ψ.natDegree Ψ))
+'LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.arcsine_jensen_nonneg : ∀ {Ψ : Polynomial ℤ},
+  Ψ ≠ 0 → 0 ≤ 1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ)) Ψ|
+'LehmerMahler.arcsine_jensen_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.theta_excision_duality : ∀ {J : ℕ},
+  1 ≤ J →
+    ∀ (Ψs : Fin J → Polynomial ℤ),
+      (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) →
+        ∃ δ κ E,
+          0 < δ ∧
+            0 < κ ∧
+              IsCompact E ∧
+                MeasurableSet E ∧
+                  E ⊆ Set.Icc δ (Real.pi - δ) ∧
+                    0 < (MeasureTheory.volume E).toReal ∧
+                      (∀ θ ∈ E, ∀ (j : Fin J), (Polynomial.aeval (2 * Real.cos θ)) (Ψs j) ≠ 0) ∧
+                        ∀ (j : Fin J),
+                          κ ≤
+                            1 / (MeasureTheory.volume E).toReal *
+                              ∫ (θ : ℝ) in E, Real.log |(Polynomial.aeval (2 * Real.cos θ)) (Ψs j)|
+'LehmerMahler.theta_excision_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.finite_resultant_cone_pos_sup : ∀ {J : ℕ},
+  1 ≤ J →
+    ∀ (Ψs : Fin J → Polynomial ℤ),
+      (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) →
+        ∃ κ > 0,
+          ∀ (c : Fin J → ℝ),
+            (∀ (j : Fin J), 0 ≤ c j) →
+              0 < ∑ j, c j →
+                ∃ u ∈ Set.Ioo (-2) 2,
+                  (∀ (j : Fin J), (Polynomial.aeval u) (Ψs j) ≠ 0) ∧
+                    κ * ∑ j, c j ≤ ∑ j, c j * Real.log |(Polynomial.aeval u) (Ψs j)|
+'LehmerMahler.finite_resultant_cone_pos_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.finite_resultant_cone_impossibility : ∀ {J : ℕ},
+  1 ≤ J →
+    ∀ (Ψs : Fin J → Polynomial ℤ),
+      (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) →
+        ∀ {η : ℝ},
+          0 < η →
+            ∃ γ M₀,
+              2 < γ ∧
+                γ < 1 + η + (1 + η)⁻¹ ∧
+                  (∀ (j : Fin J), (Polynomial.aeval γ) (Ψs j) ≠ 0) ∧
+                    ∀ (m : ℕ),
+                      M₀ ≤ m →
+                        ∀ (c : Fin J → ℝ),
+                          (∀ (j : Fin J), 0 ≤ c j) →
+                            0 < ∑ j, c j →
+                              ∃ u ∈ Set.Ioo (-2) 2,
+                                0 ≤
+                                  ∑ j, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| +
+                                    ↑(m - 1) * ∑ j, c j * Real.log |(Polynomial.aeval u) (Ψs j)|
+'LehmerMahler.finite_resultant_cone_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.cyclotomicTracePoly : ℕ → Polynomial ℤ
+'LehmerMahler.cyclotomicTracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.cyclotomicTracePoly_natDegree : ∀ {n : ℕ}, 1 ≤ n → 1 ≤ (LehmerMahler.cyclotomicTracePoly n).natDegree
+'LehmerMahler.cyclotomicTracePoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.cyclotomicTracePoly_eval_ne_zero_of_two_lt : ∀ {n : ℕ},
+  1 ≤ n → ∀ {γ : ℝ}, 2 < γ → (Polynomial.aeval γ) (LehmerMahler.cyclotomicTracePoly n) ≠ 0
+'LehmerMahler.cyclotomicTracePoly_eval_ne_zero_of_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_irreducible_zmod2 : Irreducible
+  (Polynomial.map (Int.castRingHom (ZMod 2)) LehmerMahler.lehmerTracePoly)
+'LehmerMahler.lehmerTracePoly_irreducible_zmod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerTracePoly_irreducible_rat : Irreducible
+  (Polynomial.map (Int.castRingHom ℚ) LehmerMahler.lehmerTracePoly)
+'LehmerMahler.lehmerTracePoly_irreducible_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.lehmerCompanionMatrix : Matrix (Fin 5) (Fin 5) ℤ
+'LehmerMahler.lehmerCompanionMatrix' depends on axioms: [propext, Quot.sound]
+@LehmerMahler.lehmerTracePoly_resultant_ge_one : ∀ {γ₁ : ℝ} {γs : Fin 4 → ℝ},
+  Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly =
+      (Polynomial.X - Polynomial.C γ₁) * ∏ i, (Polynomial.X - Polynomial.C (γs i)) →
+    ∀ {Ψ : Polynomial ℤ},
+      (Polynomial.aeval γ₁) Ψ ≠ 0 →
+        (∀ (i : Fin 4), (Polynomial.aeval (γs i)) Ψ ≠ 0) ∧
+          1 ≤ |(Polynomial.aeval γ₁) Ψ| * ∏ i, |(Polynomial.aeval (γs i)) Ψ|
+'LehmerMahler.lehmerTracePoly_resultant_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one : ∀ {γ₁ : ℝ} {γs : Fin 4 → ℝ},
+  2 < γ₁ →
+    Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly =
+        (Polynomial.X - Polynomial.C γ₁) * ∏ i, (Polynomial.X - Polynomial.C (γs i)) →
+      ∀ {n : ℕ},
+        1 ≤ n →
+          (∀ (i : Fin 4), (Polynomial.aeval (γs i)) (LehmerMahler.cyclotomicTracePoly n) ≠ 0) ∧
+            1 ≤
+              |(Polynomial.aeval γ₁) (LehmerMahler.cyclotomicTracePoly n)| *
+                ∏ i, |(Polynomial.aeval (γs i)) (LehmerMahler.cyclotomicTracePoly n)|
+'LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.universal_d12_continuous_lp_collapse_all_B : ∀ (S : Finset ℕ),
+  S.Nonempty →
+    (∀ n ∈ S, 1 ≤ n) →
+      ∃ γ N K u p,
+        2 < ↑γ ∧
+          ↑γ < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧
+            1 ≤ N ∧
+              (∀ (k : Fin K), -2 < u k ∧ u k < 2) ∧
+                (∀ (k : Fin K), 1 ≤ p k) ∧
+                  ∑ k, p k = 5 * N ∧
+                    ∀ n ∈ S,
+                      1 ≤
+                        |(Polynomial.aeval ↑γ) (LehmerMahler.cyclotomicTracePoly n)| ^ N *
+                          ∏ k, |(Polynomial.aeval ↑(u k)) (LehmerMahler.cyclotomicTracePoly n)| ^ p k
+'LehmerMahler.universal_d12_continuous_lp_collapse_all_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.universal_d12_lp_bound_all_B : ∀ (S : Finset ℕ),
+  S.Nonempty →
+    (∀ n ∈ S, 1 ≤ n) →
+      ∃ γ,
+        2 < ↑γ ∧
+          ↑γ < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧
+            ∀ (w : ℕ → ℝ) (M : ℝ),
+              (∀ n ∈ S, 0 ≤ w n) →
+                0 ≤ M →
+                  (∀ u ∈ Set.Icc (-2) 2,
+                      ∏ n ∈ S, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) →
+                    1 ≤ (∏ n ∈ S, |(Polynomial.aeval ↑γ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 5
+'LehmerMahler.universal_d12_lp_bound_all_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.cyclotomicOrdersB8 : List ℕ
+'LehmerMahler.cyclotomicOrdersB8' does not depend on any axioms
+LehmerMahler.mem_cyclotomicOrdersB8_iff : ∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8
+'LehmerMahler.mem_cyclotomicOrdersB8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.polyOfList : List ℤ → Polynomial ℤ
+'LehmerMahler.polyOfList' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.psiCoeffsB8 : ℕ → List ℤ
+'LehmerMahler.psiCoeffsB8' does not depend on any axioms
+@LehmerMahler.psiPolyB8_eq_cyclotomicTracePoly : ∀ {n : ℕ},
+  n ∈ LehmerMahler.cyclotomicOrdersB8 →
+    LehmerMahler.polyOfList (LehmerMahler.psiCoeffsB8 n) = LehmerMahler.cyclotomicTracePoly n
+'LehmerMahler.psiPolyB8_eq_cyclotomicTracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.evalCleared : List ℤ → ℤ → ℕ → ℤ × ℕ
+'LehmerMahler.evalCleared' depends on axioms: [propext]
+LehmerMahler.prodCleared : List ℤ → List (ℤ × ℕ × ℕ) → ℕ × ℕ
+'LehmerMahler.prodCleared' depends on axioms: [propext]
+LehmerMahler.universalD12CertNodes : List (ℤ × ℕ × ℕ)
+'LehmerMahler.universalD12CertNodes' does not depend on any axioms
+LehmerMahler.universalD12CertFullNodes : List (ℤ × ℕ × ℕ)
+'LehmerMahler.universalD12CertFullNodes' does not depend on any axioms
+LehmerMahler.certCheckPolyB8 : ℕ → Bool
+'LehmerMahler.certCheckPolyB8' depends on axioms: [propext]
+LehmerMahler.certCheckAllB8 : Bool
+'LehmerMahler.certCheckAllB8' depends on axioms: [propext]
+LehmerMahler.universalD12Cert_weights_and_domain : LehmerMahler.universalD12CertNodes.length = 16 ∧
+  (List.map (fun t => t.2.2) LehmerMahler.universalD12CertNodes).sum = 60 ∧
+    ∀ t ∈ LehmerMahler.universalD12CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1
+'LehmerMahler.universalD12Cert_weights_and_domain' depends on axioms: [propext]
+LehmerMahler.universalD12Cert_check_decide : LehmerMahler.certCheckAllB8 = true
+'LehmerMahler.universalD12Cert_check_decide' depends on axioms: [propext]
+@LehmerMahler.universalD12Cert_sound_B8 : ∀ {n : ℕ},
+  1 ≤ n →
+    n.totient ≤ 8 →
+      1 ≤
+        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ 12 *
+          (List.map (fun t => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+              LehmerMahler.universalD12CertNodes).prod
+'LehmerMahler.universalD12Cert_sound_B8' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.universalD12Cert_lp_collapse_B8 : ∀ (w : ℕ → ℝ) (M : ℝ),
+  (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) →
+    0 ≤ M →
+      (∀ u ∈ Set.Icc (-2) 2,
+          ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset,
+              |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤
+            M) →
+        1 ≤
+          (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset,
+              |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) *
+            M ^ 5
+'LehmerMahler.universalD12Cert_lp_collapse_B8' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB1Deg8_cert : 1 ≤
+    |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly 1)| *
+      |(Polynomial.aeval (-41 / 30)) (LehmerMahler.cyclotomicTracePoly 1)| ^ 3 ∧
+  1 ≤
+    |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly 2)| *
+      |(Polynomial.aeval (-41 / 30)) (LehmerMahler.cyclotomicTracePoly 2)| ^ 3
+'LehmerMahler.singleCopyB1Deg8_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.singleCopyB1Deg8_lp_collapse : ∀ {w₁ w₂ M : ℝ},
+  0 ≤ w₁ →
+    0 ≤ w₂ →
+      0 ≤ M →
+        (∀ u ∈ Set.Icc (-2) 2, |u - 2| ^ w₁ * |u + 2| ^ w₂ ≤ M) →
+          1 ≤ |↑LehmerMahler.gammaSub - 2| ^ w₁ * |↑LehmerMahler.gammaSub + 2| ^ w₂ * M ^ 3
+'LehmerMahler.singleCopyB1Deg8_lp_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.cyclotomicOrdersB2 : List ℕ
+'LehmerMahler.cyclotomicOrdersB2' does not depend on any axioms
+LehmerMahler.cyclotomicOrdersB4 : List ℕ
+'LehmerMahler.cyclotomicOrdersB4' does not depend on any axioms
+LehmerMahler.cyclotomicOrdersB6 : List ℕ
+'LehmerMahler.cyclotomicOrdersB6' does not depend on any axioms
+LehmerMahler.singleCopyB2Deg16CertNodes : List (ℤ × ℕ × ℕ)
+'LehmerMahler.singleCopyB2Deg16CertNodes' does not depend on any axioms
+LehmerMahler.singleCopyB4Deg20CertNodes : List (ℤ × ℕ × ℕ)
+'LehmerMahler.singleCopyB4Deg20CertNodes' does not depend on any axioms
+LehmerMahler.singleCopyB6Deg26CertNodes : List (ℤ × ℕ × ℕ)
+'LehmerMahler.singleCopyB6Deg26CertNodes' does not depend on any axioms
+LehmerMahler.singleCopyB8Deg50CertNodes : List (ℤ × ℕ × ℕ)
+'LehmerMahler.singleCopyB8Deg50CertNodes' does not depend on any axioms
+LehmerMahler.mem_cyclotomicOrdersB2_iff : ∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 2 ↔ n ∈ LehmerMahler.cyclotomicOrdersB2
+'LehmerMahler.mem_cyclotomicOrdersB2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mem_cyclotomicOrdersB4_iff : ∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 4 ↔ n ∈ LehmerMahler.cyclotomicOrdersB4
+'LehmerMahler.mem_cyclotomicOrdersB4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.mem_cyclotomicOrdersB6_iff : ∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 6 ↔ n ∈ LehmerMahler.cyclotomicOrdersB6
+'LehmerMahler.mem_cyclotomicOrdersB6_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyCertFullNodes : List (ℤ × ℕ × ℕ) → List (ℤ × ℕ × ℕ)
+'LehmerMahler.singleCopyCertFullNodes' does not depend on any axioms
+LehmerMahler.singleCopyCertCheckPoly : List (ℤ × ℕ × ℕ) → ℕ → Bool
+'LehmerMahler.singleCopyCertCheckPoly' depends on axioms: [propext]
+LehmerMahler.singleCopyCertCheckAll : List ℕ → List (ℤ × ℕ × ℕ) → Bool
+'LehmerMahler.singleCopyCertCheckAll' depends on axioms: [propext]
+LehmerMahler.singleCopyB2Deg16Cert_weights_and_domain : LehmerMahler.singleCopyB2Deg16CertNodes.length = 7 ∧
+  (List.map (fun t => t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).sum = 7 ∧
+    ∀ t ∈ LehmerMahler.singleCopyB2Deg16CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1
+'LehmerMahler.singleCopyB2Deg16Cert_weights_and_domain' depends on axioms: [propext]
+LehmerMahler.singleCopyB2Deg16Cert_check_decide : LehmerMahler.singleCopyCertCheckAll LehmerMahler.cyclotomicOrdersB2
+    LehmerMahler.singleCopyB2Deg16CertNodes =
+  true
+'LehmerMahler.singleCopyB2Deg16Cert_check_decide' depends on axioms: [propext]
+@LehmerMahler.singleCopyB2Deg16Cert_sound : ∀ {n : ℕ},
+  1 ≤ n →
+    n.totient ≤ 2 →
+      1 ≤
+        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+          (List.map (fun t => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+              LehmerMahler.singleCopyB2Deg16CertNodes).prod
+'LehmerMahler.singleCopyB2Deg16Cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB2Deg16_lp_collapse : ∀ (w : ℕ → ℝ) (M : ℝ),
+  (∀ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, 0 ≤ w n) →
+    0 ≤ M →
+      (∀ u ∈ Set.Icc (-2) 2,
+          ∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset,
+              |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤
+            M) →
+        (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 2 ↔ n ∈ LehmerMahler.cyclotomicOrdersB2) ∧
+          LehmerMahler.singleCopyB2Deg16CertNodes.length = 7 ∧
+            (List.map (fun t => t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).sum = 7 ∧
+              (∀ t ∈ LehmerMahler.singleCopyB2Deg16CertNodes,
+                  0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧
+                (∀ (n : ℕ),
+                    1 ≤ n →
+                      n.totient ≤ 2 →
+                        1 ≤
+                          |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+                            (List.map
+                                (fun t =>
+                                  |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+                                LehmerMahler.singleCopyB2Deg16CertNodes).prod) ∧
+                  1 ≤
+                    (∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset,
+                        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) *
+                      M ^ 7
+'LehmerMahler.singleCopyB2Deg16_lp_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB4Deg20Cert_weights_and_domain : LehmerMahler.singleCopyB4Deg20CertNodes.length = 9 ∧
+  (List.map (fun t => t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).sum = 9 ∧
+    ∀ t ∈ LehmerMahler.singleCopyB4Deg20CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1
+'LehmerMahler.singleCopyB4Deg20Cert_weights_and_domain' depends on axioms: [propext]
+LehmerMahler.singleCopyB4Deg20Cert_check_decide : LehmerMahler.singleCopyCertCheckAll LehmerMahler.cyclotomicOrdersB4
+    LehmerMahler.singleCopyB4Deg20CertNodes =
+  true
+'LehmerMahler.singleCopyB4Deg20Cert_check_decide' depends on axioms: [propext]
+@LehmerMahler.singleCopyB4Deg20Cert_sound : ∀ {n : ℕ},
+  1 ≤ n →
+    n.totient ≤ 4 →
+      1 ≤
+        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+          (List.map (fun t => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+              LehmerMahler.singleCopyB4Deg20CertNodes).prod
+'LehmerMahler.singleCopyB4Deg20Cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB4Deg20_lp_collapse : ∀ (w : ℕ → ℝ) (M : ℝ),
+  (∀ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, 0 ≤ w n) →
+    0 ≤ M →
+      (∀ u ∈ Set.Icc (-2) 2,
+          ∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset,
+              |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤
+            M) →
+        (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 4 ↔ n ∈ LehmerMahler.cyclotomicOrdersB4) ∧
+          LehmerMahler.singleCopyB4Deg20CertNodes.length = 9 ∧
+            (List.map (fun t => t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).sum = 9 ∧
+              (∀ t ∈ LehmerMahler.singleCopyB4Deg20CertNodes,
+                  0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧
+                (∀ (n : ℕ),
+                    1 ≤ n →
+                      n.totient ≤ 4 →
+                        1 ≤
+                          |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+                            (List.map
+                                (fun t =>
+                                  |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+                                LehmerMahler.singleCopyB4Deg20CertNodes).prod) ∧
+                  1 ≤
+                    (∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset,
+                        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) *
+                      M ^ 9
+'LehmerMahler.singleCopyB4Deg20_lp_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB6Deg26Cert_weights_and_domain : LehmerMahler.singleCopyB6Deg26CertNodes.length = 12 ∧
+  (List.map (fun t => t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).sum = 12 ∧
+    ∀ t ∈ LehmerMahler.singleCopyB6Deg26CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1
+'LehmerMahler.singleCopyB6Deg26Cert_weights_and_domain' depends on axioms: [propext]
+LehmerMahler.singleCopyB6Deg26Cert_check_decide : LehmerMahler.singleCopyCertCheckAll LehmerMahler.cyclotomicOrdersB6
+    LehmerMahler.singleCopyB6Deg26CertNodes =
+  true
+'LehmerMahler.singleCopyB6Deg26Cert_check_decide' depends on axioms: [propext]
+@LehmerMahler.singleCopyB6Deg26Cert_sound : ∀ {n : ℕ},
+  1 ≤ n →
+    n.totient ≤ 6 →
+      1 ≤
+        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+          (List.map (fun t => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+              LehmerMahler.singleCopyB6Deg26CertNodes).prod
+'LehmerMahler.singleCopyB6Deg26Cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB6Deg26_lp_collapse : ∀ (w : ℕ → ℝ) (M : ℝ),
+  (∀ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, 0 ≤ w n) →
+    0 ≤ M →
+      (∀ u ∈ Set.Icc (-2) 2,
+          ∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset,
+              |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤
+            M) →
+        (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 6 ↔ n ∈ LehmerMahler.cyclotomicOrdersB6) ∧
+          LehmerMahler.singleCopyB6Deg26CertNodes.length = 12 ∧
+            (List.map (fun t => t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).sum = 12 ∧
+              (∀ t ∈ LehmerMahler.singleCopyB6Deg26CertNodes,
+                  0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧
+                (∀ (n : ℕ),
+                    1 ≤ n →
+                      n.totient ≤ 6 →
+                        1 ≤
+                          |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+                            (List.map
+                                (fun t =>
+                                  |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+                                LehmerMahler.singleCopyB6Deg26CertNodes).prod) ∧
+                  1 ≤
+                    (∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset,
+                        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) *
+                      M ^ 12
+'LehmerMahler.singleCopyB6Deg26_lp_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB8Deg50Cert_weights_and_domain : LehmerMahler.singleCopyB8Deg50CertNodes.length = 22 ∧
+  (List.map (fun t => t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).sum = 24 ∧
+    ∀ t ∈ LehmerMahler.singleCopyB8Deg50CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1
+'LehmerMahler.singleCopyB8Deg50Cert_weights_and_domain' depends on axioms: [propext]
+LehmerMahler.singleCopyB8Deg50Cert_check_decide : LehmerMahler.singleCopyCertCheckAll LehmerMahler.cyclotomicOrdersB8
+    LehmerMahler.singleCopyB8Deg50CertNodes =
+  true
+'LehmerMahler.singleCopyB8Deg50Cert_check_decide' depends on axioms: [propext]
+@LehmerMahler.singleCopyB8Deg50Cert_sound : ∀ {n : ℕ},
+  1 ≤ n →
+    n.totient ≤ 8 →
+      1 ≤
+        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+          (List.map (fun t => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+              LehmerMahler.singleCopyB8Deg50CertNodes).prod
+'LehmerMahler.singleCopyB8Deg50Cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.singleCopyB8Deg50_lp_collapse : ∀ (w : ℕ → ℝ) (M : ℝ),
+  (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) →
+    0 ≤ M →
+      (∀ u ∈ Set.Icc (-2) 2,
+          ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset,
+              |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤
+            M) →
+        (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8) ∧
+          LehmerMahler.singleCopyB8Deg50CertNodes.length = 22 ∧
+            (List.map (fun t => t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).sum = 24 ∧
+              (∀ t ∈ LehmerMahler.singleCopyB8Deg50CertNodes,
+                  0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧
+                (∀ (n : ℕ),
+                    1 ≤ n →
+                      n.totient ≤ 8 →
+                        1 ≤
+                          |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| *
+                            (List.map
+                                (fun t =>
+                                  |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2)
+                                LehmerMahler.singleCopyB8Deg50CertNodes).prod) ∧
+                  1 ≤
+                    (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset,
+                        |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) *
+                      M ^ 24
+'LehmerMahler.singleCopyB8Deg50_lp_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.sos_deg8_poly_identity : 27 - (2 - Polynomial.X) ^ 3 * (2 + Polynomial.X) =
+  (Polynomial.X + 1) ^ 2 * ((Polynomial.X - 3) ^ 2 + 2)
+'LehmerMahler.sos_deg8_poly_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.sos_deg8_real_bound : ∀ (u : ℝ), (2 - u) ^ 3 * (2 + u) ≤ 27
+'LehmerMahler.sos_deg8_real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.sos_deg8_rational_clearance : (61 / 30 - 2) ^ 3 * (61 / 30 + 2) * 27 ^ 3 = 29403 / 10000 ∧
+  29403 / 10000 < 3
+'LehmerMahler.sos_deg8_rational_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths : ∀ {P : Polynomial ℤ},
+  LehmerMahler.IsNormalizedSalemPoly P 4 →
+    6 / 5 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.omega0 < LehmerMahler.mahlerMeasure P
+'LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.deg8_barrier_crossing : ∀ {P : Polynomial ℤ},
+  2 ≤ |P.leadingCoeff| ∨
+      LehmerMahler.IsNormalizedSalemPoly P 4 ∨
+        LehmerMahler.IsNormalizedSalemPoly (-P) 4 ∨
+          LehmerMahler.IsNormalizedSalemPoly (P.comp (-Polynomial.X)) 4 ∨
+            LehmerMahler.IsNormalizedSalemPoly ((-P).comp (-Polynomial.X)) 4 →
+    6 / 5 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.omega0 < LehmerMahler.mahlerMeasure P
+'LehmerMahler.deg8_barrier_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]

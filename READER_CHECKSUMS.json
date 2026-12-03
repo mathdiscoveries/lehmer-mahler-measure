@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "LehmerMahler/fidelity.json",
+      "source_sha256": "d591fac609cc7ed6e88953561cb66b2d28228d7549b2e34e5951ade78b27aa99",
+      "source_lines": 1034,
+      "reader_sha256": "7dfc1a504023b8fc0a41d72e7ef0ee1c4fba1905c37969d38c835bd4c26bb610",
+      "reader_lines": 1026,
+      "summary": "5 internal workflow fields removed"
+    },
+    {
+      "path": "LehmerMahler/receipt.json",
+      "source_sha256": "116d05d92aba8f6d929c3d8081d9222879237a7907a31880c3dbd7420838bd60",
+      "source_lines": 4555,
+      "reader_sha256": "a6d8817c4886015caeae52cce8deaceee85770fedcd03a9b377eba69084ff02f",
+      "reader_lines": 4551,
+      "summary": "4 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "56ceda71834b0a04fb3734f88d5e989136538681e0db96fc3841847d88b71d5a",
+      "source_lines": 29,
+      "reader_sha256": "1fdbae26edce96eae9ae7c0bccf37e0ddeb09de8b6cd9ba747b6bfab8dd17ae4",
+      "reader_lines": 31,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "swh-archive.json",
+      "source_sha256": "4bdd65749e096bef1151475eee7c3ba25d7a1d13aa062e699feb3c0c0fa1073e",
+      "source_lines": 8,
+      "reader_sha256": "ae84b250f05b19cbb2ae7defd046b9233811de95de6103de788c7e7f057a6ae4",
+      "reader_lines": 8,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse",
+  "description": "Pure-kernel Lean 4 formalization (lehmer-mahler-measure; with Mathlib, 60 compared theorems: 54 unconditional and 6 conditional on SmythHypothesis, zero sorry in the solution library outside the 60 intentional Challenge.lean theorem stubs, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Planned companion page: https://mathdiscoveries.org/results/lehmer-mahler-measure",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "number theory",
+    "Mahler measure",
+    "Lehmer problem",
+    "Salem polynomials"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/lehmer-mahler-measure",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.2307/1968172",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/blms/3.2.169",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.7146/math.scand.a-10593",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.7146/math.scand.a-12105",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/S0021-8693(02)00552-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/10586458.2008.10128872",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

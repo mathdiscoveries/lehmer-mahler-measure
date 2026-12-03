@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse"
+  description: "For nonzero integer or complex polynomials, substituting x^g (g >= 1) preserves Mahler measure. Monic integer P with P(0) != 0 and M(P) = 1 satisfies P* = P(0)P unconditionally. Under SmythHypothesis (Smyth 1971), arbitrary-height trinomials and monic height-1 quadrinomials satisfy M = 1 or M >= theta_0, and monic P with P(0) = sigma in {-1, 1}, M < theta_0 gives P* = sigma P. Four pentanomials attain Omega_0. Monic self-reciprocal R of degree 2r >= 4 with M(R) < 1324718/10^6 gives |R(4)| > 47089/625 > 75. Normalized even-degree Salem traces with |Q(±2)| = 2, Q(0) != 0 give 4 | Q(0) and |Q(2)Q(-2)Q(0)^2| >= 64. Two-block polynomials (1 <= a < m, ε = ±1, |c| >= 4) satisfy M >= (|c| + sqrt(c^2 - 16))/2 >= 2. Nonempty finite nonconstant trace families admit theta-excision impossibility; degree-12 continuous cyclotomic LPs collapse on every nonempty finite positive order set, with explicit N=12 (B=8) and single-copy N=1 (B=1,2,4,6,8) certificates. Signed/reflected normalized degree-8 Salems and integer polynomials with |lc| >= 2 satisfy M > 6/5 > Omega_0. https://mathdiscoveries.org/results/lehmer-mahler-measure"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R06", "11C08", "12D10"]
+
+sources:
+  - title: "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/lehmer-mahler-measure"
+    type: other
+    location: "https://mathdiscoveries.org/results/lehmer-mahler-measure"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Planned companion result record (not yet published on mathdiscoveries.org; no separate manuscript yet) stating the compared statements formalized by this Lean 4 package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Factorization of Certain Cyclotomic Functions"
+    authors:
+      - "D. H. Lehmer"
+    id: "doi:10.2307/1968172"
+    type: paper
+    location: "https://doi.org/10.2307/1968172"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Ann. of Math. (2) 34 (1933), no. 3, 461-479. Introduced Lehmer's polynomial L_10 and the Mahler-measure problem."
+  - title: "On the Product of the Conjugates Outside the Unit Circle of an Algebraic Integer"
+    authors:
+      - "C. J. Smyth"
+    id: "doi:10.1112/blms/3.2.169"
+    type: paper
+    location: "https://doi.org/10.1112/blms/3.2.169"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1. Cited explicitly via the Prop hypothesis SmythHypothesis (zero custom axioms) on 6 of the 60 compared theorems."
+  - title: "On the Irreducibility of Certain Trinomials and Quadrinomials"
+    authors:
+      - "Wilhelm Ljunggren"
+    id: "doi:10.7146/math.scand.a-10593"
+    type: paper
+    location: "https://doi.org/10.7146/math.scand.a-10593"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Math. Scand. 8 (1960), 65-70. Prior work on factorization of sparse height-1 polynomials. Theorems C14 and C17-C21 give the trinomial and quadrinomial factorizations and Smyth-conditional Mahler-measure bounds stated in this package."
+  - title: "The Factorization of Certain Quadrinomials"
+    authors:
+      - "W. H. Mills"
+    id: "doi:10.7146/math.scand.a-12105"
+    type: paper
+    location: "https://doi.org/10.7146/math.scand.a-12105"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Math. Scand. 57 (1985), 44-50. Classical prior work on height-1 quadrinomial factorizations."
+  - title: "Automorphisms of Even Unimodular Lattices and Unramified Salem Numbers"
+    authors:
+      - "Benedict H. Gross"
+      - "Curtis T. McMullen"
+    id: "doi:10.1016/S0021-8693(02)00552-5"
+    type: paper
+    location: "https://doi.org/10.1016/S0021-8693(02)00552-5"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "J. Algebra 257 (2002), no. 2, 265-290, Proposition 3.3. Independently formalized in salem_even_gross_mcmullen (|Q(2)Q(-2)| >= 3 at d = 0 mod 4) and sharpened by the coupled mod-8 second branch salem_even_mod8_second_branch."
+  - title: "Minimal Mahler Measures"
+    authors:
+      - "Michael J. Mossinghoff"
+      - "Georges Rhin"
+      - "Qiang Wu"
+    id: "doi:10.1080/10586458.2008.10128872"
+    type: paper
+    location: "https://doi.org/10.1080/10586458.2008.10128872"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials, contrasting with the pure cyclotomic LP collapse proved in Theorem 3B."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 formalization using Mathlib (zero sorry in the solution library outside the 60 intentional Challenge.lean theorem stubs, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build worker"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Of the 60 compared theorems (covering all 10 structural theorem families, including all five single-copy N = 1 cyclotomic LP certificates for B in {1, 2, 4, 6, 8}), 54 are proved unconditionally in pure-kernel Lean 4 (including unconditional unit-circle self-inversiveness for monic P with P(0) != 0 and M(P) = 1 without Kronecker's theorem), and 6 (trinomial_mahlerMeasure_barrier, quadrinomial_equal_inner_barrier, quadrinomial_height1_barrier, self_inversive_below_theta0, prefilter_gcd_sound, prefilter_gcd_sound_independent) take Smyth's 1971 theorem explicitly as the Prop hypothesis SmythHypothesis with zero custom axioms. Five large finite polynomial sweeps (83,328 monic unit-constant height-2 and 5,696 height-1 coprime-exponent quadrinomials, 1,956 monic constant-1 reciprocal pentanomials, 140,209 monic constant-1 Newman pentanomials, 165 canonical height-1 Salems, and 1,592 coprime two-block |c| in {2, 3} polynomials) were executed and verified externally in exact zero-float Python."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via LehmerMahler/Verify.lean and LehmerMahler/Sanity.lean (zero sorry in the solution library outside the 60 intentional Challenge.lean theorem stubs, zero native_decide, standard axioms only). All 60 compared statements are aligned across Challenge.lean, Solution.lean, and comparator.json; the catalog records no Palomar submission yet. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "LehmerMahler"
+  theorems:
+    - name: "log_mahlerMeasure_eq_circleAverage"
+      informal: "Jensen's formula: for every nonzero `P ∈ ℤ[x]`, `log M(P)` equals the unit-circle average of `log |P(z)|`."
+    - name: "mahlerMeasureC_expand"
+      informal: "Lemma 1.1 (complex): deflation invariance `M(P(x^g)) = M(P(x))` for every nonzero `P ∈ ℂ[x]` and `g ≥ 1`."
+    - name: "mahlerMeasure_expand"
+      informal: "Lemma 1.1 (integer): deflation invariance `M(P(x^g)) = M(P(x))` for every nonzero `P ∈ ℤ[x]` and `g ≥ 1`."
+    - name: "recipPoly_eq_constCoeff_mul_of_mahler_eq_one"
+      informal: "Unconditional unit-circle self-inversiveness (no Kronecker hypothesis): every monic `P ∈ ℤ[x]` with `P(0) ≠ 0` and `M(P) = 1` satisfies `P* = P(0) P`."
+    - name: "plasticPoly_mahlerMeasure_bracket"
+      informal: "Unconditional rational bracket for the plastic constant `θ₀ = M(x^3 - x - 1) ∈ (1324717/10^6, 1324718/10^6)`."
+    - name: "lehmerTracePoly_eval_gammaSub"
+      informal: "Exact rational evaluation `Q_{L_10}(2026417/10^6) = -37717322096892811638008143 / 10^30`."
+    - name: "lehmerTracePoly_roots_structure"
+      informal: "Complete real-root structure of `Q_{L_10}` with `γ_sub < γ₁ < γ_sup`, four roots in `(-2, 2)`, `1 < Ω₀`, and `Ω₀ + Ω₀⁻¹ = γ₁`."
+    - name: "omega0_gt_lo"
+      informal: "Unconditional lower bound `1176280/10^6 < Ω₀`."
+    - name: "omega0_lt_hi"
+      informal: "Unconditional upper bound `Ω₀ < 1176281/10^6`."
+    - name: "omega0_lt_six_fifths"
+      informal: "Unconditional inequality `Ω₀ < 6 / 5`."
+    - name: "six_fifths_lt_theta0"
+      informal: "Unconditional inequality `6 / 5 < θ₀`."
+    - name: "mahlerMeasure_monomial_barrier"
+      informal: "Theorem 1A (`k = 1`): every nonzero constant `c ∈ ℤ` satisfies `M(c) = 1` or `M(c) ≥ 2`."
+    - name: "mahlerMeasure_binomial_barrier"
+      informal: "Theorem 1A (`k = 2`): every nonzero binomial `c₁ x^d + c₀` (`d ≥ 1`) satisfies `M = 1` or `M ≥ 2`."
+    - name: "trinomial_unit_dichotomy"
+      informal: "Theorem 1A (`k = 3` algebraic core): every unit-outer trinomial `a_d x^d + c x^a + a_0` (`0 < a < d`, `a_d, a_0 ∈ {±1}`, `c ≠ 0`) either has `d = 2a` (deflating to a quadratic) or has `a_0 P - a_d P* ≠ 0` with all nonzero complex roots on `|z| = 1`."
+    - name: "trinomial_mahlerMeasure_barrier"
+      informal: "Theorem 1A (`k = 3`): given `SmythHypothesis`, every arbitrary-height trinomial `a_d x^d + c x^a + a_0` (`0 < a < d`, nonzero coefficients) satisfies `M(P) = 1` or `M(P) ≥ θ₀`."
+    - name: "newmanTrinomial_deg5_mahlerMeasure"
+      informal: "Theorem 1A Newman attainment witness: `x^5 + x^4 + 1 = Φ_3(x)(x^3 - x + 1)` with `M = θ₀`."
+    - name: "quadrinomial_diff_factorization"
+      informal: "Theorem 1B(1): unconditional 1-line factorization `σ P - P* = c₁ (σ x^a - η x^(d - b)) (η x^(b - a) + 1)` for `P = x^d + η c₁ x^b + c₁ x^a + σ` (`0 < a < b < d`, `σ, η ∈ {±1}`, `c₁ ∈ ℤ`)."
+    - name: "quadrinomial_diff_eq_zero_iff"
+      informal: "Theorem 1B(1): exact non-reciprocity criterion `σ P = P* ↔ a + b = d ∧ σ = η` for `P = x^d + η c₁ x^b + c₁ x^a + σ` (`0 < a < b < d`, `c₁ ≠ 0`, `σ, η ∈ {±1}`)."
+    - name: "quadrinomial_height1_selfRecip_factor"
+      informal: "Theorem 1B(2): monic signed self-reciprocal height-1 quadrinomials `x^d + σ c₁ x^b + c₁ x^a + σ` (`0 < a < b < d`, `a + b = d`, `c₁, σ ∈ {±1}`) factor into cyclotomic binomials and satisfy `M(P) = 1`."
+    - name: "quadrinomial_equal_inner_barrier"
+      informal: "Theorem 1B: given `SmythHypothesis`, every non-reciprocal unit-outer equal-inner quadrinomial `x^d + η c₁ x^b + c₁ x^a + σ` (`0 < a < b < d`, `c₁ ≠ 0`, `σ, η ∈ {±1}`, `¬(a + b = d ∧ σ = η)`) satisfies `1 < M(P)` and `θ₀ ≤ M(P)`."
+    - name: "quadrinomial_height1_barrier"
+      informal: "Theorem 1B(2): given `SmythHypothesis`, every monic height-1 quadrinomial `x^d + c₂ x^b + c₁ x^a + σ` (`0 < a < b < d`, `c₂, c₁, σ ∈ {±1}`) satisfies `M(P) = 1` or `θ₀ ≤ M(P)`."
+    - name: "quadrinomial_theta0_witnesses"
+      informal: "Theorem 1B attainment witnesses: `x^4 - x^2 - x + 1` and `x^6 + x^5 + x^3 + 1` both attain `θ₀`."
+    - name: "self_inversive_below_theta0"
+      informal: "Lemma 1.2(1): given `SmythHypothesis`, every monic `P ∈ ℤ[x]` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀` satisfies `P* = σ P`."
+    - name: "height1_pentanomial_selfRecip_canonical"
+      informal: "Lemma 1.2(1): every monic height-1 pentanomial `P = x^d + c₃ x^c + c₂ x^b + c₁ x^a + σ` (`0 < a < b < c < d`, `c₁, c₂, c₃, σ ∈ {±1}`) satisfying `P* = σ P` has `d = 2b`, `σ = 1`, `c = 2b - a`, `c₃ = c₁`, and canonical two-block form."
+    - name: "prefilter_eval_four_lower_bound"
+      informal: "Lemma 1.2(2) unconditional quantitative lower bound: every monic self-reciprocal `R` of even degree `2r ≥ 4` with `M(R) < 1324718/10^6` satisfies `|R(4)| > 47089/625` and `|R(4)|_ℕ > 75`."
+    - name: "prefilter_gcd_sound"
+      informal: "Lemma 1.2(2): given `SmythHypothesis`, every monic `P` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀` satisfies `Q(4) = 0` or `gcd(|P(4)|, |Q(4)|) > 75` for `Q = σ P - P*`."
+    - name: "prefilter_gcd_sound_independent"
+      informal: "Lemma 1.2(2): given `SmythHypothesis`, every monic `P` with `P(0) = σ ∈ {±1}` and `1 < M(P) < θ₀` satisfies `Q(4) = 0` or `gcd(|P(4)|, |Q(4)|) > 75` for `Q = σ P - P*`."
+    - name: "prop1C_pentanomial_omega0_witnesses"
+      informal: "Proposition 1C: the four named height-1 / Newman `{0, 1}` pentanomial witnesses (`pentaDeg12A`, `pentaDeg12B`, `pentaDeg14Neg`, `pentaNewmanDeg14`) satisfy exact cyclotomic factorizations into `L_10(±x)`, exact Mahler measure `Ω₀`, 5-term supports, and coefficient bounds."
+    - name: "trace_eval_two_sub_neg_two_mod_four"
+      informal: "Theorem 2A(1a): universal mod-4 congruence `4 ∣ Q(2) - Q(-2)` for every `Q ∈ ℤ[t]`."
+    - name: "trace_eval_two_add_neg_two_sub_two_zero_mod_eight"
+      informal: "Theorem 2A(1b): universal coupled mod-8 congruence `8 ∣ Q(2) + Q(-2) - 2 Q(0)` for every `Q ∈ ℤ[t]`."
+    - name: "salem_even_gross_mcmullen"
+      informal: "Theorem 2A(2a) (Gross-McMullen 2002, Prop. 3.3): every normalized Salem trace polynomial `Q` of even degree `2s ≥ 2` satisfies `|Q(2)| + |Q(-2)| ≥ 4` and `|Q(2) Q(-2)| ≥ 3`."
+    - name: "salem_even_mod8_second_branch"
+      informal: "Theorem 2A(2b) (coupled mod-8 second branch): for every normalized Salem trace polynomial `Q` of even degree `2s ≥ 2`, when `|Q(2)| = |Q(-2)| = 2` and `Q(0) ≠ 0`, necessarily `Q(2) = -2`, `Q(-2) = 2`, `4 ∣ Q(0)`, `|Q(0)| ≥ 4`, and `|Q(2) Q(-2) Q(0)^2| ≥ 64`."
+    - name: "salemPoly_mod8_dichotomy"
+      informal: "Theorem 2A(2): polynomial-level mod-8 Salem dichotomy on `P(1), P(-1), P(i)` for every normalized Salem polynomial of degree `4s` (`2s ≥ 2`)."
+    - name: "salemDeg8Branch1_sharp"
+      informal: "Theorem 2A degree-8 Branch-1 sharpness witness `x^8 - x^5 - x^4 - x^3 + 1` attaining `|Q(2) Q(-2)| = 3`."
+    - name: "salemDeg8Branch2_sharp"
+      informal: "Theorem 2A degree-8 Branch-2 sharpness witness `x^8 - x^6 - x^5 - x^3 - x^2 + 1` attaining `|Q(2) Q(-2) Q(0)^2| = 64`."
+    - name: "twoBlockPoly_mahlerMeasure_lower_bound"
+      informal: "Theorem 2B: unconditional all-degree AM-GM-Jensen lower bound `M((x^(2m-a) + ε)(x^a + ε) + c x^m) ≥ (|c| + √(c^2 - 16)) / 2` for `1 ≤ a < m`, `ε ∈ {±1}`, `|c| ≥ 4`."
+    - name: "twoBlockPoly_mahlerMeasure_ge_two"
+      informal: "Theorem 2B corollary: `M((x^(2m-a) + ε)(x^a + ε) + c x^m) ≥ 2` for `1 ≤ a < m`, `ε ∈ {±1}`, `|c| ≥ 4`."
+    - name: "twoBlockPoly_c2_deg4_cyclotomic"
+      informal: "Theorem 2B boundary cyclotomic witnesses at `c = 2, 2m = 4`: `Φ_4 Φ_6` and `Φ_3 Φ_4` with `M = 1`."
+    - name: "arcsine_jensen_eq_log_mahlerMeasure"
+      informal: "Theorem 3A(1): for every nonzero `Ψ ∈ ℤ[t]`, Arcsine-Jensen equilibrium identity `(1/π) ∫_0^π log |Ψ(2 cos θ)| dθ = log M(recipFromTrace(deg Ψ, Ψ))`."
+    - name: "arcsine_jensen_nonneg"
+      informal: "Theorem 3A(1): nonnegativity `(1/π) ∫_0^π log |Ψ(2 cos θ)| dθ ≥ 0` for every nonzero `Ψ ∈ ℤ[t]`."
+    - name: "theta_excision_duality"
+      informal: "Theorem 3A(2): for any nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]`, constructive `θ`-excision yields `δ, κ > 0` and a compact measurable set `E ⊆ [δ, π - δ]` of positive Lebesgue measure on which every `Ψ_j(2 cos θ) ≠ 0` and every normalized integral average `(1 / |E|) ∫_E log |Ψ_j(2 cos θ)| dθ ≥ κ`."
+    - name: "finite_resultant_cone_pos_sup"
+      informal: "Theorem 3A(2): for every nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]`, there exists `κ > 0` such that every nonzero nonnegative weight vector `c` attains `∑ c_j log |Ψ_j(u)| ≥ κ ∑ c_j` at some non-root `u ∈ (-2, 2)`."
+    - name: "finite_resultant_cone_impossibility"
+      informal: "Theorem 3A(2): for any nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]` and `η > 0`, there exist a common non-root `γ ∈ (2, (1 + η) + (1 + η)⁻¹)` and `M₀ : ℕ` such that for all `m ≥ M₀` and nonzero nonnegative `c`, some `u ∈ (-2, 2)` satisfies `∑ c_j log |Ψ_j(γ)| + ((m - 1 : ℕ) : ℝ) ∑ c_j log |Ψ_j(u)| ≥ 0` (barring continuous nonnegative-weight finite resultant-cone certification of `M(P) ≥ 1 + η`)."
+    - name: "lehmerTracePoly_irreducible_rat"
+      informal: "Theorem 3B foundation: `Q_{L_10}` is irreducible over `ℚ`."
+    - name: "cyclotomicTracePoly_lehmer_resultant_ge_one"
+      informal: "Theorem 3B foundation: for every `n ≥ 1`, `|Ψ_n(γ₁)| ∏_{i=1}^4 |Ψ_n(γ_{i+1})| ≥ 1` on the five real roots of `Q_{L_10}`."
+    - name: "universal_d12_continuous_lp_collapse_all_B"
+      informal: "Theorem 3B(2): existence of rational Farkas certificates at degree `d = 12` (`∑ p_k = 5 N`) strictly below `Ω₀` for every nonempty finite set `S` of positive integers."
+    - name: "universal_d12_lp_bound_all_B"
+      informal: "Theorem 3B(2): universal `d = 12` continuous-LP collapse strictly below `Ω₀` for every nonempty finite set `S` of positive integers and all nonnegative weights `w`."
+    - name: "mem_cyclotomicOrdersB8_iff"
+      informal: "Theorem 3B(3): exact completeness of the 18 orders `1 ≤ n ∧ φ(n) ≤ 8` in `cyclotomicOrdersB8`."
+    - name: "universalD12Cert_weights_and_domain"
+      informal: "Theorem 3B(3): the 16-node certificate `universalD12CertNodes` has positive weights summing to `60 = 5 * 12` and all rational nodes strictly in `(-2, 2)`."
+    - name: "universalD12Cert_sound_B8"
+      informal: "Theorem 3B(3): exact soundness of the 16-node `N = 12` rational certificate at `γ_sub = 2026417/10^6` across all 18 cyclotomic trace polynomials `1 ≤ n, φ(n) ≤ 8`."
+    - name: "universalD12Cert_lp_collapse_B8"
+      informal: "Theorem 3B(3): concrete `B = 8` continuous-LP collapse at `γ_sub` across all nonnegative weights `w` on `cyclotomicOrdersB8`."
+    - name: "singleCopyB1Deg8_cert"
+      informal: "Theorem 3B (`B = 1, d = 8`): single-copy witness `u₁ = -41/30` certifying `|Ψ_n(γ_sub)| |Ψ_n(-41/30)|^3 ≥ 1` for `n ∈ {1, 2}`."
+    - name: "singleCopyB1Deg8_lp_collapse"
+      informal: "Theorem 3B (`B = 1, d = 8`): blind-LP collapse barrier at `γ_sub` for weights `(w₁, w₂)` on the cyclotomic trace polynomials `{Ψ_1(u), Ψ_2(u)} = {u - 2, u + 2}` (orders `1` and `2`)."
+    - name: "sos_deg8_poly_identity"
+      informal: "Theorem 3C: exact SOS identity `27 - (2 - x)^3 (2 + x) = (x + 1)^2 ((x - 3)^2 + 2)` in `ℤ[x]`."
+    - name: "deg8_salem_mahlerMeasure_gt_six_fifths"
+      informal: "Theorem 3C: every normalized degree-8 Salem polynomial satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
+    - name: "deg8_barrier_crossing"
+      informal: "Theorem 3C: every integer polynomial `P` with `|lc(P)| ≥ 2` or such that one of `P, -P, P(-x), (-P)(-x)` satisfies `IsNormalizedSalemPoly · 4` satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
+    - name: "singleCopyB2Deg16_lp_collapse"
+      informal: "Theorem 3B (`B = 2, d = 16`, `N = 1`): for `w : ℕ → ℝ` nonnegative on `B_2 = cyclotomicOrdersB2.toFinset` and `M ≥ 0` with `∏_{n ∈ B_2} |Ψ_n(u)|^{w n} ≤ M` on `[-2, 2]`, gives 5-order `φ(n) ≤ 2` basis completeness, 7-node weight-sum-7 rational certificate in `(-2, 2)` across `B_2`, and `1 ≤ (∏_{n ∈ B_2} |Ψ_n(γ_sub)|^{w n}) * M ^ 7`."
+    - name: "singleCopyB4Deg20_lp_collapse"
+      informal: "Theorem 3B (`B = 4, d = 20`, `N = 1`): for `w : ℕ → ℝ` nonnegative on `B_4 = cyclotomicOrdersB4.toFinset` and `M ≥ 0` with `∏_{n ∈ B_4} |Ψ_n(u)|^{w n} ≤ M` on `[-2, 2]`, gives 9-order `φ(n) ≤ 4` basis completeness, 9-node weight-sum-9 rational certificate in `(-2, 2)` across `B_4`, and `1 ≤ (∏_{n ∈ B_4} |Ψ_n(γ_sub)|^{w n}) * M ^ 9`."
+    - name: "singleCopyB6Deg26_lp_collapse"
+      informal: "Theorem 3B (`B = 6, d = 26`, `N = 1`): for `w : ℕ → ℝ` nonnegative on `B_6 = cyclotomicOrdersB6.toFinset` and `M ≥ 0` with `∏_{n ∈ B_6} |Ψ_n(u)|^{w n} ≤ M` on `[-2, 2]`, gives 13-order `φ(n) ≤ 6` basis completeness, 12-node weight-sum-12 rational certificate in `(-2, 2)` across `B_6`, and `1 ≤ (∏_{n ∈ B_6} |Ψ_n(γ_sub)|^{w n}) * M ^ 12`."
+    - name: "singleCopyB8Deg50_lp_collapse"
+      informal: "Theorem 3B (`B = 8, d = 50`, `N = 1`): for `w : ℕ → ℝ` nonnegative on `B_8 = cyclotomicOrdersB8.toFinset` and `M ≥ 0` with `∏_{n ∈ B_8} |Ψ_n(u)|^{w n} ≤ M` on `[-2, 2]`, gives 18-order `φ(n) ≤ 8` basis completeness, 22-node weight-sum-24 rational certificate in `(-2, 2)` across `B_8`, and `1 ≤ (∏_{n ∈ B_8} |Ψ_n(γ_sub)|^{w n}) * M ^ 24`."

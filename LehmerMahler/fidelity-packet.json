@@ -1,0 +1,1020 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "LehmerMahler.IsNormalizedSalemPoly",
+      "type": "Polynomial ℤ → ℕ → Prop",
+      "value": "fun (P : Polynomial ℤ) (m : ℕ) =>\n  P.Monic ∧\n    LehmerMahler.IsSelfRecip P ∧\n      P.natDegree = 2 * m ∧ 2 ≤ m ∧ LehmerMahler.IsNormalizedSalemTrace (LehmerMahler.tracePoly P) m"
+    },
+    {
+      "equations": [
+        {
+          "name": "LehmerMahler.IsNormalizedSalemTrace.eq_1",
+          "statement": "∀ (Q : Polynomial ℤ) (m : ℕ), LehmerMahler.IsNormalizedSalemTrace Q m = (Q.Monic ∧ Q.natDegree = m ∧ 2 ≤ m ∧ ∃ (γ₁ : ℝ) (γs : Fin (m - 1) → ℝ), 2 < γ₁ ∧ (∀ (i : Fin (m - 1)), -2 < γs i ∧ γs i < 2) ∧ Polynomial.map (Int.castRingHom ℝ) Q = (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) γ₁) * ∏ i : Fin (m - 1), (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) (γs i)))"
+        }
+      ],
+      "kind": "def",
+      "name": "LehmerMahler.IsNormalizedSalemTrace",
+      "type": "Polynomial ℤ → ℕ → Prop",
+      "value": "fun (Q : Polynomial ℤ) (m : ℕ) =>\n  Q.Monic ∧\n    Q.natDegree = m ∧\n      2 ≤ m ∧\n        ∃ (γ₁ : ℝ) (γs : Fin (m - 1) → ℝ),\n          2 < γ₁ ∧\n            (∀ (i : Fin (m - 1)), -2 < γs i ∧ γs i < 2) ∧\n              Polynomial.map (Int.castRingHom ℝ) Q =\n                (Polynomial.X - Polynomial.C γ₁) * ∏ i : Fin (m - 1), (Polynomial.X - Polynomial.C (γs i))",
+      "value_typed": "fun (Q : Polynomial ℤ) (m : ℕ) =>\n  Q.Monic ∧\n    Q.natDegree = m ∧\n      2 ≤ m ∧\n        ∃ (γ₁ : ℝ) (γs : Fin (m - 1) → ℝ),\n          2 < γ₁ ∧\n            (∀ (i : Fin (m - 1)), -2 < γs i ∧ γs i < 2) ∧\n              Polynomial.map (Int.castRingHom ℝ) Q =\n                (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) γ₁) *\n                  ∏ i : Fin (m - 1), (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) (γs i))"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.IsSelfRecip",
+      "type": "Polynomial ℤ → Prop",
+      "value": "fun (P : Polynomial ℤ) => LehmerMahler.recipPoly P = P"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.IsSignedSelfRecip",
+      "type": "Polynomial ℤ → Prop",
+      "value": "fun (P : Polynomial ℤ) => LehmerMahler.recipPoly P = P ∨ LehmerMahler.recipPoly P = -P"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.SmythHypothesis",
+      "type": "Prop",
+      "value": "∀ (P : Polynomial ℤ),\n  Irreducible P → P.coeff 0 ≠ 0 → ¬LehmerMahler.IsSignedSelfRecip P → LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "value_typed": "∀ (P : Polynomial ℤ),\n  Irreducible P →\n    (P.coeff : ℕ → ℤ) 0 ≠ 0 → ¬LehmerMahler.IsSignedSelfRecip P → LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.cyclotomicOrdersB2",
+      "type": "List ℕ",
+      "value": "[1, 2, 3, 4, 6]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.cyclotomicOrdersB4",
+      "type": "List ℕ",
+      "value": "[1, 2, 3, 4, 5, 6, 8, 10, 12]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.cyclotomicOrdersB6",
+      "type": "List ℕ",
+      "value": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 18]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.cyclotomicOrdersB8",
+      "type": "List ℕ",
+      "value": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 24, 30]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.cyclotomicTracePoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (n : ℕ) =>\n  if n = 1 then Polynomial.X - 2\n  else if n = 2 then Polynomial.X + 2 else LehmerMahler.tracePoly (Polynomial.cyclotomic n ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.gammaSub",
+      "type": "ℚ",
+      "value": "2026417 / 1000000"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.gammaSup",
+      "type": "ℚ",
+      "value": "2026418 / 1000000"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.lehmerPoly",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 10 + Polynomial.X ^ 9 - Polynomial.X ^ 7 - Polynomial.X ^ 6 - Polynomial.X ^ 5 - Polynomial.X ^ 4 -\n      Polynomial.X ^ 3 +\n    Polynomial.X +\n  1"
+    },
+    {
+      "equations": [
+        {
+          "name": "LehmerMahler.lehmerTracePoly.eq_1",
+          "statement": "LehmerMahler.lehmerTracePoly = Polynomial.X ^ 5 + Polynomial.X ^ 4 - 5 * Polynomial.X ^ 3 - 5 * Polynomial.X ^ 2 + 4 * Polynomial.X + 3"
+        }
+      ],
+      "kind": "def",
+      "name": "LehmerMahler.lehmerTracePoly",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 5 + Polynomial.X ^ 4 - 5 * Polynomial.X ^ 3 - 5 * Polynomial.X ^ 2 + 4 * Polynomial.X + 3"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "LehmerMahler.mahlerMeasure",
+      "type": "Polynomial ℤ → ℝ",
+      "value": "fun (P : Polynomial ℤ) => |↑P.leadingCoeff| * (Multiset.map (fun (r : ℂ) => max 1 ‖r‖) (P.aroots ℂ)).prod",
+      "value_typed": "fun (P : Polynomial ℤ) => |(↑P.leadingCoeff : ℝ)| * (Multiset.map (fun (r : ℂ) => max 1 ‖r‖) (P.aroots ℂ)).prod"
+    },
+    {
+      "equations": [
+        {
+          "name": "LehmerMahler.mahlerMeasureC.eq_1",
+          "statement": "∀ (P : Polynomial ℂ), LehmerMahler.mahlerMeasureC P = ‖P.leadingCoeff‖ * (Multiset.map (fun (r : ℂ) => max 1 ‖r‖) P.roots).prod"
+        }
+      ],
+      "kind": "def",
+      "name": "LehmerMahler.mahlerMeasureC",
+      "type": "Polynomial ℂ → ℝ",
+      "value": "fun (P : Polynomial ℂ) => ‖P.leadingCoeff‖ * (Multiset.map (fun (r : ℂ) => max 1 ‖r‖) P.roots).prod"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.omega0",
+      "type": "ℝ",
+      "value": "LehmerMahler.mahlerMeasure LehmerMahler.lehmerPoly"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.pentaDeg12A",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 12 - Polynomial.X ^ 7 - Polynomial.X ^ 6 - Polynomial.X ^ 5 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.pentaDeg12B",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 12 + Polynomial.X ^ 7 - Polynomial.X ^ 6 + Polynomial.X ^ 5 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.pentaDeg14Neg",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 14 - Polynomial.X ^ 11 - Polynomial.X ^ 7 - Polynomial.X ^ 3 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.pentaNewmanDeg14",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 14 + Polynomial.X ^ 11 + Polynomial.X ^ 7 + Polynomial.X ^ 3 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.plasticPoly",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 3 - Polynomial.X - 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.recipFromTrace",
+      "type": "ℕ → Polynomial ℤ → Polynomial ℤ",
+      "value": "fun (m : ℕ) (Q : Polynomial ℤ) =>\n  ∑ j ∈ Finset.range (m + 1), Polynomial.C (Q.coeff j) * Polynomial.X ^ (m - j) * (Polynomial.X ^ 2 + 1) ^ j",
+      "value_typed": "fun (m : ℕ) (Q : Polynomial ℤ) =>\n  ∑ j ∈ Finset.range (m + 1),\n    (Polynomial.C : ℤ → Polynomial ℤ) ((Q.coeff : ℕ → ℤ) j) * Polynomial.X ^ (m - j) * (Polynomial.X ^ 2 + 1) ^ j"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.recipPoly",
+      "type": "Polynomial ℤ → Polynomial ℤ",
+      "value": "fun (P : Polynomial ℤ) => P.reverse"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.salemDeg8Branch1Poly",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 8 - Polynomial.X ^ 5 - Polynomial.X ^ 4 - Polynomial.X ^ 3 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.salemDeg8Branch1Trace",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 4 - 4 * Polynomial.X ^ 2 - Polynomial.X + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.salemDeg8Branch2Poly",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 8 - Polynomial.X ^ 6 - Polynomial.X ^ 5 - Polynomial.X ^ 3 - Polynomial.X ^ 2 + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.salemDeg8Branch2Trace",
+      "type": "Polynomial ℤ",
+      "value": "Polynomial.X ^ 4 - 5 * Polynomial.X ^ 2 - Polynomial.X + 4"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.singleCopyB2Deg16CertNodes",
+      "type": "List (ℤ × ℕ × ℕ)",
+      "value": "[(-59, 30, 1), (-29, 20, 1), (-17, 12, 1), (-2, 5, 1), (-29, 120, 1), (71, 60, 1), (169, 120, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.singleCopyB4Deg20CertNodes",
+      "type": "List (ℤ × ℕ × ℕ)",
+      "value": "[(-59, 30, 1), (-217, 120, 1), (-29, 20, 1), (-149, 120, 1), (-2, 5, 1), (-29, 120, 1), (47, 60, 1), (71, 60, 1),\n  (28, 15, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.singleCopyB6Deg26CertNodes",
+      "type": "List (ℤ × ℕ × ℕ)",
+      "value": "[(-59, 30, 1), (-229, 120, 1), (-41, 24, 1), (-3, 2, 1), (-47, 40, 1), (-31, 40, 1), (-29, 120, 1), (47, 120, 1),\n  (109, 120, 1), (73, 60, 1), (191, 120, 1), (39, 20, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.singleCopyB8Deg50CertNodes",
+      "type": "List (ℤ × ℕ × ℕ)",
+      "value": "[(-119, 60, 1), (-59, 30, 1), (-233, 120, 2), (-101, 60, 1), (-63, 40, 1), (-6, 5, 1), (-139, 120, 1), (-53, 60, 1),\n  (-4, 5, 1), (-3, 8, 1), (7, 40, 2), (11, 40, 1), (47, 60, 1), (49, 60, 1), (33, 40, 1), (73, 60, 1), (29, 20, 1),\n  (199, 120, 1), (67, 40, 1), (53, 30, 1), (233, 120, 1), (59, 30, 1)]"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.theta0",
+      "type": "ℝ",
+      "value": "LehmerMahler.mahlerMeasure LehmerMahler.plasticPoly"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.tracePoly",
+      "type": "Polynomial ℤ → Polynomial ℤ",
+      "value": "fun (P : Polynomial ℤ) => LehmerMahler.tracePolyAux (P.natDegree / 2) P"
+    },
+    {
+      "equations": [
+        {
+          "name": "LehmerMahler.tracePolyAux.eq_1",
+          "statement": "∀ (x : Polynomial ℤ), LehmerMahler.tracePolyAux 0 x = (Polynomial.C : ℤ → Polynomial ℤ) ((x.coeff : ℕ → ℤ) 0)"
+        },
+        {
+          "name": "LehmerMahler.tracePolyAux.eq_2",
+          "statement": "∀ (x : Polynomial ℤ) (m : ℕ), LehmerMahler.tracePolyAux m.succ x = (Polynomial.C : ℤ → Polynomial ℤ) ((x.coeff : ℕ → ℤ) (2 * (m + 1))) * Polynomial.X ^ (m + 1) + LehmerMahler.tracePolyAux m (x - (Polynomial.C : ℤ → Polynomial ℤ) ((x.coeff : ℕ → ℤ) (2 * (m + 1))) * (Polynomial.X ^ 2 + 1) ^ (m + 1)).divX"
+        }
+      ],
+      "kind": "def",
+      "name": "LehmerMahler.tracePolyAux",
+      "type": "ℕ → Polynomial ℤ → Polynomial ℤ",
+      "value": "fun (x : ℕ) (x_1 : Polynomial ℤ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => Polynomial ℤ → Polynomial ℤ) x LehmerMahler.tracePolyAux._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.twoBlockPoly",
+      "type": "ℕ → ℕ → ℤ → ℤ → Polynomial ℤ",
+      "value": "fun (m a : ℕ) (ε c : ℤ) =>\n  (Polynomial.X ^ (2 * m - a) + Polynomial.C ε) * (Polynomial.X ^ a + Polynomial.C ε) +\n    Polynomial.C c * Polynomial.X ^ m",
+      "value_typed": "fun (m a : ℕ) (ε c : ℤ) =>\n  (Polynomial.X ^ (2 * m - a) + (Polynomial.C : ℤ → Polynomial ℤ) ε) *\n      (Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) ε) +\n    (Polynomial.C : ℤ → Polynomial ℤ) c * Polynomial.X ^ m"
+    },
+    {
+      "kind": "def",
+      "name": "LehmerMahler.universalD12CertNodes",
+      "type": "List (ℤ × ℕ × ℕ)",
+      "value": "[(-79, 40, 1), (-59, 30, 1), (-1887, 1000, 12), (-1469, 1000, 12), (-17, 15, 1), (-117, 200, 12), (-3, 20, 1),\n  (-1, 120, 1), (1, 120, 1), (1, 30, 1), (7, 40, 1), (457, 500, 12), (167, 120, 1), (69, 40, 1), (109, 60, 1),\n  (229, 120, 1)]"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LehmerMahler.IsNormalizedSalemPoly",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.IsNormalizedSalemTrace",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.IsNormalizedSalemTrace",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
+      "details": [
+        "Polynomial.natDegree",
+        "Real.log",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.arcsine_jensen_nonneg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.arcsine_jensen_nonneg",
+      "details": [
+        "Real.log",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.deg8_barrier_crossing",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
+      "details": [
+        "Polynomial.natDegree",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.finite_resultant_cone_pos_sup",
+      "details": [
+        "Polynomial.natDegree",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.gammaSub",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.gammaSup",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.height1_pentanomial_selfRecip_canonical",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.lehmerTracePoly_eval_gammaSub",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.lehmerTracePoly_roots_structure",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.log_mahlerMeasure_eq_circleAverage",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.omega0_gt_lo",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.omega0_lt_hi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.omega0_lt_six_fifths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.plasticPoly_mahlerMeasure_bracket",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.quadrinomial_diff_factorization",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.recipFromTrace",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.singleCopyB1Deg8_cert",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.six_fifths_lt_theta0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.theta_excision_duality",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.theta_excision_duality",
+      "details": [
+        "ENNReal.toReal",
+        "MeasureTheory.integral",
+        "Polynomial.natDegree",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.tracePoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.tracePoly",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.trinomial_unit_dichotomy",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.twoBlockPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LehmerMahler.universalD12Cert_sound_B8",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.universal_d12_continuous_lp_collapse_all_B",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LehmerMahler.universal_d12_lp_bound_all_B",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
+      "statement": "∀ {Ψ : Polynomial ℤ}, Ψ ≠ 0 → 1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ)) Ψ| = Real.log (LehmerMahler.mahlerMeasure (LehmerMahler.recipFromTrace Ψ.natDegree Ψ))",
+      "statement_sha256": "3c8f230229921936f23380209dd7760443a86f6069204c12b953377178b88e11",
+      "statement_typed": "∀ {Ψ : Polynomial ℤ}, Ψ ≠ 0 → 1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ) : Polynomial ℤ → ℝ) Ψ| = Real.log (LehmerMahler.mahlerMeasure (LehmerMahler.recipFromTrace Ψ.natDegree Ψ))"
+    },
+    {
+      "name": "LehmerMahler.arcsine_jensen_nonneg",
+      "statement": "∀ {Ψ : Polynomial ℤ}, Ψ ≠ 0 → 0 ≤ 1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ)) Ψ|",
+      "statement_sha256": "23edbec4dc33068c2c2dd9e89242301ff0c47517e02a54b08444eb5793b1915d",
+      "statement_typed": "∀ {Ψ : Polynomial ℤ}, Ψ ≠ 0 → 0 ≤ 1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ) : Polynomial ℤ → ℝ) Ψ|"
+    },
+    {
+      "name": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
+      "statement": "∀ {γ₁ : ℝ} {γs : Fin 4 → ℝ}, 2 < γ₁ → Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly = (Polynomial.X - Polynomial.C γ₁) * ∏ i : Fin 4, (Polynomial.X - Polynomial.C (γs i)) → ∀ {n : ℕ}, 1 ≤ n → (∀ (i : Fin 4), (Polynomial.aeval (γs i)) (LehmerMahler.cyclotomicTracePoly n) ≠ 0) ∧ 1 ≤ |(Polynomial.aeval γ₁) (LehmerMahler.cyclotomicTracePoly n)| * ∏ i : Fin 4, |(Polynomial.aeval (γs i)) (LehmerMahler.cyclotomicTracePoly n)|",
+      "statement_sha256": "c0f54446f86982c1b4058c19e04bbec1a9b7c56319681bd5626ca973e016bf2b",
+      "statement_typed": "∀ {γ₁ : ℝ} {γs : Fin 4 → ℝ}, 2 < γ₁ → Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly = (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) γ₁) * ∏ i : Fin 4, (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) (γs i)) → ∀ {n : ℕ}, 1 ≤ n → (∀ (i : Fin 4), (Polynomial.aeval (γs i) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n) ≠ 0) ∧ 1 ≤ |(Polynomial.aeval γ₁ : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| * ∏ i : Fin 4, |(Polynomial.aeval (γs i) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)|"
+    },
+    {
+      "name": "LehmerMahler.deg8_barrier_crossing",
+      "statement": "∀ {P : Polynomial ℤ}, 2 ≤ |P.leadingCoeff| ∨ LehmerMahler.IsNormalizedSalemPoly P 4 ∨ LehmerMahler.IsNormalizedSalemPoly (-P) 4 ∨ LehmerMahler.IsNormalizedSalemPoly (P.comp (-Polynomial.X)) 4 ∨ LehmerMahler.IsNormalizedSalemPoly ((-P).comp (-Polynomial.X)) 4 → 6 / 5 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.omega0 < LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "6920efd6b4eba21b2a07a350dec2e8be6a542412795dfc670c332420b6e88666"
+    },
+    {
+      "name": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
+      "statement": "∀ {P : Polynomial ℤ}, LehmerMahler.IsNormalizedSalemPoly P 4 → 6 / 5 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.omega0 < LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "e4565358e35945936d1491de16cac22111c82861750037cff0304eb5e1429663"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "LehmerMahler.finite_resultant_cone_impossibility",
+      "statement": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| + ↑(m - 1) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
+      "statement_sha256": "3a90884a764c6cc234dc086b3a0594c69e3caa7ee85d83a5cc55f230f073fe9a",
+      "statement_typed": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ : Polynomial ℤ → ℝ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ : Polynomial ℤ → ℝ) (Ψs j)| + (↑(m - 1) : ℝ) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u : Polynomial ℤ → ℝ) (Ψs j)|"
+    },
+    {
+      "name": "LehmerMahler.finite_resultant_cone_pos_sup",
+      "statement": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∃ κ > 0, ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, (∀ (j : Fin J), (Polynomial.aeval u) (Ψs j) ≠ 0) ∧ κ * ∑ j : Fin J, c j ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
+      "statement_sha256": "7c56e790c8a79a65466970e28adfecf2249504a44bab610445216f87bc41e705",
+      "statement_typed": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∃ κ > 0, ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, (∀ (j : Fin J), (Polynomial.aeval u : Polynomial ℤ → ℝ) (Ψs j) ≠ 0) ∧ κ * ∑ j : Fin J, c j ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u : Polynomial ℤ → ℝ) (Ψs j)|"
+    },
+    {
+      "name": "LehmerMahler.height1_pentanomial_selfRecip_canonical",
+      "statement": "∀ {a b c d : ℕ}, 0 < a → a < b → b < c → c < d → ∀ {c₁ c₂ c₃ σ : ℤ}, c₁ * c₁ = 1 → c₂ * c₂ = 1 → c₃ * c₃ = 1 → σ * σ = 1 → LehmerMahler.recipPoly (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ) = Polynomial.C σ * (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ) → d = 2 * b ∧ σ = 1 ∧ c = 2 * b - a ∧ c₃ = c₁ ∧ Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ = (Polynomial.X ^ (2 * b - a) + Polynomial.C c₁) * (Polynomial.X ^ a + Polynomial.C c₁) + Polynomial.C c₂ * Polynomial.X ^ b",
+      "statement_sha256": "28b8fb0167ced31b2f3c35a4f399afcf63d6d57b1649f8a96be47d5a87a8d076",
+      "statement_typed": "∀ {a b c d : ℕ}, 0 < a → a < b → b < c → c < d → ∀ {c₁ c₂ c₃ σ : ℤ}, c₁ * c₁ = 1 → c₂ * c₂ = 1 → c₃ * c₃ = 1 → σ * σ = 1 → LehmerMahler.recipPoly (Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₃ * Polynomial.X ^ c + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ) = (Polynomial.C : ℤ → Polynomial ℤ) σ * (Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₃ * Polynomial.X ^ c + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ) → d = 2 * b ∧ σ = 1 ∧ c = 2 * b - a ∧ c₃ = c₁ ∧ Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₃ * Polynomial.X ^ c + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ = (Polynomial.X ^ (2 * b - a) + (Polynomial.C : ℤ → Polynomial ℤ) c₁) * (Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) c₁) + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b"
+    },
+    {
+      "name": "LehmerMahler.lehmerTracePoly_eval_gammaSub",
+      "statement": "(Polynomial.aeval LehmerMahler.gammaSub) LehmerMahler.lehmerTracePoly = -37717322096892811638008143 / 10 ^ 30",
+      "statement_sha256": "b0c013f5d5ec4e6757528f9d525e550721aaba9f82f2e33e0236951ae60478db",
+      "statement_typed": "(Polynomial.aeval LehmerMahler.gammaSub : Polynomial ℤ → ℚ) LehmerMahler.lehmerTracePoly = -37717322096892811638008143 / 10 ^ 30"
+    },
+    {
+      "name": "LehmerMahler.lehmerTracePoly_irreducible_rat",
+      "statement": "Irreducible (Polynomial.map (Int.castRingHom ℚ) LehmerMahler.lehmerTracePoly)",
+      "statement_sha256": "d2e910b0bebb14517ef32d6f78e461c5c69c269009ac6c794495a608add64795"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.lehmerTracePoly_roots_structure",
+      "statement": "∃ (γ₁ : ℝ) (γs : Fin 4 → ℝ), ↑LehmerMahler.gammaSub < γ₁ ∧ γ₁ < ↑LehmerMahler.gammaSup ∧ (∀ (i : Fin 4), -2 < γs i ∧ γs i < 2) ∧ Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly = (Polynomial.X - Polynomial.C γ₁) * ∏ i : Fin 4, (Polynomial.X - Polynomial.C (γs i)) ∧ 1 < LehmerMahler.omega0 ∧ LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ = γ₁",
+      "statement_sha256": "10fc83a32ebbae46b4f5b90e1f45a3d9c78cb485e08c17ee20cba3164f93f58f",
+      "statement_typed": "∃ (γ₁ : ℝ) (γs : Fin 4 → ℝ), (↑LehmerMahler.gammaSub : ℝ) < γ₁ ∧ γ₁ < (↑LehmerMahler.gammaSup : ℝ) ∧ (∀ (i : Fin 4), -2 < γs i ∧ γs i < 2) ∧ Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly = (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) γ₁) * ∏ i : Fin 4, (Polynomial.X - (Polynomial.C : ℝ → Polynomial ℝ) (γs i)) ∧ 1 < LehmerMahler.omega0 ∧ LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ = γ₁"
+    },
+    {
+      "name": "LehmerMahler.log_mahlerMeasure_eq_circleAverage",
+      "statement": "∀ {P : Polynomial ℤ}, P ≠ 0 → Real.log (LehmerMahler.mahlerMeasure P) = Real.circleAverage (fun (z : ℂ) => Real.log ‖(Polynomial.aeval z) P‖) 0 1",
+      "statement_sha256": "731316657d79285ae91dd24ab170ef1ccb6def28a4f25a0c2bcfeafff82f2195",
+      "statement_typed": "∀ {P : Polynomial ℤ}, P ≠ 0 → Real.log (LehmerMahler.mahlerMeasure P) = Real.circleAverage (fun (z : ℂ) => Real.log ‖(Polynomial.aeval z : Polynomial ℤ → ℂ) P‖) 0 1"
+    },
+    {
+      "name": "LehmerMahler.mahlerMeasureC_expand",
+      "statement": "∀ {P : Polynomial ℂ}, P ≠ 0 → ∀ {g : ℕ}, 1 ≤ g → LehmerMahler.mahlerMeasureC ((Polynomial.expand ℂ g) P) = LehmerMahler.mahlerMeasureC P",
+      "statement_sha256": "98a5fef9c1ac40b73a92a851d975548e86cde5bdf1132994cb48bbb667c69b60",
+      "statement_typed": "∀ {P : Polynomial ℂ}, P ≠ 0 → ∀ {g : ℕ}, 1 ≤ g → LehmerMahler.mahlerMeasureC ((Polynomial.expand ℂ g : Polynomial ℂ → Polynomial ℂ) P) = LehmerMahler.mahlerMeasureC P"
+    },
+    {
+      "name": "LehmerMahler.mahlerMeasure_binomial_barrier",
+      "statement": "∀ {d : ℕ}, 1 ≤ d → ∀ {c₁ c₀ : ℤ}, c₁ ≠ 0 → c₀ ≠ 0 → LehmerMahler.mahlerMeasure (Polynomial.C c₁ * Polynomial.X ^ d + Polynomial.C c₀) = 1 ∨ 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.C c₁ * Polynomial.X ^ d + Polynomial.C c₀)",
+      "statement_sha256": "871e81aca1944b6389d4a4479906c653cc959e28c932653c11b0ae3089d2f1ed",
+      "statement_typed": "∀ {d : ℕ}, 1 ≤ d → ∀ {c₁ c₀ : ℤ}, c₁ ≠ 0 → c₀ ≠ 0 → LehmerMahler.mahlerMeasure ((Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₀) = 1 ∨ 2 ≤ LehmerMahler.mahlerMeasure ((Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₀)"
+    },
+    {
+      "name": "LehmerMahler.mahlerMeasure_expand",
+      "statement": "∀ {P : Polynomial ℤ}, P ≠ 0 → ∀ {g : ℕ}, 1 ≤ g → LehmerMahler.mahlerMeasure ((Polynomial.expand ℤ g) P) = LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "fc871ca1bbe786d12b24e026a70d6051f434cbd01d60bdead4f5d97bb2ac773b",
+      "statement_typed": "∀ {P : Polynomial ℤ}, P ≠ 0 → ∀ {g : ℕ}, 1 ≤ g → LehmerMahler.mahlerMeasure ((Polynomial.expand ℤ g : Polynomial ℤ → Polynomial ℤ) P) = LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "name": "LehmerMahler.mahlerMeasure_monomial_barrier",
+      "statement": "∀ {c : ℤ}, c ≠ 0 → LehmerMahler.mahlerMeasure (Polynomial.C c) = 1 ∨ 2 ≤ LehmerMahler.mahlerMeasure (Polynomial.C c)",
+      "statement_sha256": "e48d8872d4ade9da5c5db2795810651c9a5c3d8721aa5f965f0c019160f2a451",
+      "statement_typed": "∀ {c : ℤ}, c ≠ 0 → LehmerMahler.mahlerMeasure ((Polynomial.C : ℤ → Polynomial ℤ) c) = 1 ∨ 2 ≤ LehmerMahler.mahlerMeasure ((Polynomial.C : ℤ → Polynomial ℤ) c)"
+    },
+    {
+      "name": "LehmerMahler.mem_cyclotomicOrdersB8_iff",
+      "statement": "∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8",
+      "statement_sha256": "b98119ec8fa69342b508deda265c2c0ebbb594fc7b1d5a70e9034046eb30d73c"
+    },
+    {
+      "name": "LehmerMahler.newmanTrinomial_deg5_mahlerMeasure",
+      "statement": "Polynomial.X ^ 5 + Polynomial.X ^ 4 + 1 = Polynomial.cyclotomic 3 ℤ * (Polynomial.X ^ 3 - Polynomial.X + 1) ∧ LehmerMahler.mahlerMeasure (Polynomial.X ^ 5 + Polynomial.X ^ 4 + 1) = LehmerMahler.theta0",
+      "statement_sha256": "cd6cc3b4c9f454a5b203daaa5004c902335b940497844a239bc5e3041103968a"
+    },
+    {
+      "name": "LehmerMahler.omega0_gt_lo",
+      "statement": "1176280 / 1000000 < LehmerMahler.omega0",
+      "statement_sha256": "5dd04287c82c1f93f615db19c34568a42907358f976955a145b2dd3279f8a2da"
+    },
+    {
+      "name": "LehmerMahler.omega0_lt_hi",
+      "statement": "LehmerMahler.omega0 < 1176281 / 1000000",
+      "statement_sha256": "1dca04a52a3410991c1ea4482ceb56bc00cbcb352345fa3e95bf6dba2c7c82f8"
+    },
+    {
+      "name": "LehmerMahler.omega0_lt_six_fifths",
+      "statement": "LehmerMahler.omega0 < 6 / 5",
+      "statement_sha256": "20d3eb2303f81b343efe9710888ba05d0477a8fae4cafd228f10e551030afafd"
+    },
+    {
+      "name": "LehmerMahler.plasticPoly_mahlerMeasure_bracket",
+      "statement": "∃ (r : ℝ), 1324717 / 1000000 < r ∧ r < 1324718 / 1000000 ∧ r ^ 3 - r - 1 = 0 ∧ LehmerMahler.theta0 = r",
+      "statement_sha256": "39abb646b9a535142e2be378bb45c93a2e0f73ac67903088ccd0afc1be2ec89e"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "LehmerMahler.prefilter_eval_four_lower_bound",
+      "statement": "∀ {R : Polynomial ℤ} {r : ℕ}, LehmerMahler.IsSelfRecip R → R.Monic → R.natDegree = 2 * r → 2 ≤ r → LehmerMahler.mahlerMeasure R < 1324718 / 1000000 → 47089 / 625 < |↑(Polynomial.eval 4 R)| ∧ 75 < (Polynomial.eval 4 R).natAbs",
+      "statement_sha256": "3009ba39c71c3f03865c1c8db19051c9d70caf06ae925da8862a4c1554933099",
+      "statement_typed": "∀ {R : Polynomial ℤ} {r : ℕ}, LehmerMahler.IsSelfRecip R → R.Monic → R.natDegree = 2 * r → 2 ≤ r → LehmerMahler.mahlerMeasure R < 1324718 / 1000000 → 47089 / 625 < |(↑(Polynomial.eval 4 R) : ℝ)| ∧ 75 < (Polynomial.eval 4 R).natAbs"
+    },
+    {
+      "name": "LehmerMahler.prefilter_gcd_sound",
+      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs",
+      "statement_sha256": "1d73a1d32728246ada5040c469c2633ac68720ca3483a89f7c221e0be98f00a2",
+      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          (P.coeff : ℕ → ℤ) 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs"
+    },
+    {
+      "name": "LehmerMahler.prefilter_gcd_sound_independent",
+      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            1 < LehmerMahler.mahlerMeasure P →\n              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n                have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs",
+      "statement_sha256": "84e7c322165099909054b697a206912c24446b77893cf3eaee448c685483ea1a",
+      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          (P.coeff : ℕ → ℤ) 0 = σ →\n            1 < LehmerMahler.mahlerMeasure P →\n              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n                have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs"
+    },
+    {
+      "name": "LehmerMahler.prop1C_pentanomial_omega0_witnesses",
+      "statement": "(LehmerMahler.pentaDeg12A = Polynomial.cyclotomic 6 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12A = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12A.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12A.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg12A.coeff k = -1 ∨ LehmerMahler.pentaDeg12A.coeff k = 0 ∨ LehmerMahler.pentaDeg12A.coeff k = 1) ∧ (LehmerMahler.pentaDeg12B = Polynomial.cyclotomic 3 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12B = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12B.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12B.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg12B.coeff k = -1 ∨ LehmerMahler.pentaDeg12B.coeff k = 0 ∨ LehmerMahler.pentaDeg12B.coeff k = 1) ∧ (LehmerMahler.pentaDeg14Neg = Polynomial.cyclotomic 10 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg14Neg = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg14Neg.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaDeg14Neg.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg14Neg.coeff k = -1 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 0 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 1) ∧ LehmerMahler.pentaNewmanDeg14 = Polynomial.cyclotomic 5 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaNewmanDeg14 = LehmerMahler.omega0 ∧ LehmerMahler.pentaNewmanDeg14.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaNewmanDeg14.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaNewmanDeg14.coeff k = 0 ∨ LehmerMahler.pentaNewmanDeg14.coeff k = 1",
+      "statement_sha256": "4325c94da9c603f6702933f1079bc0aa062eb61b81087a5347b5bce92774be86",
+      "statement_typed": "(LehmerMahler.pentaDeg12A = Polynomial.cyclotomic 6 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12A = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12A.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12A.support.card = 5 ∧ ∀ (k : ℕ), (LehmerMahler.pentaDeg12A.coeff : ℕ → ℤ) k = -1 ∨ (LehmerMahler.pentaDeg12A.coeff : ℕ → ℤ) k = 0 ∨ (LehmerMahler.pentaDeg12A.coeff : ℕ → ℤ) k = 1) ∧ (LehmerMahler.pentaDeg12B = Polynomial.cyclotomic 3 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12B = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12B.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12B.support.card = 5 ∧ ∀ (k : ℕ), (LehmerMahler.pentaDeg12B.coeff : ℕ → ℤ) k = -1 ∨ (LehmerMahler.pentaDeg12B.coeff : ℕ → ℤ) k = 0 ∨ (LehmerMahler.pentaDeg12B.coeff : ℕ → ℤ) k = 1) ∧ (LehmerMahler.pentaDeg14Neg = Polynomial.cyclotomic 10 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg14Neg = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg14Neg.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaDeg14Neg.support.card = 5 ∧ ∀ (k : ℕ), (LehmerMahler.pentaDeg14Neg.coeff : ℕ → ℤ) k = -1 ∨ (LehmerMahler.pentaDeg14Neg.coeff : ℕ → ℤ) k = 0 ∨ (LehmerMahler.pentaDeg14Neg.coeff : ℕ → ℤ) k = 1) ∧ LehmerMahler.pentaNewmanDeg14 = Polynomial.cyclotomic 5 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaNewmanDeg14 = LehmerMahler.omega0 ∧ LehmerMahler.pentaNewmanDeg14.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaNewmanDeg14.support.card = 5 ∧ ∀ (k : ℕ), (LehmerMahler.pentaNewmanDeg14.coeff : ℕ → ℤ) k = 0 ∨ (LehmerMahler.pentaNewmanDeg14.coeff : ℕ → ℤ) k = 1"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_diff_eq_zero_iff",
+      "statement": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ η : ℤ},\n          c₁ ≠ 0 →\n            σ * σ = 1 →\n              η * η = 1 →\n                have P := Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                Polynomial.C σ * P = LehmerMahler.recipPoly P ↔ a + b = d ∧ σ = η",
+      "statement_sha256": "42bc61ad907448c3be6c3c4eaa7ac6dc0e9e9a87afa8b55e6cda1f0c358b69a2",
+      "statement_typed": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ η : ℤ},\n          c₁ ≠ 0 →\n            σ * σ = 1 →\n              η * η = 1 →\n                have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) (η * c₁) * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                (Polynomial.C : ℤ → Polynomial ℤ) σ * P = LehmerMahler.recipPoly P ↔ a + b = d ∧ σ = η"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_diff_factorization",
+      "statement": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ (c₁ : ℤ) {σ η : ℤ},\n          σ * σ = 1 →\n            η * η = 1 →\n              have P := Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n              Polynomial.C σ * P - LehmerMahler.recipPoly P = Polynomial.C c₁ * (Polynomial.C σ * Polynomial.X ^ a - Polynomial.C η * Polynomial.X ^ (d - b)) * (Polynomial.C η * Polynomial.X ^ (b - a) + 1)",
+      "statement_sha256": "2e0ea10c6ae765d6bba068375db502e9a4cab877de947066551e8b14970efa76",
+      "statement_typed": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ (c₁ : ℤ) {σ η : ℤ},\n          σ * σ = 1 →\n            η * η = 1 →\n              have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) (η * c₁) * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n              (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P = (Polynomial.C : ℤ → Polynomial ℤ) c₁ * ((Polynomial.C : ℤ → Polynomial ℤ) σ * Polynomial.X ^ a - (Polynomial.C : ℤ → Polynomial ℤ) η * Polynomial.X ^ (d - b)) * ((Polynomial.C : ℤ → Polynomial ℤ) η * Polynomial.X ^ (b - a) + 1)"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_equal_inner_barrier",
+      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₁ σ η : ℤ},\n            c₁ ≠ 0 →\n              σ * σ = 1 →\n                η * η = 1 →\n                  ¬(a + b = d ∧ σ = η) →\n                    have P := Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                    1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "fa109d5d94ac3f102f1a647e0d24afb34a236201bd33e280ba3bd302dfe96690",
+      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₁ σ η : ℤ},\n            c₁ ≠ 0 →\n              σ * σ = 1 →\n                η * η = 1 →\n                  ¬(a + b = d ∧ σ = η) →\n                    have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) (η * c₁) * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                    1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_height1_barrier",
+      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₂ c₁ σ : ℤ},\n            c₂ * c₂ = 1 →\n              c₁ * c₁ = 1 →\n                σ * σ = 1 →\n                  have P := Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                  LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "b5b27583c2621ad1995ced4e27001c26ba9d2a6582f9cc5394a0651c7a9e60bb",
+      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₂ c₁ σ : ℤ},\n            c₂ * c₂ = 1 →\n              c₁ * c₁ = 1 →\n                σ * σ = 1 →\n                  have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                  LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
+      "statement": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ : ℤ},\n          c₁ * c₁ = 1 →\n            σ * σ = 1 →\n              a + b = d →\n                have P := Polynomial.X ^ d + Polynomial.C (σ * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                P = (Polynomial.X ^ (d - a) + Polynomial.C c₁) * (Polynomial.X ^ a + Polynomial.C (σ * c₁)) ∧ LehmerMahler.mahlerMeasure P = 1",
+      "statement_sha256": "8a30868b8aae471f63b8bbeb644a4f23c5b4205edb2c57385e91556cf95df9fd",
+      "statement_typed": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ : ℤ},\n          c₁ * c₁ = 1 →\n            σ * σ = 1 →\n              a + b = d →\n                have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) (σ * c₁) * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                P = (Polynomial.X ^ (d - a) + (Polynomial.C : ℤ → Polynomial ℤ) c₁) * (Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) (σ * c₁)) ∧ LehmerMahler.mahlerMeasure P = 1"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_theta0_witnesses",
+      "statement": "(Polynomial.X ^ 4 - Polynomial.X ^ 2 - Polynomial.X + 1 = Polynomial.cyclotomic 1 ℤ * (Polynomial.X ^ 3 + Polynomial.X ^ 2 - 1) ∧ LehmerMahler.mahlerMeasure (Polynomial.X ^ 4 - Polynomial.X ^ 2 - Polynomial.X + 1) = LehmerMahler.theta0) ∧ Polynomial.X ^ 6 + Polynomial.X ^ 5 + Polynomial.X ^ 3 + 1 = Polynomial.cyclotomic 2 ℤ * Polynomial.cyclotomic 4 ℤ * (Polynomial.X ^ 3 - Polynomial.X + 1) ∧ LehmerMahler.mahlerMeasure (Polynomial.X ^ 6 + Polynomial.X ^ 5 + Polynomial.X ^ 3 + 1) = LehmerMahler.theta0",
+      "statement_sha256": "02573848bf6b74d15d61dee000b1b26dacb4d52b48d1d258f6c41a9fd66dd390"
+    },
+    {
+      "name": "LehmerMahler.recipPoly_eq_constCoeff_mul_of_mahler_eq_one",
+      "statement": "∀ {P : Polynomial ℤ}, P.Monic → P.coeff 0 ≠ 0 → LehmerMahler.mahlerMeasure P = 1 → LehmerMahler.recipPoly P = Polynomial.C (P.coeff 0) * P",
+      "statement_sha256": "3939a85047e67b9734b7785b36f14ce66153296f54b6f95ebbe33b62d956fe58",
+      "statement_typed": "∀ {P : Polynomial ℤ}, P.Monic → (P.coeff : ℕ → ℤ) 0 ≠ 0 → LehmerMahler.mahlerMeasure P = 1 → LehmerMahler.recipPoly P = (Polynomial.C : ℤ → Polynomial ℤ) ((P.coeff : ℕ → ℤ) 0) * P"
+    },
+    {
+      "name": "LehmerMahler.salemDeg8Branch1_sharp",
+      "statement": "LehmerMahler.IsNormalizedSalemPoly LehmerMahler.salemDeg8Branch1Poly 4 ∧ LehmerMahler.tracePoly LehmerMahler.salemDeg8Branch1Poly = LehmerMahler.salemDeg8Branch1Trace ∧ Polynomial.eval 2 LehmerMahler.salemDeg8Branch1Trace = -1 ∧ Polynomial.eval (-2) LehmerMahler.salemDeg8Branch1Trace = 3 ∧ Polynomial.eval 0 LehmerMahler.salemDeg8Branch1Trace = 1 ∧ |Polynomial.eval 2 LehmerMahler.salemDeg8Branch1Trace * Polynomial.eval (-2) LehmerMahler.salemDeg8Branch1Trace| = 3",
+      "statement_sha256": "51cad3f9579cf1a30e45d54949a359c13226a7b79168d9d3df90a90752cc9eec"
+    },
+    {
+      "name": "LehmerMahler.salemDeg8Branch2_sharp",
+      "statement": "LehmerMahler.IsNormalizedSalemPoly LehmerMahler.salemDeg8Branch2Poly 4 ∧ LehmerMahler.tracePoly LehmerMahler.salemDeg8Branch2Poly = LehmerMahler.salemDeg8Branch2Trace ∧ Polynomial.eval 2 LehmerMahler.salemDeg8Branch2Trace = -2 ∧ Polynomial.eval (-2) LehmerMahler.salemDeg8Branch2Trace = 2 ∧ Polynomial.eval 0 LehmerMahler.salemDeg8Branch2Trace = 4 ∧ |Polynomial.eval 2 LehmerMahler.salemDeg8Branch2Trace * Polynomial.eval (-2) LehmerMahler.salemDeg8Branch2Trace * Polynomial.eval 0 LehmerMahler.salemDeg8Branch2Trace ^ 2| = 64",
+      "statement_sha256": "a45915099a3f53649d8e8bcb66abc131b8c412763df1e595ab25b5d777c9aeae"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "LehmerMahler.salemPoly_mod8_dichotomy",
+      "statement": "∀ {P : Polynomial ℤ} {s : ℕ}, LehmerMahler.IsNormalizedSalemPoly P (2 * s) → Polynomial.eval 1 P ≤ -1 ∧ 1 ≤ Polynomial.eval (-1) P ∧ 4 ≤ |Polynomial.eval 1 P| + |Polynomial.eval (-1) P| ∧ 3 ≤ |Polynomial.eval 1 P * Polynomial.eval (-1) P| ∧ (|Polynomial.eval 1 P| = 2 → |Polynomial.eval (-1) P| = 2 → (Polynomial.aeval Complex.I) P ≠ 0 → 4 ≤ ‖(Polynomial.aeval Complex.I) P‖ ∧ 64 ≤ |↑(Polynomial.eval 1 P)| * |↑(Polynomial.eval (-1) P)| * ‖(Polynomial.aeval Complex.I) P‖ ^ 2)",
+      "statement_sha256": "2c7c8064e54edb48e42f2bbe81ac662130a36595cffcdca3554a9be2c496e964",
+      "statement_typed": "∀ {P : Polynomial ℤ} {s : ℕ}, LehmerMahler.IsNormalizedSalemPoly P (2 * s) → Polynomial.eval 1 P ≤ -1 ∧ 1 ≤ Polynomial.eval (-1) P ∧ 4 ≤ |Polynomial.eval 1 P| + |Polynomial.eval (-1) P| ∧ 3 ≤ |Polynomial.eval 1 P * Polynomial.eval (-1) P| ∧ (|Polynomial.eval 1 P| = 2 → |Polynomial.eval (-1) P| = 2 → (Polynomial.aeval Complex.I : Polynomial ℤ → ℂ) P ≠ 0 → 4 ≤ ‖(Polynomial.aeval Complex.I : Polynomial ℤ → ℂ) P‖ ∧ 64 ≤ |(↑(Polynomial.eval 1 P) : ℝ)| * |(↑(Polynomial.eval (-1) P) : ℝ)| * ‖(Polynomial.aeval Complex.I : Polynomial ℤ → ℂ) P‖ ^ 2)"
+    },
+    {
+      "name": "LehmerMahler.salem_even_gross_mcmullen",
+      "statement": "∀ {Q : Polynomial ℤ} {s : ℕ}, LehmerMahler.IsNormalizedSalemTrace Q (2 * s) → 4 ≤ |Polynomial.eval 2 Q| + |Polynomial.eval (-2) Q| ∧ 3 ≤ |Polynomial.eval 2 Q * Polynomial.eval (-2) Q|",
+      "statement_sha256": "c95b4028e03ab327bacca7a869b7dbf768c63414c82f6d8132366a01f33d37d7"
+    },
+    {
+      "name": "LehmerMahler.salem_even_mod8_second_branch",
+      "statement": "∀ {Q : Polynomial ℤ} {s : ℕ}, LehmerMahler.IsNormalizedSalemTrace Q (2 * s) → |Polynomial.eval 2 Q| = 2 → |Polynomial.eval (-2) Q| = 2 → Polynomial.eval 0 Q ≠ 0 → Polynomial.eval 2 Q = -2 ∧ Polynomial.eval (-2) Q = 2 ∧ 4 ∣ Polynomial.eval 0 Q ∧ 4 ≤ |Polynomial.eval 0 Q| ∧ 64 ≤ |Polynomial.eval 2 Q * Polynomial.eval (-2) Q * Polynomial.eval 0 Q ^ 2|",
+      "statement_sha256": "e73721ddc3a8ac36f3748e7510a304bd5f91ce7505a9baa0948454d5fddc26e1"
+    },
+    {
+      "name": "LehmerMahler.self_inversive_below_theta0",
+      "statement": "LehmerMahler.SmythHypothesis → ∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → P.coeff 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P",
+      "statement_sha256": "3fcbf6ed50f8beb07a423b27917815e984c17f6a65f291038a9e977ac26499ee",
+      "statement_typed": "LehmerMahler.SmythHypothesis → ∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → (P.coeff : ℕ → ℤ) 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = (Polynomial.C : ℤ → Polynomial ℤ) σ * P"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.singleCopyB1Deg8_cert",
+      "statement": "1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly 1)| * |(Polynomial.aeval (-41 / 30)) (LehmerMahler.cyclotomicTracePoly 1)| ^ 3 ∧ 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly 2)| * |(Polynomial.aeval (-41 / 30)) (LehmerMahler.cyclotomicTracePoly 2)| ^ 3",
+      "statement_sha256": "dbb1cc6f8a9479c8174053879a0b3ba172ddcb7f378311198d9d7a3233671331",
+      "statement_typed": "1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly 1)| * |(Polynomial.aeval (-41 / 30) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly 1)| ^ 3 ∧ 1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly 2)| * |(Polynomial.aeval (-41 / 30) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly 2)| ^ 3"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.singleCopyB1Deg8_lp_collapse",
+      "statement": "∀ {w₁ w₂ M : ℝ}, 0 ≤ w₁ → 0 ≤ w₂ → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, |u - 2| ^ w₁ * |u + 2| ^ w₂ ≤ M) → 1 ≤ |↑LehmerMahler.gammaSub - 2| ^ w₁ * |↑LehmerMahler.gammaSub + 2| ^ w₂ * M ^ 3",
+      "statement_sha256": "6174b20a33bde1768d0870cc6024cd454d978d1b82983921b57bdc68f20aedcf",
+      "statement_typed": "∀ {w₁ w₂ M : ℝ}, 0 ≤ w₁ → 0 ≤ w₂ → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, |u - 2| ^ w₁ * |u + 2| ^ w₂ ≤ M) → 1 ≤ |(↑LehmerMahler.gammaSub : ℝ) - 2| ^ w₁ * |(↑LehmerMahler.gammaSub : ℝ) + 2| ^ w₂ * M ^ 3"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
+      "statement": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 2 ↔ n ∈ LehmerMahler.cyclotomicOrdersB2) ∧ LehmerMahler.singleCopyB2Deg16CertNodes.length = 7 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).sum = 7 ∧ (∀ t ∈ LehmerMahler.singleCopyB2Deg16CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 2 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 7",
+      "statement_sha256": "7c4760a733441f86d3b46f15b53fd044038cea4043a5173547df6cb009756757",
+      "statement_typed": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval u : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 2 ↔ n ∈ LehmerMahler.cyclotomicOrdersB2) ∧ LehmerMahler.singleCopyB2Deg16CertNodes.length = 7 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).sum = 7 ∧ (∀ t ∈ LehmerMahler.singleCopyB2Deg16CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * (↑t.2.1 : ℤ) < t.1 ∧ t.1 < 2 * (↑t.2.1 : ℤ)) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 2 → 1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval ((↑t.1 : ℝ) / (↑t.2.1 : ℝ)) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 7"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
+      "statement": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 4 ↔ n ∈ LehmerMahler.cyclotomicOrdersB4) ∧ LehmerMahler.singleCopyB4Deg20CertNodes.length = 9 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).sum = 9 ∧ (∀ t ∈ LehmerMahler.singleCopyB4Deg20CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 4 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 9",
+      "statement_sha256": "04e5603a96720d8074536aae1e2dbd89130470921001821778ed16766c8ca7f8",
+      "statement_typed": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval u : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 4 ↔ n ∈ LehmerMahler.cyclotomicOrdersB4) ∧ LehmerMahler.singleCopyB4Deg20CertNodes.length = 9 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).sum = 9 ∧ (∀ t ∈ LehmerMahler.singleCopyB4Deg20CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * (↑t.2.1 : ℤ) < t.1 ∧ t.1 < 2 * (↑t.2.1 : ℤ)) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 4 → 1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval ((↑t.1 : ℝ) / (↑t.2.1 : ℝ)) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 9"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
+      "statement": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 6 ↔ n ∈ LehmerMahler.cyclotomicOrdersB6) ∧ LehmerMahler.singleCopyB6Deg26CertNodes.length = 12 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).sum = 12 ∧ (∀ t ∈ LehmerMahler.singleCopyB6Deg26CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 6 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 12",
+      "statement_sha256": "99f85e535fb7dfa9566f0fcc6495451c96b3c416478edf1743b05b420de6bab3",
+      "statement_typed": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval u : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 6 ↔ n ∈ LehmerMahler.cyclotomicOrdersB6) ∧ LehmerMahler.singleCopyB6Deg26CertNodes.length = 12 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).sum = 12 ∧ (∀ t ∈ LehmerMahler.singleCopyB6Deg26CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * (↑t.2.1 : ℤ) < t.1 ∧ t.1 < 2 * (↑t.2.1 : ℤ)) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 6 → 1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval ((↑t.1 : ℝ) / (↑t.2.1 : ℝ)) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 12"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
+      "statement": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8) ∧ LehmerMahler.singleCopyB8Deg50CertNodes.length = 22 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).sum = 24 ∧ (∀ t ∈ LehmerMahler.singleCopyB8Deg50CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 8 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 24",
+      "statement_sha256": "7e2c06df2eb688710d3d7fdc5c81ef6a543da242cf4bcc3140f10c89c7719241",
+      "statement_typed": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8) ∧ LehmerMahler.singleCopyB8Deg50CertNodes.length = 22 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).sum = 24 ∧ (∀ t ∈ LehmerMahler.singleCopyB8Deg50CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * (↑t.2.1 : ℤ) < t.1 ∧ t.1 < 2 * (↑t.2.1 : ℤ)) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 8 → 1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval ((↑t.1 : ℝ) / (↑t.2.1 : ℝ)) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 24"
+    },
+    {
+      "name": "LehmerMahler.six_fifths_lt_theta0",
+      "statement": "6 / 5 < LehmerMahler.theta0",
+      "statement_sha256": "0ed0d642983012cc8288df90c81f3dc86663be128c3eef0d69fff46357c2b621"
+    },
+    {
+      "name": "LehmerMahler.sos_deg8_poly_identity",
+      "statement": "27 - (2 - Polynomial.X) ^ 3 * (2 + Polynomial.X) = (Polynomial.X + 1) ^ 2 * ((Polynomial.X - 3) ^ 2 + 2)",
+      "statement_sha256": "4fb5ae0836743fe281a7b59889ea4b5242336e0c69e2990241a6a9bce00e9136"
+    },
+    {
+      "name": "LehmerMahler.theta_excision_duality",
+      "statement": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∃ (δ : ℝ) (κ : ℝ) (E : Set ℝ), 0 < δ ∧ 0 < κ ∧ IsCompact E ∧ MeasurableSet E ∧ E ⊆ Set.Icc δ (Real.pi - δ) ∧ 0 < (MeasureTheory.volume E).toReal ∧ (∀ θ ∈ E, ∀ (j : Fin J), (Polynomial.aeval (2 * Real.cos θ)) (Ψs j) ≠ 0) ∧ ∀ (j : Fin J), κ ≤ 1 / (MeasureTheory.volume E).toReal * ∫ (θ : ℝ) in E, Real.log |(Polynomial.aeval (2 * Real.cos θ)) (Ψs j)|",
+      "statement_sha256": "92defa5631a0a92b9dc5533f78f576d5668500c3374b3725d04b91fa83b8531b",
+      "statement_typed": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∃ (δ : ℝ) (κ : ℝ) (E : Set ℝ), 0 < δ ∧ 0 < κ ∧ IsCompact E ∧ MeasurableSet E ∧ E ⊆ Set.Icc δ (Real.pi - δ) ∧ 0 < ((MeasureTheory.volume : Set ℝ → ENNReal) E).toReal ∧ (∀ θ ∈ E, ∀ (j : Fin J), (Polynomial.aeval (2 * Real.cos θ) : Polynomial ℤ → ℝ) (Ψs j) ≠ 0) ∧ ∀ (j : Fin J), κ ≤ 1 / ((MeasureTheory.volume : Set ℝ → ENNReal) E).toReal * ∫ (θ : ℝ) in E, Real.log |(Polynomial.aeval (2 * Real.cos θ) : Polynomial ℤ → ℝ) (Ψs j)|"
+    },
+    {
+      "name": "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight",
+      "statement": "∀ (Q : Polynomial ℤ), 8 ∣ Polynomial.eval 2 Q + Polynomial.eval (-2) Q - 2 * Polynomial.eval 0 Q",
+      "statement_sha256": "f20b692a25f38fae189b63be35bf710d70c16010e44ef6700dcd4b4bb9a2840a"
+    },
+    {
+      "name": "LehmerMahler.trace_eval_two_sub_neg_two_mod_four",
+      "statement": "∀ (Q : Polynomial ℤ), 4 ∣ Polynomial.eval 2 Q - Polynomial.eval (-2) Q",
+      "statement_sha256": "869b4d5854a8fbcb6da2839c6f4e60659a94310e2deae3355c992b22fc7a5ed4"
+    },
+    {
+      "name": "LehmerMahler.trinomial_mahlerMeasure_barrier",
+      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {a d : ℕ},\n    0 < a →\n      a < d →\n        ∀ {a_d c a_0 : ℤ},\n          a_d ≠ 0 →\n            c ≠ 0 →\n              a_0 ≠ 0 →\n                have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "b4b2a76f937cbda5c66c4ea5da5d096e4421487cbff3f41d3e31d91ceb7fba72",
+      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {a d : ℕ},\n    0 < a →\n      a < d →\n        ∀ {a_d c a_0 : ℤ},\n          a_d ≠ 0 →\n            c ≠ 0 →\n              a_0 ≠ 0 →\n                have P := (Polynomial.C : ℤ → Polynomial ℤ) a_d * Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) a_0;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "name": "LehmerMahler.trinomial_unit_dichotomy",
+      "statement": "∀ {a d : ℕ},\n  0 < a →\n    a < d →\n      ∀ {a_d c a_0 : ℤ},\n        a_d * a_d = 1 →\n          a_0 * a_0 = 1 →\n            c ≠ 0 →\n              have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;\n              d = 2 * a ∧ a_0 = a_d ∧ P = Polynomial.C a_d * (Polynomial.expand ℤ a) (Polynomial.X ^ 2 + Polynomial.C (a_d * c) * Polynomial.X + 1) ∨ d = 2 * a ∧ a_0 = -a_d ∧ P = Polynomial.C a_d * (Polynomial.expand ℤ a) (Polynomial.X ^ 2 + Polynomial.C (a_d * c) * Polynomial.X - 1) ∨ d ≠ 2 * a ∧ Polynomial.C a_0 * P - Polynomial.C a_d * LehmerMahler.recipPoly P = Polynomial.C c * (Polynomial.C a_0 * Polynomial.X ^ a - Polynomial.C a_d * Polynomial.X ^ (d - a)) ∧ Polynomial.C a_0 * P - Polynomial.C a_d * LehmerMahler.recipPoly P ≠ 0 ∧ ∀ (z : ℂ), z ≠ 0 → (Polynomial.aeval z) (Polynomial.C a_0 * P - Polynomial.C a_d * LehmerMahler.recipPoly P) = 0 → ‖z‖ = 1",
+      "statement_sha256": "52ac1d3d3fc27f5826b642462048894fc587dad6c77aab65a788c8b1a7bc2093",
+      "statement_typed": "∀ {a d : ℕ},\n  0 < a →\n    a < d →\n      ∀ {a_d c a_0 : ℤ},\n        a_d * a_d = 1 →\n          a_0 * a_0 = 1 →\n            c ≠ 0 →\n              have P := (Polynomial.C : ℤ → Polynomial ℤ) a_d * Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) a_0;\n              d = 2 * a ∧ a_0 = a_d ∧ P = (Polynomial.C : ℤ → Polynomial ℤ) a_d * (Polynomial.expand ℤ a : Polynomial ℤ → Polynomial ℤ) (Polynomial.X ^ 2 + (Polynomial.C : ℤ → Polynomial ℤ) (a_d * c) * Polynomial.X + 1) ∨ d = 2 * a ∧ a_0 = -a_d ∧ P = (Polynomial.C : ℤ → Polynomial ℤ) a_d * (Polynomial.expand ℤ a : Polynomial ℤ → Polynomial ℤ) (Polynomial.X ^ 2 + (Polynomial.C : ℤ → Polynomial ℤ) (a_d * c) * Polynomial.X - 1) ∨ d ≠ 2 * a ∧ (Polynomial.C : ℤ → Polynomial ℤ) a_0 * P - (Polynomial.C : ℤ → Polynomial ℤ) a_d * LehmerMahler.recipPoly P = (Polynomial.C : ℤ → Polynomial ℤ) c * ((Polynomial.C : ℤ → Polynomial ℤ) a_0 * Polynomial.X ^ a - (Polynomial.C : ℤ → Polynomial ℤ) a_d * Polynomial.X ^ (d - a)) ∧ (Polynomial.C : ℤ → Polynomial ℤ) a_0 * P - (Polynomial.C : ℤ → Polynomial ℤ) a_d * LehmerMahler.recipPoly P ≠ 0 ∧ ∀ (z : ℂ), z ≠ 0 → (Polynomial.aeval z : Polynomial ℤ → ℂ) ((Polynomial.C : ℤ → Polynomial ℤ) a_0 * P - (Polynomial.C : ℤ → Polynomial ℤ) a_d * LehmerMahler.recipPoly P) = 0 → ‖z‖ = 1"
+    },
+    {
+      "name": "LehmerMahler.twoBlockPoly_c2_deg4_cyclotomic",
+      "statement": "(LehmerMahler.twoBlockPoly 2 1 (-1) 2 = Polynomial.cyclotomic 4 ℤ * Polynomial.cyclotomic 6 ℤ ∧ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly 2 1 (-1) 2) = 1) ∧ LehmerMahler.twoBlockPoly 2 1 1 2 = Polynomial.cyclotomic 3 ℤ * Polynomial.cyclotomic 4 ℤ ∧ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly 2 1 1 2) = 1",
+      "statement_sha256": "73b35ea6d36cbba12e39575fecd316e2efc21164282ba3e6920f757930e85c2d"
+    },
+    {
+      "name": "LehmerMahler.twoBlockPoly_mahlerMeasure_ge_two",
+      "statement": "∀ {m a : ℕ}, 1 ≤ a → a < m → ∀ {ε c : ℤ}, ε = 1 ∨ ε = -1 → 4 ≤ |c| → 2 ≤ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly m a ε c)",
+      "statement_sha256": "04d69ee9a95f5c83507283bdd62e0815d8cec60c89470463cb7a912a63daa315"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
+      "statement": "∀ {m a : ℕ}, 1 ≤ a → a < m → ∀ {ε c : ℤ}, ε = 1 ∨ ε = -1 → 4 ≤ |c| → (|↑c| + √(↑c ^ 2 - 16)) / 2 ≤ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly m a ε c)",
+      "statement_sha256": "e09c9dc75d0cd1e61d3442a2b330607aa76794e378ee4ba3e84c9ba53970fef5",
+      "statement_typed": "∀ {m a : ℕ}, 1 ≤ a → a < m → ∀ {ε c : ℤ}, ε = 1 ∨ ε = -1 → 4 ≤ |c| → (|(↑c : ℝ)| + √((↑c : ℝ) ^ 2 - 16)) / 2 ≤ LehmerMahler.mahlerMeasure (LehmerMahler.twoBlockPoly m a ε c)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.universalD12Cert_lp_collapse_B8",
+      "statement": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 5",
+      "statement_sha256": "bfa74a37df6abd30fc820a99ae66f384cfd87ac43550ef751c2de55bb7ffcfe1",
+      "statement_typed": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 5"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.universalD12Cert_sound_B8",
+      "statement": "∀ {n : ℕ}, 1 ≤ n → n.totient ≤ 8 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ 12 * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.universalD12CertNodes).prod",
+      "statement_sha256": "8500d9e633e8588a8b38fe1fd967f014c32bb173765c4c6d0033917a228e83f5",
+      "statement_typed": "∀ {n : ℕ}, 1 ≤ n → n.totient ≤ 8 → 1 ≤ |(Polynomial.aeval (↑LehmerMahler.gammaSub : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ 12 * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval ((↑t.1 : ℝ) / (↑t.2.1 : ℝ)) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.universalD12CertNodes).prod"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "LehmerMahler.universalD12Cert_weights_and_domain",
+      "statement": "LehmerMahler.universalD12CertNodes.length = 16 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.universalD12CertNodes).sum = 60 ∧ ∀ t ∈ LehmerMahler.universalD12CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1",
+      "statement_sha256": "97460cc6afe82f2fa985e70eba38f650197f56c51c1e8c5535c7441a1ff472fd",
+      "statement_typed": "LehmerMahler.universalD12CertNodes.length = 16 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.universalD12CertNodes).sum = 60 ∧ ∀ t ∈ LehmerMahler.universalD12CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * (↑t.2.1 : ℤ) < t.1 ∧ t.1 < 2 * (↑t.2.1 : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.universal_d12_continuous_lp_collapse_all_B",
+      "statement": "∀ (S : Finset ℕ), S.Nonempty → (∀ n ∈ S, 1 ≤ n) → ∃ (γ : ℚ) (N : ℕ) (K : ℕ) (u : Fin K → ℚ) (p : Fin K → ℕ), 2 < ↑γ ∧ ↑γ < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧ 1 ≤ N ∧ (∀ (k : Fin K), -2 < u k ∧ u k < 2) ∧ (∀ (k : Fin K), 1 ≤ p k) ∧ ∑ k : Fin K, p k = 5 * N ∧ ∀ n ∈ S, 1 ≤ |(Polynomial.aeval ↑γ) (LehmerMahler.cyclotomicTracePoly n)| ^ N * ∏ k : Fin K, |(Polynomial.aeval ↑(u k)) (LehmerMahler.cyclotomicTracePoly n)| ^ p k",
+      "statement_sha256": "bb555b1755aae7c36b03a0c17d925ff5704d719d9a7dce3a96797133afae1089",
+      "statement_typed": "∀ (S : Finset ℕ), S.Nonempty → (∀ n ∈ S, 1 ≤ n) → ∃ (γ : ℚ) (N : ℕ) (K : ℕ) (u : Fin K → ℚ) (p : Fin K → ℕ), 2 < (↑γ : ℝ) ∧ (↑γ : ℝ) < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧ 1 ≤ N ∧ (∀ (k : Fin K), -2 < u k ∧ u k < 2) ∧ (∀ (k : Fin K), 1 ≤ p k) ∧ ∑ k : Fin K, p k = 5 * N ∧ ∀ n ∈ S, 1 ≤ |(Polynomial.aeval (↑γ : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ N * ∏ k : Fin K, |(Polynomial.aeval (↑(u k) : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ p k"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "LehmerMahler.universal_d12_lp_bound_all_B",
+      "statement": "∀ (S : Finset ℕ), S.Nonempty → (∀ n ∈ S, 1 ≤ n) → ∃ (γ : ℚ), 2 < ↑γ ∧ ↑γ < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧ ∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ S, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ S, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → 1 ≤ (∏ n ∈ S, |(Polynomial.aeval ↑γ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 5",
+      "statement_sha256": "298d8449b918c2e3e9872043d708feeabe717fc0c322fcab03e3a1dfd7e21f21",
+      "statement_typed": "∀ (S : Finset ℕ), S.Nonempty → (∀ n ∈ S, 1 ≤ n) → ∃ (γ : ℚ), 2 < (↑γ : ℝ) ∧ (↑γ : ℝ) < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧ ∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ S, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ S, |(Polynomial.aeval u : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → 1 ≤ (∏ n ∈ S, |(Polynomial.aeval (↑γ : ℝ) : Polynomial ℤ → ℝ) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 5"
+    }
+  ]
+}
