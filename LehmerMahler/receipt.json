@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "LehmerMahler/Verify.lean",
   "declarations_verified": 244,
   "axioms_stdout_sha256": "3a8d3ec88dcaa360df53140f8904ff74e112cce68da3f26ecd5a06cf014b70c9",
@@ -3536,7 +3535,6 @@
         "statement": "∃ (m : ℕ) (a : ℕ) (_ : 1 ≤ a) (_ : a < m) (ε : ℤ) (c : ℤ) (_ : ε = 1 ∨ ε = -1) (_ : 4 ≤ |c|), True"
       }
     ],
-    "bridges": [],
     "cited_hypotheses": [
       "LehmerMahler.SmythHypothesis"
     ],
