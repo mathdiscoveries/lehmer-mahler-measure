@@ -14,9 +14,9 @@
       "path": "LehmerMahler/fidelity.json",
       "source_sha256": "d591fac609cc7ed6e88953561cb66b2d28228d7549b2e34e5951ade78b27aa99",
       "source_lines": 1034,
-      "reader_sha256": "3cdb74adbd7a710b2c379b600ea59008e2c55274f1618883850723ac99ad50f5",
+      "reader_sha256": "71d6e772cdfcd77d1fdbb8b4cff965e986dcf66d69b11fe7ec013e99102ae189",
       "reader_lines": 960,
-      "summary": "12 internal workflow fields removed"
+      "summary": "12 internal workflow fields removed; 1 text field normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
