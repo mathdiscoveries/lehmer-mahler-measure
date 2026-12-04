@@ -22,9 +22,9 @@
       "path": "LehmerMahler/receipt.json",
       "source_sha256": "116d05d92aba8f6d929c3d8081d9222879237a7907a31880c3dbd7420838bd60",
       "source_lines": 4555,
-      "reader_sha256": "a4c7d81aaea5fb234704e17d0ae804cd3e9436585bbd0a761f7f08d39cdffb54",
-      "reader_lines": 4544,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "1a7c813d8615050592f280331ec0dea7c50cf67d483fb4cf5c226fd1c3c4fad4",
+      "reader_lines": 4542,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "README.md",
