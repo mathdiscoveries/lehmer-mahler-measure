@@ -15,15 +15,15 @@ classification:
   msc2020: ["11R06", "11C08", "12D10"]
 
 sources:
-  - title: "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse"
+  - title: "Lehmer Mahler Measure and Salem Polynomials: Sparsity Barriers, Mod-8 Congruences, and Continuous-LP Collapse"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/lehmer-mahler-measure"
-    type: other
+    type: paper
     location: "https://mathdiscoveries.org/results/lehmer-mahler-measure"
     relationship: formalizes
     author_endorsement: participated
-    note: "Planned companion result record (not yet published on mathdiscoveries.org; no separate manuscript yet) stating the compared statements formalized by this Lean 4 package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (https://mathdiscoveries.org/results/lehmer-mahler-measure) stating and proving in writing the compared statements formalized by this Lean 4 package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Factorization of Certain Cyclotomic Functions"
     authors:
       - "D. H. Lehmer"

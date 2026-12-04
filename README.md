@@ -3,8 +3,8 @@
 Pure-kernel Lean 4 formalization (with Mathlib, zero `sorry` in the solution library outside the `60` intentional `Challenge.lean` theorem stubs, zero `native_decide`, standard axioms only) staged for the Palomar Registry (not yet submitted).
 
 - **Author / Maintainer:** Tyler B. Hughes
-- **Planned companion page (not yet published):** https://mathdiscoveries.org/results/lehmer-mahler-measure
-- **Planned repository (not yet published):** https://github.com/mathdiscoveries/lehmer-mahler-measure
+- **Companion page:** https://mathdiscoveries.org/results/lehmer-mahler-measure
+- **Repository:** https://github.com/mathdiscoveries/lehmer-mahler-measure
 - **License:** Apache-2.0
 
 ## Scope Summary
