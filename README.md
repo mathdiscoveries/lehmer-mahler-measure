@@ -24,6 +24,15 @@ Large bounded computational sweeps (83,328 monic unit-constant height-2 and 5,69
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **D. H. Lehmer**, *"Factorization of Certain Cyclotomic Functions"* (`doi:10.2307/1968172`) — Ann. of Math. (2) 34 (1933), no. 3, 461-479. Introduced Lehmer's polynomial L_10 and the Mahler-measure problem.
+- **C. J. Smyth**, *"On the Product of the Conjugates Outside the Unit Circle of an Algebraic Integer"* (`doi:10.1112/blms/3.2.169`) — Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1. Cited explicitly via the Prop hypothesis SmythHypothesis (zero custom axioms) on 6 of the 60 compared theorems.
+- **Wilhelm Ljunggren**, *"On the Irreducibility of Certain Trinomials and Quadrinomials"* (`doi:10.7146/math.scand.a-10593`) — Math. Scand. 8 (1960), 65-70. Prior work on factorization of sparse height-1 polynomials. Theorems C14 and C17-C21 give the trinomial and quadrinomial factorizations and Smyth-conditional Mahler-measure bounds stated in this package.
+- **W. H. Mills**, *"The Factorization of Certain Quadrinomials"* (`doi:10.7146/math.scand.a-12105`) — Math. Scand. 57 (1985), 44-50. Classical prior work on height-1 quadrinomial factorizations.
+- **Benedict H. Gross and Curtis T. McMullen**, *"Automorphisms of Even Unimodular Lattices and Unramified Salem Numbers"* (`doi:10.1016/S0021-8693(02)00552-5`) — J. Algebra 257 (2002), no. 2, 265-290, Proposition 3.3. Independently formalized in salem_even_gross_mcmullen (|Q(2)Q(-2)| >= 3 at d = 0 mod 4) and sharpened by the coupled mod-8 second branch salem_even_mod8_second_branch.
+- **Michael J. Mossinghoff, Georges Rhin, and Qiang Wu**, *"Minimal Mahler Measures"* (`doi:10.1080/10586458.2008.10128872`) — Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials, contrasting with the pure cyclotomic LP collapse proved in Theorem 3B.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. All `60` compared statements are aligned across `Challenge.lean`, `Solution.lean`, and `comparator.json`; the package has not yet been submitted to the Palomar registry.

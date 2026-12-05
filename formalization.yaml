@@ -110,8 +110,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via LehmerMahler/Verify.lean and LehmerMahler/Sanity.lean (zero sorry in the solution library outside the 60 intentional Challenge.lean theorem stubs, zero native_decide, standard axioms only). All 60 compared statements are aligned across Challenge.lean, Solution.lean, and comparator.json; the catalog records no Palomar submission yet. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Checked via LehmerMahler/Verify.lean and LehmerMahler/Sanity.lean (zero sorry in the solution library outside the 60 intentional Challenge.lean theorem stubs, zero native_decide, standard axioms only). All 60 compared statements are aligned across Challenge.lean, Solution.lean, and comparator.json; the catalog records no Palomar submission yet. A separate automated statement-fidelity review recorded in LehmerMahler/fidelity.json independently inspected the 60 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LehmerMahler"
