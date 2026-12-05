@@ -8,23 +8,23 @@
       "source_lines": 1020,
       "reader_sha256": "7944492c83f60c516ab18413d2da50fa5f5237cd9c7c297c9c9f48732cd98525",
       "reader_lines": 1020,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "LehmerMahler/fidelity.json",
       "source_sha256": "d591fac609cc7ed6e88953561cb66b2d28228d7549b2e34e5951ade78b27aa99",
       "source_lines": 1034,
-      "reader_sha256": "71d6e772cdfcd77d1fdbb8b4cff965e986dcf66d69b11fe7ec013e99102ae189",
-      "reader_lines": 960,
-      "summary": "12 internal workflow fields removed; 1 text field normalized"
+      "reader_sha256": "0652ea6da1bd48c5579616f70470b1075ed58b311d5675e34423e86ef909dc65",
+      "reader_lines": 954,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
       "source_sha256": "116d05d92aba8f6d929c3d8081d9222879237a7907a31880c3dbd7420838bd60",
       "source_lines": 4555,
-      "reader_sha256": "1a7c813d8615050592f280331ec0dea7c50cf67d483fb4cf5c226fd1c3c4fad4",
-      "reader_lines": 4542,
-      "summary": "13 internal workflow fields removed"
+      "reader_sha256": "8490958de2ffedca293fa82288aefcbc538ddfd9b940357c91c7abe34b80c540",
+      "reader_lines": 4541,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
@@ -40,7 +40,7 @@
       "source_lines": 96,
       "reader_sha256": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

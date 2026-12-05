@@ -3,12 +3,6 @@
   "target": "LehmerMahler",
   "spec_module": "Challenge",
   "sources_sha256": "6f87a229325be9affa6149338983e08cd70ae230dbfba78acfd5db464b8f39b4",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "scope": "60 compared theorems across 10 structural families: 22 main and 38 supporting, 54 unconditional and 6 conditional on SmythHypothesis. The surface has 37 pure-term public definitions. Verify.lean checks 244 declarations in a package of 10 Lean files and 9,731 lines. Sanity.lean has 115 public theorems and 5 private helpers, totaling 120 source declarations. The 116 kernel entries comprise the 115 public theorems plus LehmerMahler.lehmerPoly.eq_1. There are 43 witnesses for binder-bearing theorems, 17 zero-binder statements and 72 affirmative/negative tests across the 36 definitions other than the closed Prop.",
   "external_hypotheses": [
     {
