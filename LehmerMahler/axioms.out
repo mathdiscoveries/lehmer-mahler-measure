@@ -807,9 +807,10 @@ LehmerMahler.twoBlockPoly_c2_deg4_cyclotomic : (LehmerMahler.twoBlockPoly 2 1 (-
                           (∀ (j : Fin J), 0 ≤ c j) →
                             0 < ∑ j, c j →
                               ∃ u ∈ Set.Ioo (-2) 2,
-                                0 ≤
-                                  ∑ j, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| +
-                                    ↑(m - 1) * ∑ j, c j * Real.log |(Polynomial.aeval u) (Ψs j)|
+                                (∀ (j : Fin J), (Polynomial.aeval u) (Ψs j) ≠ 0) ∧
+                                  0 ≤
+                                    ∑ j, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| +
+                                      ↑(m - 1) * ∑ j, c j * Real.log |(Polynomial.aeval u) (Ψs j)|
 'LehmerMahler.finite_resultant_cone_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
 LehmerMahler.cyclotomicTracePoly : ℕ → Polynomial ℤ
 'LehmerMahler.cyclotomicTracePoly' depends on axioms: [propext, Classical.choice, Quot.sound]

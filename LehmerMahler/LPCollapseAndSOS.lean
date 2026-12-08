@@ -779,11 +779,12 @@ theorem finite_resultant_cone_pos_sup {J : ℕ} (hJ : 1 ≤ J) (Ψs : Fin J → 
 For every nonempty finite family (`J ≥ 1`) `Ψs : Fin J → Polynomial ℤ` of nonconstant integer trace
 polynomials and every `η > 0`, there exist `γ ∈ (2, (1 + η) + (1 + η)⁻¹)` and a
 degree threshold `M₀ : ℕ` such that for all `m ≥ M₀` and every nonzero nonnegative
-weight vector `c : Fin J → ℝ`, there exists `u ∈ (-2, 2)` with
+weight vector `c : Fin J → ℝ`, there exists `u ∈ (-2, 2)` avoiding every root
+(`∀ j : Fin J, aeval u (Ψs j) ≠ 0`) with
 `0 ≤ ∑ j, c j * log |Ψ_j(γ)| + (m - 1) * ∑ j, c j * log |Ψ_j(u)|`.
-The proof supplies `u` from `finite_resultant_cone_pos_sup`, so `aeval u (Ψs j) ≠ 0`
-for every `j` (avoiding all roots; the mathematical argument uses the ordinary real
-logarithm on `(0, ∞)` and does not rely on Lean's `Real.log 0 = 0` totalization). -/
+The nonvanishing conjuncts at both `γ` and `u` are part of the theorem statement, so
+every logarithm is evaluated strictly on `(0, ∞)` without relying on Lean's
+`Real.log 0 = 0` totalization. -/
 theorem finite_resultant_cone_impossibility {J : ℕ} (hJ : 1 ≤ J) (Ψs : Fin J → Polynomial ℤ)
     (hdeg : ∀ j : Fin J, 1 ≤ (Ψs j).natDegree) {η : ℝ} (hη : 0 < η) :
     ∃ (γ : ℝ) (M₀ : ℕ),
@@ -791,6 +792,7 @@ theorem finite_resultant_cone_impossibility {J : ℕ} (hJ : 1 ≤ J) (Ψs : Fin 
       (∀ j : Fin J, aeval γ (Ψs j) ≠ 0) ∧
       ∀ m : ℕ, M₀ ≤ m → ∀ c : Fin J → ℝ, (∀ j, 0 ≤ c j) → 0 < ∑ j : Fin J, c j →
         ∃ u ∈ Set.Ioo (-2 : ℝ) 2,
+          (∀ j : Fin J, aeval u (Ψs j) ≠ 0) ∧
           0 ≤ (∑ j : Fin J, c j * Real.log |aeval γ (Ψs j)|) +
               ((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|) := by
   obtain ⟨κ, hκ, hsup⟩ := finite_resultant_cone_pos_sup hJ Ψs hdeg
@@ -816,8 +818,8 @@ theorem finite_resultant_cone_impossibility {J : ℕ} (hJ : 1 ≤ J) (Ψs : Fin 
   set Lmin : ℝ := (Finset.univ : Finset (Fin J)).inf' hneJ (fun j => Real.log |aeval γ (Ψs j)|)
   obtain ⟨M₀, hM₀⟩ := exists_nat_gt (max 0 (-Lmin / κ) + 1)
   refine ⟨γ, M₀, hγ.1.1, hγ.1.2, hγ_nz, fun m hm c hc hc_pos => ?_⟩
-  obtain ⟨u, hu, _, hubd⟩ := hsup c hc hc_pos
-  refine ⟨u, hu, ?_⟩
+  obtain ⟨u, hu, hu_nz, hubd⟩ := hsup c hc hc_pos
+  refine ⟨u, hu, hu_nz, ?_⟩
   have h1 : Lmin * (∑ j : Fin J, c j) ≤ ∑ j : Fin J, c j * Real.log |aeval γ (Ψs j)| := by
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun j _ => ?_

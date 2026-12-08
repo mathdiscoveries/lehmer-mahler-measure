@@ -2,7 +2,7 @@
   "status": "PASS",
   "verify_file": "LehmerMahler/Verify.lean",
   "declarations_verified": 244,
-  "axioms_stdout_sha256": "3a8d3ec88dcaa360df53140f8904ff74e112cce68da3f26ecd5a06cf014b70c9",
+  "axioms_stdout_sha256": "cf014ed6aa5737b5cdb310296cc7158bee22c916b8e2b863f663f7839afdc959",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -128,7 +128,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 530,
+      "line": 531,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
       "snippet": "(X - C γ₁) * ∏ i : Fin 4, (X - C (γs i)))",
@@ -139,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 609,
+      "line": 610,
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_barrier_crossing",
       "snippet": "(6 : ℝ) / 5 < mahlerMeasure P ∧ omega0 < mahlerMeasure P",
@@ -154,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 599,
+      "line": 600,
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
       "snippet": "(6 : ℝ) / 5 < mahlerMeasure P ∧ omega0 < mahlerMeasure P",
@@ -200,7 +200,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 520,
+      "line": 521,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
       "snippet": "((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|)",
@@ -485,7 +485,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 583,
+      "line": 584,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB1Deg8_cert",
       "snippet": "|aeval ((-41 : ℝ) / 30) (cyclotomicTracePoly 1)| ^ 3 ∧",
@@ -500,7 +500,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 624,
+      "line": 625,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -515,7 +515,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 641,
+      "line": 642,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -530,7 +530,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 658,
+      "line": 659,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -545,7 +545,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 675,
+      "line": 676,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -732,7 +732,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 570,
+      "line": 571,
       "kind": "division_operator",
       "declaration": "LehmerMahler.universalD12Cert_sound_B8",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod",
@@ -988,7 +988,7 @@
       "LehmerMahler.arcsine_jensen_nonneg": "∀ {Ψ : Polynomial Int},   Ne Ψ 0 →     Real.instLE.le 0       (instHMul.hMul (instHDiv.hDiv 1 Real.pi)         (intervalIntegral           (fun θ => Real.log (abs (AlgHom.funLike.coe (Polynomial.aeval (instHMul.hMul 2 (Real.cos θ))) Ψ))) 0 Real.pi           Real.measureSpace.volume))",
       "LehmerMahler.theta_excision_duality": "∀ {J : Nat},   instLENat.le 1 J →     ∀ (Ψs : Fin J → Polynomial Int),       (∀ (j : Fin J), instLENat.le 1 (Ψs j).natDegree) →         Exists fun δ =>           Exists fun κ =>             Exists fun E =>               And (Real.instLT.lt 0 δ)                 (And (Real.instLT.lt 0 κ)                   (And (IsCompact E)                     (And (MeasurableSet E)                       (And (Set.instLE.le E (Set.Icc δ (instHSub.hSub Real.pi δ)))                         (And                           (Real.instLT.lt 0 (MeasureTheory.Measure.instFunLike.coe Real.measureSpace.volume E).toReal)                           (And                             (∀ (θ : Real),                               Set.instMembership.mem E θ →                                 ∀ (j : Fin J),                                   Ne (AlgHom.funLike.coe (Polynomial.aeval (instHMul.hMul 2 (Real.cos θ))) (Ψs j)) 0)                             (∀ (j : Fin J),                               Real.instLE.le κ                                 (instHMul.hMul                                   (instHDiv.hDiv 1                                     (MeasureTheory.Measure.instFunLike.coe Real.measureSpace.volume E).toReal)                                   (MeasureTheory.integral (Real.measureSpace.volume.restrict E) fun θ =>                                     Real.log                                       (abs                                         (AlgHom.funLike.coe (Polynomial.aeval (instHMul.hMul 2 (Real.cos θ)))                                           (Ψs j))))))))))))",
       "LehmerMahler.finite_resultant_cone_pos_sup": "∀ {J : Nat},   instLENat.le 1 J →     ∀ (Ψs : Fin J → Polynomial Int),       (∀ (j : Fin J), instLENat.le 1 (Ψs j).natDegree) →         Exists fun κ =>           And (GT.gt κ 0)             (∀ (c : Fin J → Real),               (∀ (j : Fin J), Real.instLE.le 0 (c j)) →                 Real.instLT.lt 0 (Finset.univ.sum fun j => c j) →                   Exists fun u =>                     And (Set.instMembership.mem (Set.Ioo (-2) 2) u)                       (And (∀ (j : Fin J), Ne (AlgHom.funLike.coe (Polynomial.aeval u) (Ψs j)) 0)                         (Real.instLE.le (instHMul.hMul κ (Finset.univ.sum fun j => c j))                           (Finset.univ.sum fun j =>                             instHMul.hMul (c j) (Real.log (abs (AlgHom.funLike.coe (Polynomial.aeval u) (Ψs j))))))))",
-      "LehmerMahler.finite_resultant_cone_impossibility": "∀ {J : Nat},   instLENat.le 1 J →     ∀ (Ψs : Fin J → Polynomial Int),       (∀ (j : Fin J), instLENat.le 1 (Ψs j).natDegree) →         ∀ {η : Real},           Real.instLT.lt 0 η →             Exists fun γ =>               Exists fun M₀ =>                 And (Real.instLT.lt 2 γ)                   (And (Real.instLT.lt γ (instHAdd.hAdd (instHAdd.hAdd 1 η) (Real.instInv.inv (instHAdd.hAdd 1 η))))                     (And (∀ (j : Fin J), Ne (AlgHom.funLike.coe (Polynomial.aeval γ) (Ψs j)) 0)                       (∀ (m : Nat),                         instLENat.le M₀ m →                           ∀ (c : Fin J → Real),                             (∀ (j : Fin J), Real.instLE.le 0 (c j)) →                               Real.instLT.lt 0 (Finset.univ.sum fun j => c j) →                                 Exists fun u =>                                   And (Set.instMembership.mem (Set.Ioo (-2) 2) u)                                     (Real.instLE.le 0                                       (instHAdd.hAdd                                         (Finset.univ.sum fun j =>                                           instHMul.hMul (c j)                                             (Real.log (abs (AlgHom.funLike.coe (Polynomial.aeval γ) (Ψs j)))))                                         (instHMul.hMul (instHSub.hSub m 1).cast                                           (Finset.univ.sum fun j =>                                             instHMul.hMul (c j)                                               (Real.log (abs (AlgHom.funLike.coe (Polynomial.aeval u) (Ψs j)))))))))))",
+      "LehmerMahler.finite_resultant_cone_impossibility": "∀ {J : Nat},   instLENat.le 1 J →     ∀ (Ψs : Fin J → Polynomial Int),       (∀ (j : Fin J), instLENat.le 1 (Ψs j).natDegree) →         ∀ {η : Real},           Real.instLT.lt 0 η →             Exists fun γ =>               Exists fun M₀ =>                 And (Real.instLT.lt 2 γ)                   (And (Real.instLT.lt γ (instHAdd.hAdd (instHAdd.hAdd 1 η) (Real.instInv.inv (instHAdd.hAdd 1 η))))                     (And (∀ (j : Fin J), Ne (AlgHom.funLike.coe (Polynomial.aeval γ) (Ψs j)) 0)                       (∀ (m : Nat),                         instLENat.le M₀ m →                           ∀ (c : Fin J → Real),                             (∀ (j : Fin J), Real.instLE.le 0 (c j)) →                               Real.instLT.lt 0 (Finset.univ.sum fun j => c j) →                                 Exists fun u =>                                   And (Set.instMembership.mem (Set.Ioo (-2) 2) u)                                     (And (∀ (j : Fin J), Ne (AlgHom.funLike.coe (Polynomial.aeval u) (Ψs j)) 0)                                       (Real.instLE.le 0                                         (instHAdd.hAdd                                           (Finset.univ.sum fun j =>                                             instHMul.hMul (c j)                                               (Real.log (abs (AlgHom.funLike.coe (Polynomial.aeval γ) (Ψs j)))))                                           (instHMul.hMul (instHSub.hSub m 1).cast                                             (Finset.univ.sum fun j =>                                               instHMul.hMul (c j)                                                 (Real.log                                                   (abs (AlgHom.funLike.coe (Polynomial.aeval u) (Ψs j))))))))))))",
       "LehmerMahler.cyclotomicTracePoly": "Nat → Polynomial Int",
       "LehmerMahler.cyclotomicTracePoly_natDegree": "∀ {n : Nat}, instLENat.le 1 n → instLENat.le 1 (LehmerMahler.cyclotomicTracePoly n).natDegree",
       "LehmerMahler.cyclotomicTracePoly_eval_ne_zero_of_two_lt": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {γ : Real},       Real.instLT.lt 2 γ → Ne (AlgHom.funLike.coe (Polynomial.aeval γ) (LehmerMahler.cyclotomicTracePoly n)) 0",
@@ -1091,7 +1091,7 @@
       "LehmerMahler.arcsine_jensen_nonneg": "∀ {Ψ : Polynomial ℤ}, Ψ ≠ 0 → 0 ≤ 1 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, Real.log |(Polynomial.aeval (2 * Real.cos θ)) Ψ|",
       "LehmerMahler.theta_excision_duality": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∃ (δ : ℝ) (κ : ℝ) (E : Set ℝ), 0 < δ ∧ 0 < κ ∧ IsCompact E ∧ MeasurableSet E ∧ E ⊆ Set.Icc δ (Real.pi - δ) ∧ 0 < (MeasureTheory.volume E).toReal ∧ (∀ θ ∈ E, ∀ (j : Fin J), (Polynomial.aeval (2 * Real.cos θ)) (Ψs j) ≠ 0) ∧ ∀ (j : Fin J), κ ≤ 1 / (MeasureTheory.volume E).toReal * ∫ (θ : ℝ) in E, Real.log |(Polynomial.aeval (2 * Real.cos θ)) (Ψs j)|",
       "LehmerMahler.finite_resultant_cone_pos_sup": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∃ κ > 0, ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, (∀ (j : Fin J), (Polynomial.aeval u) (Ψs j) ≠ 0) ∧ κ * ∑ j : Fin J, c j ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
-      "LehmerMahler.finite_resultant_cone_impossibility": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| + ↑(m - 1) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
+      "LehmerMahler.finite_resultant_cone_impossibility": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, (∀ (j : Fin J), (Polynomial.aeval u) (Ψs j) ≠ 0) ∧ 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| + ↑(m - 1) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
       "LehmerMahler.lehmerTracePoly_irreducible_rat": "Irreducible (Polynomial.map (Int.castRingHom ℚ) LehmerMahler.lehmerTracePoly)",
       "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one": "∀ {γ₁ : ℝ} {γs : Fin 4 → ℝ}, 2 < γ₁ → Polynomial.map (Int.castRingHom ℝ) LehmerMahler.lehmerTracePoly = (Polynomial.X - Polynomial.C γ₁) * ∏ i : Fin 4, (Polynomial.X - Polynomial.C (γs i)) → ∀ {n : ℕ}, 1 ≤ n → (∀ (i : Fin 4), (Polynomial.aeval (γs i)) (LehmerMahler.cyclotomicTracePoly n) ≠ 0) ∧ 1 ≤ |(Polynomial.aeval γ₁) (LehmerMahler.cyclotomicTracePoly n)| * ∏ i : Fin 4, |(Polynomial.aeval (γs i)) (LehmerMahler.cyclotomicTracePoly n)|",
       "LehmerMahler.universal_d12_continuous_lp_collapse_all_B": "∀ (S : Finset ℕ), S.Nonempty → (∀ n ∈ S, 1 ≤ n) → ∃ (γ : ℚ) (N : ℕ) (K : ℕ) (u : Fin K → ℚ) (p : Fin K → ℕ), 2 < ↑γ ∧ ↑γ < LehmerMahler.omega0 + LehmerMahler.omega0⁻¹ ∧ 1 ≤ N ∧ (∀ (k : Fin K), -2 < u k ∧ u k < 2) ∧ (∀ (k : Fin K), 1 ≤ p k) ∧ ∑ k : Fin K, p k = 5 * N ∧ ∀ n ∈ S, 1 ≤ |(Polynomial.aeval ↑γ) (LehmerMahler.cyclotomicTracePoly n)| ^ N * ∏ k : Fin K, |(Polynomial.aeval ↑(u k)) (LehmerMahler.cyclotomicTracePoly n)| ^ p k",
@@ -1153,7 +1153,7 @@
       "LehmerMahler.arcsine_jensen_nonneg": "23edbec4dc33068c2c2dd9e89242301ff0c47517e02a54b08444eb5793b1915d",
       "LehmerMahler.theta_excision_duality": "92defa5631a0a92b9dc5533f78f576d5668500c3374b3725d04b91fa83b8531b",
       "LehmerMahler.finite_resultant_cone_pos_sup": "7c56e790c8a79a65466970e28adfecf2249504a44bab610445216f87bc41e705",
-      "LehmerMahler.finite_resultant_cone_impossibility": "3a90884a764c6cc234dc086b3a0594c69e3caa7ee85d83a5cc55f230f073fe9a",
+      "LehmerMahler.finite_resultant_cone_impossibility": "4e180cc59a95e37f7ec8240573a4c0d74a9664b51f5a719f4f3b84eae52e7345",
       "LehmerMahler.lehmerTracePoly_irreducible_rat": "d2e910b0bebb14517ef32d6f78e461c5c69c269009ac6c794495a608add64795",
       "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one": "c0f54446f86982c1b4058c19e04bbec1a9b7c56319681bd5626ca973e016bf2b",
       "LehmerMahler.universal_d12_continuous_lp_collapse_all_B": "bb555b1755aae7c36b03a0c17d925ff5704d719d9a7dce3a96797133afae1089",
@@ -3562,12 +3562,12 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "LehmerMahler/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "6f87a229325be9affa6149338983e08cd70ae230dbfba78acfd5db464b8f39b4",
+  "sources_sha256": "fcb360c9bb3f12ecf20520474f091f8e647844c1d22eb41537a2fcdaefd11582",
   "per_file_sha256": {
     "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
     "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
     "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
-    "LehmerMahler/LPCollapseAndSOS.lean": "1f74da3ccf25cf6534e6bc9c546c70b987813ddc77481f407ab5e6eaa637f25f",
+    "LehmerMahler/LPCollapseAndSOS.lean": "825b347463deb678d7da587d11cf79d8f906a15a753f02093866bdc01a8e03ac",
     "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
     "LehmerMahler/Sanity.lean": "43dcbbdb817036c7b931316afb78cb462249b793468775b73b9aa42ccd92c26e",
     "LehmerMahler/SparsityAndPrefilter.lean": "dee7329eb729760a7a87bcee910f73a6e263997d97e3373c31514d49d0ed431e",
@@ -3578,7 +3578,7 @@
     "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
     "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
     "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
-    "LehmerMahler/LPCollapseAndSOS.lean": "1f74da3ccf25cf6534e6bc9c546c70b987813ddc77481f407ab5e6eaa637f25f",
+    "LehmerMahler/LPCollapseAndSOS.lean": "825b347463deb678d7da587d11cf79d8f906a15a753f02093866bdc01a8e03ac",
     "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
     "LehmerMahler/SparsityAndPrefilter.lean": "dee7329eb729760a7a87bcee910f73a6e263997d97e3373c31514d49d0ed431e",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -3723,8 +3723,8 @@
       "unclosed_string": false
     },
     "LehmerMahler/LPCollapseAndSOS.lean": {
-      "code_sha256": "9e1c032e789d0b2f5d3aea891f7236cc5b047ed2082d344f38f6c5ee8cf68ad1",
-      "code_lines": 3017,
+      "code_sha256": "f3e547a1b3ecd7137421f371d717e1951cca1936d43c3d1e6f3b88447f9d523f",
+      "code_lines": 3018,
       "doc_slots": [
         [
           9,
@@ -3777,277 +3777,277 @@
           "decl_doc"
         ],
         [
-          729,
+          730,
           false,
           "mod_doc"
         ],
         [
-          745,
+          746,
           false,
           "decl_doc"
         ],
         [
-          785,
+          786,
           false,
           "decl_doc"
         ],
         [
-          945,
+          946,
           false,
           "decl_doc"
         ],
         [
-          995,
+          996,
           false,
           "decl_doc"
         ],
         [
-          1003,
+          1004,
           false,
           "decl_doc"
         ],
         [
-          1224,
+          1225,
           false,
           "decl_doc"
         ],
         [
-          1233,
+          1234,
           false,
           "decl_doc"
         ],
         [
-          1654,
+          1655,
           false,
           "decl_doc"
         ],
         [
-          1829,
+          1830,
           false,
           "decl_doc"
         ],
         [
-          1899,
+          1900,
           false,
           "mod_doc"
         ],
         [
-          1933,
+          1934,
           false,
           "decl_doc"
         ],
         [
-          2049,
+          2050,
           false,
           "decl_doc"
         ],
         [
-          2052,
+          2053,
           false,
           "decl_doc"
         ],
         [
-          2248,
+          2249,
           false,
           "decl_doc"
         ],
         [
-          2335,
+          2336,
           false,
           "decl_doc"
         ],
         [
-          2365,
+          2366,
           false,
           "decl_doc"
         ],
         [
-          2409,
+          2410,
           false,
           "decl_doc"
         ],
         [
-          2411,
+          2412,
           false,
           "decl_doc"
         ],
         [
-          2414,
+          2415,
           false,
           "decl_doc"
         ],
         [
-          2416,
+          2417,
           false,
           "decl_doc"
         ],
         [
-          2422,
+          2423,
           false,
           "decl_doc"
         ],
         [
-          2424,
+          2425,
           false,
           "decl_doc"
         ],
         [
-          2511,
+          2512,
           false,
           "decl_doc"
         ],
         [
-          2542,
+          2543,
           false,
           "decl_doc"
         ],
         [
-          2551,
+          2552,
           false,
           "decl_doc"
         ],
         [
-          2583,
+          2584,
           false,
           "mod_doc"
         ],
         [
-          2599,
+          2600,
           false,
           "decl_doc"
         ],
         [
-          2604,
+          2605,
           false,
           "decl_doc"
         ],
         [
-          2609,
+          2610,
           false,
           "decl_doc"
         ],
         [
-          2614,
+          2615,
           false,
           "decl_doc"
         ],
         [
-          2616,
+          2617,
           false,
           "decl_doc"
         ],
         [
-          2619,
+          2620,
           false,
           "decl_doc"
         ],
         [
-          2649,
+          2650,
           false,
           "decl_doc"
         ],
         [
-          2655,
+          2656,
           false,
           "decl_doc"
         ],
         [
-          2658,
+          2659,
           false,
           "decl_doc"
         ],
         [
-          2665,
+          2666,
           false,
           "decl_doc"
         ],
         [
-          2710,
+          2711,
           false,
           "decl_doc"
         ],
         [
-          2716,
+          2717,
           false,
           "decl_doc"
         ],
         [
-          2719,
+          2720,
           false,
           "decl_doc"
         ],
         [
-          2726,
+          2727,
           false,
           "decl_doc"
         ],
         [
-          2771,
+          2772,
           false,
           "decl_doc"
         ],
         [
-          2777,
+          2778,
           false,
           "decl_doc"
         ],
         [
-          2780,
+          2781,
           false,
           "decl_doc"
         ],
         [
-          2787,
+          2788,
           false,
           "decl_doc"
         ],
         [
-          2832,
+          2833,
           false,
           "decl_doc"
         ],
         [
-          2838,
+          2839,
           false,
           "decl_doc"
         ],
         [
-          2841,
+          2842,
           false,
           "decl_doc"
         ],
         [
-          2848,
+          2849,
           false,
           "decl_doc"
         ],
         [
-          2892,
+          2893,
           false,
           "mod_doc"
         ],
         [
-          2892,
+          2893,
           false,
           "decl_doc"
         ],
         [
-          2895,
+          2896,
           false,
           "decl_doc"
         ],
         [
-          2898,
+          2899,
           false,
           "decl_doc"
         ],
         [
-          2902,
+          2903,
           false,
           "decl_doc"
         ],
         [
-          2997,
+          2998,
           false,
           "decl_doc"
         ]
@@ -4537,5 +4537,6 @@
     "positive_tests": 41,
     "negative_tests": 36,
     "errors": []
-  }
+  },
+  "axioms_out": "LehmerMahler/axioms.out"
 }

@@ -111,7 +111,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via LehmerMahler/Verify.lean (244 explicitly listed declarations) and LehmerMahler/Sanity.lean: Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 60 formal Lean theorem statements against their informal mathematical statements; the pinned LehmerMahler/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via LehmerMahler/Verify.lean (244 explicitly listed declarations across the five core library modules) and separately via LehmerMahler/Sanity.lean (115 public sanity theorems): Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 60 formal Lean theorem statements against their informal mathematical statements; the pinned LehmerMahler/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LehmerMahler"
@@ -201,7 +201,7 @@ alignment:
     - name: "finite_resultant_cone_pos_sup"
       informal: "Theorem 3A(2): for every nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]`, there exists `κ > 0` such that every nonzero nonnegative weight vector `c` attains `∑ c_j log |Ψ_j(u)| ≥ κ ∑ c_j` at some non-root `u ∈ (-2, 2)`."
     - name: "finite_resultant_cone_impossibility"
-      informal: "Theorem 3A(2): for any nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]` and `η > 0`, there exist a common non-root `γ ∈ (2, (1 + η) + (1 + η)⁻¹)` and `M₀ : ℕ` such that for all `m ≥ M₀` and nonzero nonnegative `c`, some `u ∈ (-2, 2)` satisfies `∑ c_j log |Ψ_j(γ)| + ((m - 1 : ℕ) : ℝ) ∑ c_j log |Ψ_j(u)| ≥ 0` (barring continuous nonnegative-weight finite resultant-cone certification of `M(P) ≥ 1 + η`)."
+      informal: "Theorem 3A(2): for any nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]` and `η > 0`, there exist a common non-root `γ ∈ (2, (1 + η) + (1 + η)⁻¹)` and `M₀ : ℕ` such that for all `m ≥ M₀` and nonzero nonnegative `c`, some non-root `u ∈ (-2, 2)` (`∀ j, aeval u (Ψ_j) ≠ 0`) satisfies `∑ c_j log |Ψ_j(γ)| + ((m - 1 : ℕ) : ℝ) ∑ c_j log |Ψ_j(u)| ≥ 0` (barring continuous nonnegative-weight finite resultant-cone certification of `M(P) ≥ 1 + η`)."
     - name: "lehmerTracePoly_irreducible_rat"
       informal: "Theorem 3B foundation: `Q_{L_10}` is irreducible over `ℚ`."
     - name: "cyclotomicTracePoly_lehmer_resultant_ge_one"

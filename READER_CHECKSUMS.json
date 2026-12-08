@@ -3,34 +3,26 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "LehmerMahler/fidelity-packet.json",
-      "source_sha256": "abec79b0a9371f6f93d43bdd2dc655461b4256867fe40a310e750965a6690470",
-      "source_lines": 1020,
-      "reader_sha256": "7944492c83f60c516ab18413d2da50fa5f5237cd9c7c297c9c9f48732cd98525",
-      "reader_lines": 1020,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "LehmerMahler/fidelity.json",
-      "source_sha256": "d591fac609cc7ed6e88953561cb66b2d28228d7549b2e34e5951ade78b27aa99",
+      "source_sha256": "01cce7ef6573736ed5fa5609674bbd1c1b67cb596c17d1cc4805c761e47ac863",
       "source_lines": 1034,
-      "reader_sha256": "0652ea6da1bd48c5579616f70470b1075ed58b311d5675e34423e86ef909dc65",
+      "reader_sha256": "9327a10a6353e063c7c85ccf5d5b5d4533d859453bbdddf555c6cf9150d12d8c",
       "reader_lines": 954,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
-      "source_sha256": "116d05d92aba8f6d929c3d8081d9222879237a7907a31880c3dbd7420838bd60",
-      "source_lines": 4555,
-      "reader_sha256": "8490958de2ffedca293fa82288aefcbc538ddfd9b940357c91c7abe34b80c540",
-      "reader_lines": 4541,
+      "source_sha256": "54c2f4cc5ea257899f622a214802fef8368cd3dd6fe55c15ee1a0d2024d284df",
+      "source_lines": 4738,
+      "reader_sha256": "ac888447fc2bb88b756ff5cc050a76f3a41baeff235368d373cbe8a92e71ca9b",
+      "reader_lines": 4542,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "6afd4bb86a28bba42fe3bbada03308bd9f7c030564b443c2144f6a44aa4d906c",
+      "source_sha256": "ebf314222652132bff9b84e3e108fde6cd0da8cb2dfee5d04c91a5e4366b1816",
       "source_lines": 38,
-      "reader_sha256": "36d2465764323b14946a7e813cb7023bbb48b68929c3e9fa21bb64e09a47bdd7",
+      "reader_sha256": "6b64fba3436145587bd5695534036f30537cfc0a65995bb0aac731f68b116322",
       "reader_lines": 40,
       "summary": "reader checksum note added"
     },

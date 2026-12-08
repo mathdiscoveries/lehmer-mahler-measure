@@ -647,9 +647,9 @@
         "Nat.cast : ℕ → ℝ"
       ],
       "name": "LehmerMahler.finite_resultant_cone_impossibility",
-      "statement": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| + ↑(m - 1) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
-      "statement_sha256": "3a90884a764c6cc234dc086b3a0594c69e3caa7ee85d83a5cc55f230f073fe9a",
-      "statement_typed": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ : Polynomial ℤ → ℝ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ : Polynomial ℤ → ℝ) (Ψs j)| + (↑(m - 1) : ℝ) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u : Polynomial ℤ → ℝ) (Ψs j)|"
+      "statement": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, (∀ (j : Fin J), (Polynomial.aeval u) (Ψs j) ≠ 0) ∧ 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ) (Ψs j)| + ↑(m - 1) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u) (Ψs j)|",
+      "statement_sha256": "4e180cc59a95e37f7ec8240573a4c0d74a9664b51f5a719f4f3b84eae52e7345",
+      "statement_typed": "∀ {J : ℕ}, 1 ≤ J → ∀ (Ψs : Fin J → Polynomial ℤ), (∀ (j : Fin J), 1 ≤ (Ψs j).natDegree) → ∀ {η : ℝ}, 0 < η → ∃ (γ : ℝ) (M₀ : ℕ), 2 < γ ∧ γ < 1 + η + (1 + η)⁻¹ ∧ (∀ (j : Fin J), (Polynomial.aeval γ : Polynomial ℤ → ℝ) (Ψs j) ≠ 0) ∧ ∀ (m : ℕ), M₀ ≤ m → ∀ (c : Fin J → ℝ), (∀ (j : Fin J), 0 ≤ c j) → 0 < ∑ j : Fin J, c j → ∃ u ∈ Set.Ioo (-2) 2, (∀ (j : Fin J), (Polynomial.aeval u : Polynomial ℤ → ℝ) (Ψs j) ≠ 0) ∧ 0 ≤ ∑ j : Fin J, c j * Real.log |(Polynomial.aeval γ : Polynomial ℤ → ℝ) (Ψs j)| + (↑(m - 1) : ℝ) * ∑ j : Fin J, c j * Real.log |(Polynomial.aeval u : Polynomial ℤ → ℝ) (Ψs j)|"
     },
     {
       "name": "LehmerMahler.finite_resultant_cone_pos_sup",

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "LehmerMahler",
   "spec_module": "Challenge",
-  "sources_sha256": "6f87a229325be9affa6149338983e08cd70ae230dbfba78acfd5db464b8f39b4",
-  "scope": "60 compared theorems across 10 structural families: 22 main and 38 supporting, 54 unconditional and 6 conditional on SmythHypothesis. The surface has 37 pure-term public definitions. Verify.lean checks 244 declarations in a package of 10 Lean files and 9,731 lines. Sanity.lean has 115 public theorems and 5 private helpers, totaling 120 source declarations. The 116 kernel entries comprise the 115 public theorems plus LehmerMahler.lehmerPoly.eq_1. There are 43 witnesses for binder-bearing theorems, 17 zero-binder statements and 72 affirmative/negative tests across the 36 definitions other than the closed Prop.",
+  "sources_sha256": "fcb360c9bb3f12ecf20520474f091f8e647844c1d22eb41537a2fcdaefd11582",
+  "scope": "All 60 numbered ledger statements and the 37 shared definitions were compared against the Lean sources and supplied kernel packet. Of 22 main and 38 supporting statements, 54 are unconditional and 6 have the explicit Smyth premise. Verify.lean contains 244 distinct #print axioms queries across the five core modules (37 Defs, 98 Basic, 40 SparsityAndPrefilter, 13 Mod8SalemAndTwoBlock, 56 LPCollapseAndSOS). Separately, Sanity.lean declares 115 public theorems (43 ordinary-premise witnesses and 72 definition tests) and five private helper lemmas. This is a statement-fidelity audit using supplied extraction evidence, without a fresh Lean build or a check of external computational sweeps.",
   "external_hypotheses": [
     {
       "name": "LehmerMahler.SmythHypothesis",
@@ -11,7 +11,7 @@
       "class": "external_literature_not_in_mathlib",
       "atomic": true,
       "citation": "C. J. Smyth, On the product of the conjugates outside the unit circle of an algebraic integer, Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1 (doi:10.1112/blms/3.2.169).",
-      "barrier": "Formalizing Smyth (1971) Theorem 1 in Lean 4 + Mathlib v4.35.0 requires complex-analytic power-series and Blaschke-product Parseval/Caratheodory inequalities on the open unit disk absent from Mathlib v4.35.0 (see BARRIERS.md).",
+      "barrier": "Formalizing Smyth (1971) Theorem 1 in Lean 4 + Mathlib v4.35.0 requires complex-analytic power-series and Blaschke-product Parseval/Caratheodory inequalities on the open unit disk absent from Mathlib v4.35.0.",
       "used_by": [
         "LehmerMahler.trinomial_mahlerMeasure_barrier",
         "LehmerMahler.quadrinomial_equal_inner_barrier",
@@ -489,9 +489,9 @@
       "claim_id": "C43",
       "is_main": true,
       "role": "main",
-      "informal_statement": "For every natural number J ≥ 1, finite family Ψs : Fin J → Polynomial ℤ with 1 ≤ (Ψs j).natDegree for all j : Fin J, and real η > 0, there exist γ : ℝ and M₀ : ℕ such that 2 < γ < (1 + η) + (1 + η)⁻¹, aeval γ (Ψs j) ≠ 0 for all j : Fin J, and for every m ≥ M₀ and every weight vector c : Fin J → ℝ with 0 ≤ c j for all j and 0 < ∑ j : Fin J, c j, there exists u ∈ Set.Ioo (-2 : ℝ) 2 satisfying 0 ≤ (∑ j : Fin J, c j * Real.log |aeval γ (Ψs j)|) + ((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|).",
+      "informal_statement": "For every natural number J ≥ 1, finite family Ψs : Fin J → Polynomial ℤ with 1 ≤ (Ψs j).natDegree for all j : Fin J, and real η > 0, there exist γ : ℝ and M₀ : ℕ such that 2 < γ < (1 + η) + (1 + η)⁻¹, aeval γ (Ψs j) ≠ 0 for all j : Fin J, and for every m ≥ M₀ and every weight vector c : Fin J → ℝ with 0 ≤ c j for all j and 0 < ∑ j : Fin J, c j, there exists u ∈ Set.Ioo (-2 : ℝ) 2 satisfying aeval u (Ψs j) ≠ 0 for all j : Fin J and 0 ≤ (∑ j : Fin J, c j * Real.log |aeval γ (Ψs j)|) + ((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|).",
       "lean_theorem": "LehmerMahler.finite_resultant_cone_impossibility",
-      "lean_statement_sha256": "3a90884a764c6cc234dc086b3a0594c69e3caa7ee85d83a5cc55f230f073fe9a",
+      "lean_statement_sha256": "4e180cc59a95e37f7ec8240573a4c0d74a9664b51f5a719f4f3b84eae52e7345",
       "nonvacuous_witness": "LehmerMahler.Sanity.finite_resultant_cone_impossibility_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true
@@ -688,267 +688,267 @@
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
-      "justification": "The factor is real and π is positive."
+      "justification": "The factor normalizing the interval integral is 1/π in ℝ. Positivity of π supplies the denominator guard."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.arcsine_jensen_nonneg",
-      "justification": "The factor is real and π is positive."
+      "justification": "The nonnegativity statement uses the same positive real denominator π."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_barrier_crossing",
-      "justification": "The threshold is a real quotient with denominator 5."
+      "justification": "The threshold 6/5 divides in ℝ by the positive numeral 5 in all five alternatives."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
-      "justification": "The threshold is a real quotient with denominator 5."
+      "justification": "The degree-eight threshold uses 5 ≠ 0 in ℝ."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
-      "justification": "The real reciprocal is totalized at zero. Here η > 0."
+      "justification": "η>0 makes 1+η>1. The inverse in the γ endpoint is ordinary, and the interval width is η²/(1+η)>0."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.gammaSub",
-      "justification": "The quotient is rational and its denominator is positive."
+      "justification": "The lower endpoint is a quotient in ℚ with denominator 1000000."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.gammaSup",
-      "justification": "The quotient is rational and its denominator is positive."
+      "justification": "The upper endpoint is a quotient in ℚ with denominator 1000000."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.lehmerTracePoly_eval_gammaSub",
-      "justification": "The evaluation and quotient are rational, and the denominator is nonzero."
+      "justification": "The exact evaluation divides in ℚ by the strictly positive integer power 10³⁰."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.lehmerTracePoly_roots_structure",
-      "justification": "The real inverse has positive argument by the conjunct 1 < omega0."
+      "justification": "The same conjunction establishes 1<Ω₀ before identifying γ₁ with Ω₀+Ω₀⁻¹."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.omega0_gt_lo",
-      "justification": "The quotient is real and its denominator is positive."
+      "justification": "The lower bracket uses the real denominator 1000000."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.omega0_lt_hi",
-      "justification": "The quotient is real and its denominator is positive."
+      "justification": "The upper bracket uses the real denominator 1000000."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.omega0_lt_six_fifths",
-      "justification": "The threshold is a real quotient with denominator 5."
+      "justification": "The upper bound on Ω₀ divides 6 by 5 in ℝ."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.plasticPoly_mahlerMeasure_bracket",
-      "justification": "Both endpoints are real quotients with positive denominator."
+      "justification": "Both endpoints of the open interval have the positive real denominator 1000000."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
-      "justification": "The upper measure threshold and lower evaluation threshold are real quotients with positive denominators."
+      "justification": "The threshold on the measure divides by 1000000, and the bound on the evaluation divides by 625. Both are positive real numerals."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB1Deg8_cert",
-      "justification": "Both evaluations use the real rational point −41/30. The denominator 30 is positive and the point lies strictly inside (−2,2)."
+      "justification": "At each of orders 1 and 2 the interior node is −41/30 in ℝ, with 30 positive."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
-      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+      "justification": "All seven B=2 triples have a positive second coordinate. Both operands are cast to ℝ before division, and denominator positivity is a conjunct for every member."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
-      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+      "justification": "All nine B=4 denominators are positive, as the bundled list-domain statement also requires. The node quotient is taken after separate real casts."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
-      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+      "justification": "All twelve B=6 denominators are positive. The domain conjunct verifies this on precisely the list used in the real quotients."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
-      "justification": "The integer numerator and natural denominator are cast to ℝ before division. A separate conjunct gives positivity of every denominator in the node list."
+      "justification": "The 22 B=8 nodes all have positive denominators, including the two nodes with weight two. The real quotient uses the second coordinate and the exponent uses the third."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.six_fifths_lt_theta0",
-      "justification": "The threshold is a real quotient with denominator 5."
+      "justification": "The lower bound on θ₀ uses the positive real denominator 5."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.theta_excision_duality",
-      "justification": "The set lies in a bounded closed interval. Its real Lebesgue volume is finite and explicitly positive, so its reciprocal normalizes an actual average."
+      "justification": "E has strictly positive real volume as an explicit conjunct, so the reciprocal volume in its mean is defined."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.tracePoly",
-      "justification": "Division is in ℕ and rounds down. The denominator is 2."
+      "justification": "This is natural-number division by the numeral two. The recursion uses floor(degree/2) on general inputs and exactly the half-degree on the even-degree reciprocal inputs."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
-      "justification": "The whole numerator is divided by 2 in ℝ."
+      "justification": "The square-root bound divides by the positive real numeral 2, including at the endpoint of the radicand."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.universalD12Cert_sound_B8",
-      "justification": "This divides real casts. Each denominator in the named list is positive, although this formula includes no denominator guard."
+      "justification": "The 16 denominators in the fixed list are positive by C49 and direct inspection of the triples. The node n/d is formed in ℝ."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.universal_d12_continuous_lp_collapse_all_B",
-      "justification": "The real inverse is totalized by 0 at zero. There is no nonzero premise here. The separate roots statement gives 1 < omega0."
+      "justification": "The inverse in the open γ gap is of the fixed Ω₀. C07 gives Ω₀>1, independently of the choice of S and the certificate."
     },
     {
       "kind": "division_operator",
       "declaration": "LehmerMahler.universal_d12_lp_bound_all_B",
-      "justification": "The real inverse is totalized by 0 at zero. There is no nonzero premise here. The separate roots statement gives 1 < omega0."
+      "justification": "The real inverse of Ω₀ is defined by C07 for every S. The same open gap can therefore be used before quantifying the weights."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.IsNormalizedSalemPoly",
-      "justification": "The natural degree of zero is 0. Monicity and the size condition exclude it."
+      "justification": "Monicity and degree 2m with m≥2 exclude the zero polynomial, whose natural degree would be zero."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.IsNormalizedSalemTrace",
-      "justification": "The degree of zero is 0. The predicate requires monicity and degree at least 2."
+      "justification": "Degree m≥2 excludes the default degree of zero; Q is also monic."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
-      "justification": "Nonzero Ψ has its ordinary degree. The lift is nonzero and has positive measure. The logarithm has only finitely many possible root singularities on [0,π] since cosine is injective there. The integrability lemma justifies the interval integral."
+      "justification": "Ψ≠0 gives its true degree, and its reciprocal lift has nonzero top coefficient, hence positive measure. Root angles are finite on [0,π]. The library proves integrability in arcsine_integrableOn_Icc, so changing the log at zeros has no effect on the interval integral."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.arcsine_jensen_nonneg",
-      "justification": "The logarithm can meet zeros of Ψ only on a finite set of angles. Integrability on [0,π] is proved in the library, so the sign follows from Jensen even with the total real logarithm at isolated zeros."
+      "justification": "For nonzero Ψ the finite set of root angles has zero measure. The arcsine_integrableOn_Icc lemma supplies integrability at the logarithmic singularities including the endpoints, so the inequality evaluates an actual integral."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
-      "justification": "Positive natural degrees exclude zero polynomials. Nonvanishing at γ is explicit. The proof obtains u from C42, whose nonvanishing conjunct guards every logarithm at that point, even though C43 drops this conjunct."
+      "justification": "Degree ≥1 excludes zero and constants. Separate conjunctions assert simultaneous nonvanishing at γ and u for every j, so every log argument is strictly positive regardless of its weight."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.finite_resultant_cone_pos_sup",
-      "justification": "Positive degree excludes the zero polynomial, and the chosen u avoids all zeros."
+      "justification": "For positive-degree integer polynomials the degree is genuine. Every chosen u avoids every root explicitly, including roots of zero-weight terms."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.log_mahlerMeasure_eq_circleAverage",
-      "justification": "A nonzero integer polynomial has positive measure. Finitely many possible unit-circle roots give a null set of angles. The Jensen proof uses circle integrability of the meromorphic logarithmic norm."
+      "justification": "The nonzero leading coefficient and factors ≥1 give positive measure for P≠0. There are only finitely many roots on the unit circle, with integrable logarithmic singularities that do not change Jensen’s circle average under a pointwise reassignment there."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
-      "justification": "Monicity and the required natural degree 2r with r ≥ 2 exclude the zero polynomial."
+      "justification": "The natural degree equals 2r≥4 and R is monic, excluding the default degree of zero."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.theta_excision_duality",
-      "justification": "Positive degrees exclude zero polynomials. Compactness bounds the volume and its real value is positive. On E every evaluation is nonzero and its log norm is continuous and integrable."
+      "justification": "Positive degree excludes zero; the positive real volume of E excludes both zero and infinite extended volume. All evaluations on E are nonzero. Each log is continuous on compact E, hence bounded and integrable on this finite-measure set."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.tracePoly",
-      "justification": "At the zero polynomial the natural degree and the recursion index are both zero."
+      "justification": "The ledger prescribes the total recursion even at zero: natDegree 0 selects index zero and the constant coefficient 0. Half-degree inversion is used on the specified even-degree reciprocal domain."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
-      "justification": "Real square root returns 0 on negative arguments. Here the bound on |c| makes the argument nonnegative."
+      "justification": "The cast of |c|≥4 implies c²−16≥0 in ℝ. Its actual square root is zero at equality."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.IsNormalizedSalemTrace",
-      "justification": "This is the size of the real-root index type. Natural subtraction saturates at zero, and the predicate requires m ≥ 2."
+      "justification": "The Fin index size is m−1 in ℕ, with 2≤m required by the same predicate. Exactly m−1 interior factors occur."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.cyclotomicTracePoly",
-      "justification": "The two explicit shifts X−2 and X+2 are integer polynomials. The other branch calls the total trace map. No natural difference appears in the case split."
+      "justification": "The flagged X−2 lies in ℤ[X]. The natural number n selects the branch and undergoes no subtraction."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
-      "justification": "The factors X−C γ₁ and X−C(γs i) are taken in ℝ[X]. The four indices form Fin 4, with fixed cardinality."
+      "justification": "The flagged X−C γ₁ and X−C (γs i) are real polynomial differences in the factorization. Fin 4 has fixed size."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
-      "justification": "The subtraction is natural before casting. The proof chooses M₀ strictly above max(0,−Lmin/κ)+1 and m≥M₀, so Nat.cast_sub agrees with real subtraction there."
+      "justification": "The proof constructs M₀>max(0,−Lmin/κ)+1≥1. For every m≥M₀, Nat.cast_sub yields (m−1 : ℕ) cast to ℝ equal to (m : ℝ)−1. The threshold is existential in the statement."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.height1_pentanomial_selfRecip_canonical",
-      "justification": "The natural difference occurs both as a value and as an exponent. The strict ordering gives a < b."
+      "justification": "The order a<b implies a≤2b, so 2b−a in both the index equality and the exponent is the ordinary difference."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.lehmerTracePoly_roots_structure",
-      "justification": "The factorization subtracts constants from X over ℝ and the lower interior endpoint is the real −2. The root family uses Fin 4."
+      "justification": "The real factorization uses subtraction in ℝ[X], and the four interior roots are indexed by Fin 4."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.prefilter_gcd_sound",
-      "justification": "Q is formed by subtraction in ℤ[X]. Natural absolute values appear only after integer evaluation at four, as arguments of gcd."
+      "justification": "Q is a difference in ℤ[X]. Integer evaluation occurs before natAbs and the natural gcd."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.prefilter_gcd_sound_independent",
-      "justification": "The stricter lower bound on measure leaves the subtraction in ℤ[X] unchanged. The gcd is taken on natural absolute values, with no natural subtraction."
+      "justification": "The extra measure premise leaves Q in ℤ[X]; both natAbs values are formed after evaluating the signed polynomials."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.quadrinomial_diff_factorization",
-      "justification": "Both exponents are natural differences. The strict ordering makes each positive."
+      "justification": "The reversal difference is in ℤ[X], while both exponent differences d−b and b−a are natural and strictly positive by a<b<d."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
-      "justification": "This exponent is positive because a < b < d."
+      "justification": "The exponent d−a equals b by a+b=d. It represents the intended degree even without a separate cast."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.recipFromTrace",
-      "justification": "The index range includes precisely j ≤ m, so no term underflows."
+      "justification": "Membership in range(m+1) is exactly j≤m, so m−j gives the intended natural exponent at every term including j=m."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.theta_excision_duality",
-      "justification": "π−δ is a real endpoint of the excision interval. J indexes a finite family and the degree condition uses a natural inequality."
+      "justification": "The upper endpoint π−δ is in ℝ. The family’s size is J, with no natural predecessor in the statement."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.tracePolyAux",
-      "justification": "At a successor the expression passed to divX is a difference in ℤ[X]. Returning to the predecessor uses pattern matching on m+1."
+      "justification": "The expression before divX subtracts polynomials in ℤ[X]. The recursive index drops by pattern matching m+1, which has predecessor m."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.trinomial_unit_dichotomy",
-      "justification": "Natural subtraction occurs in the exponent of the difference polynomial. The ordering a < d gives a positive difference."
+      "justification": "Only d−a is a natural difference and a<d ensures positivity. The differences in the expanded quadratic and the reversal expression use ℤ[X]."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.twoBlockPoly",
-      "justification": "There is no bound on a here. For a > 2m, this natural exponent becomes zero."
+      "justification": "The definition is total at a>2m with first exponent zero. C36 and C37 require a<m, and C38 fixes (m,a)=(2,1), so every compared use has the intended exponent."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
-      "justification": "The radicand t²−16 is real and nonnegative for |c|≥4. Inside the defined polynomial, a<m ensures 2m−a is positive in ℕ."
+      "justification": "The visible c²−16 is in ℝ and nonnegative from |c|≥4. Inside twoBlockPoly the separate natural exponent 2m−a is protected by a<m."
     }
   ]
 }

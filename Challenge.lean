@@ -516,6 +516,7 @@ theorem finite_resultant_cone_impossibility {J : ℕ} (hJ : 1 ≤ J) (Ψs : Fin 
       (∀ j : Fin J, aeval γ (Ψs j) ≠ 0) ∧
       ∀ m : ℕ, M₀ ≤ m → ∀ c : Fin J → ℝ, (∀ j, 0 ≤ c j) → 0 < ∑ j : Fin J, c j →
         ∃ u ∈ Set.Ioo (-2 : ℝ) 2,
+          (∀ j : Fin J, aeval u (Ψs j) ≠ 0) ∧
           0 ≤ (∑ j : Fin J, c j * Real.log |aeval γ (Ψs j)|) +
               ((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|) := by
   sorry
