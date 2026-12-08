@@ -80,7 +80,7 @@ sources:
     location: "https://doi.org/10.1080/10586458.2008.10128872"
     relationship: background
     author_endorsement: not-contacted
-    note: "Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials, contrasting with the pure cyclotomic LP collapse proved in Theorem 3B."
+    note: "Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials (including the established minimum degree-8 irreducible Salem number ~ 1.280638 > 6/5), contrasting with the pure cyclotomic LP collapse proved in Theorem 3B and contextualizing Theorem 3C's direct SOS crossing M(P) > 6/5 > Omega_0 over IsNormalizedSalemPoly · 4 (which does not require irreducibility)."
 
 related_formalizations: []
 
@@ -225,9 +225,9 @@ alignment:
     - name: "sos_deg8_poly_identity"
       informal: "Theorem 3C: exact SOS identity `27 - (2 - x)^3 (2 + x) = (x + 1)^2 ((x - 3)^2 + 2)` in `ℤ[x]`."
     - name: "deg8_salem_mahlerMeasure_gt_six_fifths"
-      informal: "Theorem 3C: every normalized degree-8 Salem polynomial satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
+      informal: "Theorem 3C (direct SOS crossing of the continuous-LP / `Ω₀` barrier, distinct from the stronger classical irreducible degree-8 Salem minimum `≈ 1.280638`): every degree-8 polynomial satisfying `IsNormalizedSalemPoly · 4` (which does not require irreducibility) satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
     - name: "deg8_barrier_crossing"
-      informal: "Theorem 3C: every integer polynomial `P` with `|lc(P)| ≥ 2` or such that one of `P, -P, P(-x), (-P)(-x)` satisfies `IsNormalizedSalemPoly · 4` satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
+      informal: "Theorem 3C (direct SOS crossing over the broader `IsNormalizedSalemPoly · 4` domain without requiring irreducibility): every integer polynomial `P` with `|lc(P)| ≥ 2` or such that one of `P, -P, P(-x), (-P)(-x)` satisfies `IsNormalizedSalemPoly · 4` satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
     - name: "singleCopyB2Deg16_lp_collapse"
       informal: "Theorem 3B (`B = 2, d = 16`, `N = 1`): for `w : ℕ → ℝ` nonnegative on `B_2 = cyclotomicOrdersB2.toFinset` and `M ≥ 0` with `∏_{n ∈ B_2} |Ψ_n(u)|^{w n} ≤ M` on `[-2, 2]`, gives 5-order `φ(n) ≤ 2` basis completeness, 7-node weight-sum-7 rational certificate in `(-2, 2)` across `B_2`, and `1 ≤ (∏_{n ∈ B_2} |Ψ_n(γ_sub)|^{w n}) * M ^ 7`."
     - name: "singleCopyB4Deg20_lp_collapse"
