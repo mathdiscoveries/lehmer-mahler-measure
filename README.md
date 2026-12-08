@@ -1,6 +1,6 @@
 # Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal `d = 12` Continuous-LP Collapse
 
-Pure-kernel Lean 4 formalization (with Mathlib, zero `sorry` in the solution library outside the `60` intentional `Challenge.lean` theorem stubs, zero `native_decide`, standard axioms only) staged for the Palomar Registry (not yet submitted).
+Pure-kernel Lean 4 formalization with Mathlib packaged for the Palomar Registry (`Solution.lean` and the audited `LehmerMahler` library contain zero `sorry`, zero `native_decide`, and standard axioms only, while `Challenge.lean` holds the `60` intentional Palomar Comparator `sorry` placeholders; Palomar Comparator checks `Solution.lean` against `Challenge.lean` after submission).
 
 - **Author / Maintainer:** Tyler B. Hughes
 - **Companion page:** https://mathdiscoveries.org/results/lehmer-mahler-measure
@@ -35,6 +35,6 @@ lake build
 
 ## Provenance and Review Status
 
-Generated and checked by AI systems. No human mathematician has yet refereed the proof. All `60` compared statements are aligned across `Challenge.lean`, `Solution.lean`, and `comparator.json`; the package has not yet been submitted to the Palomar registry.
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after this package is submitted.
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
