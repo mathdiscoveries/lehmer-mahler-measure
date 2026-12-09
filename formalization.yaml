@@ -18,9 +18,9 @@ sources:
   - title: "Lehmer Mahler Measure and Salem Polynomials: Sparsity Barriers, Mod-8 Congruences, and Continuous-LP Collapse"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/lehmer-mahler-measure"
+    id: "https://doi.org/10.5281/zenodo.25026218"
     type: paper
-    location: "https://mathdiscoveries.org/results/lehmer-mahler-measure"
+    location: "https://doi.org/10.5281/zenodo.25026218"
     relationship: formalizes
     author_endorsement: participated
     note: "Companion preprint (https://mathdiscoveries.org/results/lehmer-mahler-measure) stating and proving in writing the compared statements formalized by this Lean 4 package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
