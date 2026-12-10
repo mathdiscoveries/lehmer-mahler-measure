@@ -95,7 +95,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; recorded audit models appear in models above, while prompt transcripts, session logs, and scrubbed model identities are omitted from the public export."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; recorded audit models appear in the internal repository metadata, while prompt transcripts, session logs, and scrubbed model identities are omitted from the public export."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
