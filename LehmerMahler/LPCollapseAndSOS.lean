@@ -22,10 +22,10 @@ Pure-kernel formalization of equilibrium duality, universal `d = 12` continuous
 cyclotomic resultant-LP collapse, and exact `d = 8` SOS barrier crossing:
 - **Theorem 3A (`arcsine_jensen_eq_log_mahlerMeasure`, `theta_excision_duality`,
   `finite_resultant_cone_pos_sup`, `finite_resultant_cone_impossibility`):**
-  Constructive Arcsine-Jensen equilibrium duality and explicit `θ`-excision on
-  `[0, π]`, proving that every nonempty finite dictionary of nonconstant integer trace
-  polynomials admits a positive-margin probability measure on `(-2, 2)`, hence no
-  nonempty finite resultant cone can certify `M(P) ≥ 1 + η` (`η > 0`) at large even degrees.
+  Constructive Arcsine-Jensen equilibrium duality and explicit `θ`-excision on `[0, π]`,
+  establishing an obstruction to the continuous relaxation using nonnegative weighted
+  log-resultants for `M(P) ≥ 1 + η` (`η > 0`): for each large `m` and weight vector `c`,
+  it gives a real trace configuration `(γ, u)` with no integrality or algebraic-conjugacy requirement.
 - **Theorem 3B (`lehmerTracePoly_irreducible_rat`, `lehmerTracePoly_resultant_ge_one`,
   `universal_d12_continuous_lp_collapse_all_B`, `universal_d12_lp_bound_all_B`,
   `mem_cyclotomicOrdersB8_iff`, `psiPolyB8_eq_cyclotomicTracePoly`,

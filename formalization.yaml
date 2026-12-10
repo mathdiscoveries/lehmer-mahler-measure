@@ -80,7 +80,7 @@ sources:
     location: "https://doi.org/10.1080/10586458.2008.10128872"
     relationship: background
     author_endorsement: not-contacted
-    note: "Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials (including the established minimum degree-8 irreducible Salem number ~ 1.280638 > 6/5), contrasting with the pure cyclotomic LP collapse proved in Theorem 3B and contextualizing Theorem 3C's direct SOS crossing M(P) > 6/5 > Omega_0 over IsNormalizedSalemPoly · 4 (which does not require irreducibility)."
+    note: "Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials (together with the smaller even-degree normalized minima ~ 2.618034 at degree 2, ~ 1.722084 at degree 4, and ~ 1.401268 at degree 6, giving the classical minimum ~ 1.280638 > 6/5 across the entire IsNormalizedSalemPoly · 4 domain, both irreducible and reducible), contrasting with the pure cyclotomic LP collapse proved in Theorem 3B and contextualizing Theorem 3C's direct SOS crossing M(P) > 6/5 > Omega_0 over IsNormalizedSalemPoly · 4."
 
 related_formalizations: []
 
@@ -201,7 +201,7 @@ alignment:
     - name: "finite_resultant_cone_pos_sup"
       informal: "Theorem 3A(2): for every nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]`, there exists `κ > 0` such that every nonzero nonnegative weight vector `c` attains `∑ c_j log |Ψ_j(u)| ≥ κ ∑ c_j` at some non-root `u ∈ (-2, 2)`."
     - name: "finite_resultant_cone_impossibility"
-      informal: "Theorem 3A(2): for any nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]` and `η > 0`, there exist a common non-root `γ ∈ (2, (1 + η) + (1 + η)⁻¹)` and `M₀ : ℕ` such that for all `m ≥ M₀` and nonzero nonnegative `c`, some non-root `u ∈ (-2, 2)` (`∀ j, aeval u (Ψ_j) ≠ 0`) satisfies `∑ c_j log |Ψ_j(γ)| + ((m - 1 : ℕ) : ℝ) ∑ c_j log |Ψ_j(u)| ≥ 0` (barring continuous nonnegative-weight finite resultant-cone certification of `M(P) ≥ 1 + η`)."
+      informal: "Theorem 3A(2): for any nonempty finite family of nonconstant `Ψ_j ∈ ℤ[t]` and `η > 0`, there exist a common non-root `γ ∈ (2, (1 + η) + (1 + η)⁻¹)` and `M₀ : ℕ` such that for all `m ≥ M₀` and nonzero nonnegative `c`, some non-root `u ∈ (-2, 2)` (`∀ j, aeval u (Ψ_j) ≠ 0`) satisfies `∑ c_j log |Ψ_j(γ)| + ((m - 1 : ℕ) : ℝ) ∑ c_j log |Ψ_j(u)| ≥ 0` (an obstruction to the continuous relaxation using nonnegative weighted log-resultants, witnessed by a real trace configuration with no integrality or algebraic-conjugacy requirement)."
     - name: "lehmerTracePoly_irreducible_rat"
       informal: "Theorem 3B foundation: `Q_{L_10}` is irreducible over `ℚ`."
     - name: "cyclotomicTracePoly_lehmer_resultant_ge_one"
@@ -225,9 +225,9 @@ alignment:
     - name: "sos_deg8_poly_identity"
       informal: "Theorem 3C: exact SOS identity `27 - (2 - x)^3 (2 + x) = (x + 1)^2 ((x - 3)^2 + 2)` in `ℤ[x]`."
     - name: "deg8_salem_mahlerMeasure_gt_six_fifths"
-      informal: "Theorem 3C (direct SOS crossing of the continuous-LP / `Ω₀` barrier, distinct from the stronger classical irreducible degree-8 Salem minimum `≈ 1.280638`): every degree-8 polynomial satisfying `IsNormalizedSalemPoly · 4` (which does not require irreducibility) satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
+      informal: "Theorem 3C (direct SOS crossing of the continuous-LP / `Ω₀` barrier, distinct from the stronger classical minimum `≈ 1.280638` across the full `IsNormalizedSalemPoly · 4` domain—both irreducible degree-8 and reducible cases whose irreducible exterior-root factor has even degree 2, 4, or 6 with larger minimum): every degree-8 polynomial satisfying `IsNormalizedSalemPoly · 4` satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
     - name: "deg8_barrier_crossing"
-      informal: "Theorem 3C (direct SOS crossing over the broader `IsNormalizedSalemPoly · 4` domain without requiring irreducibility): every integer polynomial `P` with `|lc(P)| ≥ 2` or such that one of `P, -P, P(-x), (-P)(-x)` satisfies `IsNormalizedSalemPoly · 4` satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
+      informal: "Theorem 3C (direct SOS crossing over `IsNormalizedSalemPoly · 4`, where the classical minimum across both irreducible and reducible cases remains `≈ 1.280638 > 6/5`): every integer polynomial `P` with `|lc(P)| ≥ 2` or such that one of `P, -P, P(-x), (-P)(-x)` satisfies `IsNormalizedSalemPoly · 4` satisfies `M(P) > 6 / 5` and `M(P) > Ω₀`."
     - name: "singleCopyB2Deg16_lp_collapse"
       informal: "Theorem 3B (`B = 2, d = 16`, `N = 1`): for `w : ℕ → ℝ` nonnegative on `B_2 = cyclotomicOrdersB2.toFinset` and `M ≥ 0` with `∏_{n ∈ B_2} |Ψ_n(u)|^{w n} ≤ M` on `[-2, 2]`, gives 5-order `φ(n) ≤ 2` basis completeness, 7-node weight-sum-7 rational certificate in `(-2, 2)` across `B_2`, and `1 ≤ (∏_{n ∈ B_2} |Ψ_n(γ_sub)|^{w n}) * M ^ 7`."
     - name: "singleCopyB4Deg20_lp_collapse"
