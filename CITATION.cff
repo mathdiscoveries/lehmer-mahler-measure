@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "Draft citation metadata for this Lean 4 formalization (planned repository and companion URL; not yet publicly released)."
+message: "If you use this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 title: "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse"
 authors:
   - family-names: "Hughes"

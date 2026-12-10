@@ -3,19 +3,28 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "LehmerMahler/Verify.lean",
+      "source_sha256": "9cbdc0dbb4bb300cd03538f39eb18c021b817f5dd5a259c425770465ab90fa2c",
+      "source_lines": 515,
+      "reader_sha256": "9cbdc0dbb4bb300cd03538f39eb18c021b817f5dd5a259c425770465ab90fa2c",
+      "reader_lines": 515,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "66e477040326982db92dac9c76cf2402670ddb7fa646b01236ea95e6869ec005"
+    },
+    {
       "path": "LehmerMahler/fidelity.json",
       "source_sha256": "01cce7ef6573736ed5fa5609674bbd1c1b67cb596c17d1cc4805c761e47ac863",
       "source_lines": 1034,
-      "reader_sha256": "9327a10a6353e063c7c85ccf5d5b5d4533d859453bbdddf555c6cf9150d12d8c",
-      "reader_lines": 954,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "22bdb68174da867b15242279f17b1e70190098f8221b7bfb66468b7922c8ff30",
+      "reader_lines": 955,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
-      "source_sha256": "54c2f4cc5ea257899f622a214802fef8368cd3dd6fe55c15ee1a0d2024d284df",
-      "source_lines": 4738,
-      "reader_sha256": "2522024bd2b933ea236b6455513d273e6ac3a894bdb223cc977a669b173e4ddb",
-      "reader_lines": 4549,
+      "source_sha256": "edba60ceb3b5044a09cc0c6ad9e452386ee748b39dbe01dec14e1d942af012d5",
+      "source_lines": 4748,
+      "reader_sha256": "16b54b1112a36b0a9e544663a8fd742a128e609c25509131d712aebcc47b8b46",
+      "reader_lines": 4545,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
@@ -25,6 +34,14 @@
       "reader_sha256": "ef984641fd9e5a87454396fe8528ed4567067ecd4907b92cf787c4233845ac04",
       "reader_lines": 40,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "2c730aa7a2e285261a62d93c7d573fcaeb45b94dc3a5cebee28c2354538392a9",
+      "source_lines": 238,
+      "reader_sha256": "7652321a4910036ef4e61830dd07cc79336ba78a2cf79fe5e51fb94ff0608dd1",
+      "reader_lines": 238,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

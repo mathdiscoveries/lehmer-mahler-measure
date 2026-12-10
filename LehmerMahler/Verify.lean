@@ -10,10 +10,10 @@ public import LehmerMahler
 /-!
 # LehmerMahler.Verify
 
-Pure-kernel declaration & axiom audit covering 100% of public declarations
-across every module of `LehmerMahler` (`Defs`, `Basic`, `SparsityAndPrefilter`,
-`Mod8SalemAndTwoBlock`, `LPCollapseAndSOS`), including all 60 compared theorems
-in `Challenge.lean` / `Solution.lean` (`comparator.json`).
+Pure-kernel declaration & axiom audit covering the 244 explicitly queried
+declarations across the five core modules of `LehmerMahler` (`Defs`, `Basic`,
+`SparsityAndPrefilter`, `Mod8SalemAndTwoBlock`, `LPCollapseAndSOS`), including
+all 60 compared theorems in `Challenge.lean` / `Solution.lean` (`comparator.json`).
 
 Generated and checked by AI systems.
 -/
