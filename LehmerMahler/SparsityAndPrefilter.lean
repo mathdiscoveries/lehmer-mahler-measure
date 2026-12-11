@@ -17,9 +17,9 @@ Pure-kernel formalization of sparsity barriers, quadrinomial factorization,
 self-inversiveness below `θ₀`, `x = 4` GCD pre-filter soundness, and `k = 5`
 pentanomial witnesses attaining `Ω₀`:
 - **Theorem 1A (`trinomial_mahlerMeasure_barrier`):** All-degree, arbitrary-height
-  `k ≤ 3` sparsity barrier `M(P) = 1 ∨ θ₀ ≤ M(P)` (extending Ljunggren 1960 beyond
-  height 1, given `SmythHypothesis`), with unconditional algebraic dichotomy and
-  attainment witnesses.
+  `k ≤ 3` Mahler-measure barrier `M(P) = 1 ∨ θ₀ ≤ M(P)` proved here conditionally
+  on `SmythHypothesis` (with Ljunggren 1960 as a sparse-polynomial factorization
+  antecedent), with unconditional algebraic dichotomy and attainment witnesses.
 - **Theorem 1B (`quadrinomial_diff_factorization`, `quadrinomial_height1_barrier`):**
   Unconditional 1-line equal-inner-magnitude factorization
   `σ P - P* = c₁ (σ X^a - η X^(d-b)) (η X^(b-a) + 1)`, exact non-reciprocity criterion,

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "LehmerMahler",
   "spec_module": "Challenge",
-  "sources_sha256": "82cfcd00370a6ffe3cbfa78e7455a84154d8b7d0042f2d3e4abf3781dab97699",
+  "sources_sha256": "2ba7f05c4df3a97b5b04f935567e4945598d46da7ba1d993fb5c28282f152732",
   "scope": "All 60 numbered ledger statements and the 37 shared definitions were compared against the Lean sources and supplied kernel packet. Of 22 main and 38 supporting statements, 54 are unconditional and 6 have the explicit Smyth premise. Verify.lean contains 244 distinct #print axioms queries across the five core modules (37 Defs, 98 Basic, 40 SparsityAndPrefilter, 13 Mod8SalemAndTwoBlock, 56 LPCollapseAndSOS). Separately, Sanity.lean declares 115 public theorems (43 ordinary-premise witnesses and 72 definition tests) and five private helper lemmas. This is a statement-fidelity audit using supplied extraction evidence, without a fresh Lean build or a check of external computational sweeps.",
   "external_hypotheses": [
     {
@@ -950,6 +950,5 @@
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "justification": "The visible c²−16 is in ℝ and nonnegative from |c|≥4. Inside twoBlockPoly the separate natural exponent 2m−a is protected by a<m."
     }
-  ],
-  "shipped_source_files": 8
+  ]
 }

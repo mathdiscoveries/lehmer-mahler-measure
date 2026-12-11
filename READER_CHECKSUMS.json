@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "e53e8dd7251d3be7202a233d301dcbe7f5b5393504853b970057a72a6d110d76",
+      "source_lines": 61,
+      "reader_sha256": "ed9f2bde61b470f168a73e8b5e1a91eaba1297b78c97f268f58be65f1514cdb9",
+      "reader_lines": 126,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "LehmerMahler/LPCollapseAndSOS.lean",
       "source_sha256": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
       "source_lines": 3350,
@@ -10,6 +18,15 @@
       "reader_lines": 3350,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "825b347463deb678d7da587d11cf79d8f906a15a753f02093866bdc01a8e03ac"
+    },
+    {
+      "path": "LehmerMahler/SparsityAndPrefilter.lean",
+      "source_sha256": "e4e6b41ff12e8e72344e9f027559f428944afbba4c55e598a64635f70459cc90",
+      "source_lines": 1581,
+      "reader_sha256": "e4e6b41ff12e8e72344e9f027559f428944afbba4c55e598a64635f70459cc90",
+      "reader_lines": 1581,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "dee7329eb729760a7a87bcee910f73a6e263997d97e3373c31514d49d0ed431e"
     },
     {
       "path": "LehmerMahler/Verify.lean",
@@ -22,34 +39,34 @@
     },
     {
       "path": "LehmerMahler/fidelity.json",
-      "source_sha256": "01cce7ef6573736ed5fa5609674bbd1c1b67cb596c17d1cc4805c761e47ac863",
-      "source_lines": 1034,
-      "reader_sha256": "4bc81029634a80bd2386e64d957f621f5d4561145165fdc56032652a5a8f55d5",
-      "reader_lines": 955,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+      "source_sha256": "bd8df3c1a950d58fec8d5387ed6b7762a065bd688d909aa6411fa2f82e3b995f",
+      "source_lines": 1049,
+      "reader_sha256": "e8af9bb810098d5d407707f17e4da02f22e593e11088585d9a59b66257263b29",
+      "reader_lines": 954,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
-      "source_sha256": "c95224b6d3b9648c03c2741a1a34373e59d9f8b52150c8c414c0e2bdab277a7b",
-      "source_lines": 4749,
-      "reader_sha256": "8fbd8feeb5d86fbc498d0888db298b017594252cc2dbc5d29d6914cf9dffe8a3",
+      "source_sha256": "df7951c0928787b35cf754e807aaebf437c5df85fb23d050a117ea9a0d822232",
+      "source_lines": 4775,
+      "reader_sha256": "a39c0b8e3987d6cf6727e3ab515d873b7baa6372988bcdf1de3e4fdea7398578",
       "reader_lines": 4545,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "052ddf36db7ce169463e1d3e413397c61670b7de54244ce61486aba5cb4553c8",
-      "source_lines": 38,
-      "reader_sha256": "73c5b82dd9d71a388d3b7cbce9b2b824cc5bddd427046c0b4973c113869d7134",
-      "reader_lines": 40,
+      "source_sha256": "500b52d5e648ff934f82602b1a7012159f9b9d65aced74e5bd38fe5fd968ee5a",
+      "source_lines": 56,
+      "reader_sha256": "ec21ea9d7cac2518b57d1e1179bc3abe5e7db9bde77e033a747987c6861b7d71",
+      "reader_lines": 58,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "6f320572ae2e800195cfc79fadcc748d9749487b6c86324db1cc2e062f8953be",
-      "source_lines": 238,
-      "reader_sha256": "0c54e0c0baf269d008e387147c4b759e75d13610dd945f9d8b10fd2d4f3de9c1",
-      "reader_lines": 238,
+      "source_sha256": "f765b11a611ac6a2e70d9eb4b2d78532f6839f9ea31dba3d4172f57c923e08df",
+      "source_lines": 416,
+      "reader_sha256": "a3475e92866b901e12bce5b38c097ac0680f610c4e19ad5e776445a2e93d1ab7",
+      "reader_lines": 416,
       "summary": "standalone reader metadata export"
     },
     {

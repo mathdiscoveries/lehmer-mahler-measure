@@ -794,7 +794,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "LehmerMahler/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "82cfcd00370a6ffe3cbfa78e7455a84154d8b7d0042f2d3e4abf3781dab97699",
+  "sources_sha256": "2ba7f05c4df3a97b5b04f935567e4945598d46da7ba1d993fb5c28282f152732",
   "per_file_sha256": {
     "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
     "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
@@ -802,7 +802,7 @@
     "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
     "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
     "LehmerMahler/Sanity.lean": "43dcbbdb817036c7b931316afb78cb462249b793468775b73b9aa42ccd92c26e",
-    "LehmerMahler/SparsityAndPrefilter.lean": "dee7329eb729760a7a87bcee910f73a6e263997d97e3373c31514d49d0ed431e",
+    "LehmerMahler/SparsityAndPrefilter.lean": "e4e6b41ff12e8e72344e9f027559f428944afbba4c55e598a64635f70459cc90",
     "LehmerMahler/Verify.lean": "9cbdc0dbb4bb300cd03538f39eb18c021b817f5dd5a259c425770465ab90fa2c"
   },
   "inputs_sha256": {
@@ -812,7 +812,7 @@
     "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
     "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
     "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
-    "LehmerMahler/SparsityAndPrefilter.lean": "dee7329eb729760a7a87bcee910f73a6e263997d97e3373c31514d49d0ed431e",
+    "LehmerMahler/SparsityAndPrefilter.lean": "e4e6b41ff12e8e72344e9f027559f428944afbba4c55e598a64635f70459cc90",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3"
   },
@@ -1767,7 +1767,6 @@
   },
   "declarations_verified": 244,
   "axioms_stdout_sha256": "cf014ed6aa5737b5cdb310296cc7158bee22c916b8e2b863f663f7839afdc959",
-  "axioms_out": "LehmerMahler/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -4535,6 +4534,7 @@
       ]
     }
   },
+  "axioms_out": "LehmerMahler/axioms.out",
   "reader_copy_rewrites": {
     "lake-manifest.json": {
       "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
