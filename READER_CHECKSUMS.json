@@ -11,13 +11,44 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "LehmerMahler.lean",
+      "source_sha256": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
+      "source_lines": 55,
+      "reader_sha256": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
+      "reader_lines": 55,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e3199d1f0d34ae64cae0c68f3059fbf8334523999ce86d36237e12ffb075043a",
+      "dossier_code_sha256": "524f66a71b8e210f4adc8fb7acdccdec38184c1144b8c3a0e32f0b2fdf2ed273"
+    },
+    {
+      "path": "LehmerMahler/Basic.lean",
+      "source_sha256": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
+      "source_lines": 1799,
+      "reader_sha256": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
+      "reader_lines": 1799,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9911b794801f50666cf6f9e5ff569f592a44327cd343e703f5530a4e8a28e8e4",
+      "dossier_code_sha256": "b7b660c96aab019105890bd59f9c203cd594510f220144af1a7c4134acb828e2"
+    },
+    {
       "path": "LehmerMahler/LPCollapseAndSOS.lean",
       "source_sha256": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
       "source_lines": 3350,
       "reader_sha256": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
       "reader_lines": 3350,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "825b347463deb678d7da587d11cf79d8f906a15a753f02093866bdc01a8e03ac"
+      "dossier_sha256": "825b347463deb678d7da587d11cf79d8f906a15a753f02093866bdc01a8e03ac",
+      "dossier_code_sha256": "1b147fafb961a34c42ed257f04f7ec079d3c0cf4f6174a5763103044640d95c0"
+    },
+    {
+      "path": "LehmerMahler/Mod8SalemAndTwoBlock.lean",
+      "source_sha256": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
+      "source_lines": 894,
+      "reader_sha256": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
+      "reader_lines": 894,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d67b795f1c3253798d2373b876b07260afc271b165837c85949af001babd0cde",
+      "dossier_code_sha256": "1bd766904ac2757cb56bb66fec748a2057fdf50b1df838224bdf4e33a0b40cd2"
     },
     {
       "path": "LehmerMahler/fidelity.json",
