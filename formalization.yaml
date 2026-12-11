@@ -41,7 +41,7 @@ sources:
     location: "https://doi.org/10.1112/blms/3.2.169"
     relationship: background
     author_endorsement: not-contacted
-    note: "Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1. Cited explicitly via the Prop hypothesis SmythHypothesis (zero custom axioms) on 6 of the 60 compared theorems."
+    note: "Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1. Cited explicitly via the Prop hypothesis SmythHypothesis (zero custom axioms) on 5 of the 59 compared theorems."
   - title: "On the Irreducibility of Certain Trinomials and Quadrinomials"
     authors:
       - "Wilhelm Ljunggren"
@@ -263,7 +263,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 formalization using Mathlib: Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders (Palomar Comparator checks Solution.lean against Challenge.lean after submission)."
+  scope: "Pure-kernel Lean 4 formalization using Mathlib: Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 59 intentional Palomar Comparator sorry placeholders (Palomar Comparator checks Solution.lean against Challenge.lean after submission)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -283,13 +283,13 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Recorded audit models appear in the internal repository metadata; prompt transcripts, session logs, and scrubbed model identities are omitted from the public export. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Of the 60 compared theorems (covering all 10 structural theorem families, including all five single-copy N = 1 cyclotomic LP certificates at degrees 8, 16, 20, 26, and 50 for B in {1, 2, 4, 6, 8}), 54 are proved unconditionally in pure-kernel Lean 4 (including unconditional unit-circle self-inversiveness for monic P with P(0) != 0 and M(P) = 1 without Kronecker's theorem), and 6 (trinomial_mahlerMeasure_barrier, quadrinomial_equal_inner_barrier, quadrinomial_height1_barrier, self_inversive_below_theta0, prefilter_gcd_sound, prefilter_gcd_sound_independent) take Smyth's 1971 theorem explicitly as the Prop hypothesis SmythHypothesis with zero custom axioms. Five grouped finite bounded polynomial sweeps (grouped as in BARRIERS.md: (1) a paired monic unit-constant coprime-exponent quadrinomial sweep covering 83,328 height-2 and 5,696 height-1 polynomials, (2) 1,956 monic constant-1 reciprocal pentanomials, (3) 140,209 monic constant-1 Newman pentanomials, (4) 165 canonical height-1 Salems, and (5) 1,592 coprime two-block |c| in {2, 3} polynomials) were executed externally in zero-float Python on the companion archive and are not shipped or re-executed inside this standalone Lean package."
+  divergences: "Of the 59 compared theorems (covering all 10 structural theorem families, including all five single-copy N = 1 cyclotomic LP certificates at degrees 8, 16, 20, 26, and 50 for B in {1, 2, 4, 6, 8}), 54 are proved unconditionally in pure-kernel Lean 4 (including unconditional unit-circle self-inversiveness for monic P with P(0) != 0 and M(P) = 1 without Kronecker's theorem), and 5 (trinomial_mahlerMeasure_barrier, quadrinomial_equal_inner_barrier, quadrinomial_height1_barrier, self_inversive_below_theta0, prefilter_gcd_sound) take Smyth's 1971 theorem explicitly as the Prop hypothesis SmythHypothesis with zero custom axioms. Five grouped finite bounded polynomial sweeps (grouped as in BARRIERS.md: (1) a paired monic unit-constant coprime-exponent quadrinomial sweep covering 83,328 height-2 and 5,696 height-1 polynomials, (2) 1,956 monic constant-1 reciprocal pentanomials, (3) 140,209 monic constant-1 Newman pentanomials, (4) 165 canonical height-1 Salems, and (5) 1,592 coprime two-block |c| in {2, 3} polynomials) were executed externally in zero-float Python on the companion archive and are not shipped or re-executed inside this standalone Lean package."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via LehmerMahler/Verify.lean (244 explicitly queried declarations across the five core library modules) and separately via LehmerMahler/Sanity.lean (115 public sanity theorems): Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 60 intentional Palomar Comparator sorry placeholders. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 60 formal Lean theorem statements against their informal mathematical statements; the pinned LehmerMahler/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via LehmerMahler/Verify.lean (243 explicitly queried declarations across the five core library modules) and separately via LehmerMahler/Sanity.lean (114 public sanity theorems): Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 59 intentional Palomar Comparator sorry placeholders. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 59 formal Lean theorem statements against their informal mathematical statements; the pinned LehmerMahler/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LehmerMahler"
@@ -345,9 +345,7 @@ alignment:
     - name: "prefilter_eval_four_lower_bound"
       informal: "Lemma 1.2(2) unconditional quantitative lower bound: every monic self-reciprocal `R` of even degree `2r ≥ 4` with `M(R) < 1324718/10^6` satisfies `|R(4)| > 47089/625` and `|R(4)|_ℕ > 75`."
     - name: "prefilter_gcd_sound"
-      informal: "Lemma 1.2(2): given `SmythHypothesis`, every monic `P` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀` satisfies `Q(4) = 0` or `gcd(|P(4)|, |Q(4)|) > 75` for `Q = σ P - P*`."
-    - name: "prefilter_gcd_sound_independent"
-      informal: "Lemma 1.2(2): given `SmythHypothesis`, every monic `P` with `P(0) = σ ∈ {±1}` and `1 < M(P) < θ₀` satisfies `Q(4) = 0` or `gcd(|P(4)|, |Q(4)|) > 75` for `Q = σ P - P*`."
+      informal: "Lemma 1.2(2): given `SmythHypothesis`, every monic `P` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀` satisfies `Q = 0` for `Q = σ P - P*` (equivalently `σ P = P*`, which directly implies the weaker base-4 GCD check `Q(4) = 0`)."
     - name: "prop1C_pentanomial_omega0_witnesses"
       informal: "Proposition 1C: the four named height-1 / Newman `{0, 1}` pentanomial witnesses (`pentaDeg12A`, `pentaDeg12B`, `pentaDeg14Neg`, `pentaNewmanDeg14`) satisfy exact cyclotomic factorizations into `L_10(±x)`, exact Mahler measure `Ω₀`, 5-term supports, and coefficient bounds."
     - name: "trace_eval_two_sub_neg_two_mod_four"

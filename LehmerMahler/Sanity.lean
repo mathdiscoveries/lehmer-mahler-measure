@@ -10,12 +10,12 @@ public import LehmerMahler
 import Mathlib.Tactic
 
 /-!
-# Sanity, Non-Vacuity Witnesses, and Definition Tests (`LehmerMahler.Sanity`)
+# Sanity, Hypothesis-Satisfiability Witnesses, and Definition Tests (`LehmerMahler.Sanity`)
 
 Provides:
-1. Exact kernel-checked canonical non-vacuity witnesses (`∃ ..., True`) for all 43
+1. Exact kernel-checked canonical hypothesis-satisfiability witnesses (`∃ ..., True`) for all 42
    binder-bearing compared theorems of `Challenge.lean` (with cited `SmythHypothesis`
-   binders omitted for the 6 `SmythHypothesis`-conditional theorems).
+   binders omitted for the 5 `SmythHypothesis`-conditional theorems).
 2. Concrete affirmative and negative definition tests for all 36 non-`Sort` public
    definitions in the Trusted Definition Surface of `Challenge.lean` (`72` tests).
 
@@ -58,7 +58,7 @@ private lemma salemDeg8Branch2Trace_isSalem :
   rw [salemDeg8Branch2_sharp.2.1] at h
   exact h
 
-/-! ### Part 1: Canonical Non-Vacuity Witnesses (`43` Binder-Bearing Compared Theorems) -/
+/-! ### Part 1: Canonical Hypothesis-Satisfiability Witnesses (`42` Binder-Bearing Compared Theorems) -/
 
 theorem log_mahlerMeasure_eq_circleAverage_nonvacuous :
     ∃ (P : Polynomial ℤ) (_ : P ≠ 0), True :=
@@ -157,12 +157,6 @@ theorem prefilter_gcd_sound_nonvacuous :
       (_ : P.coeff 0 = σ) (_ : mahlerMeasure P < theta0), True :=
   ⟨lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
     lehmerPoly_mahler_lt_theta0, trivial⟩
-
-theorem prefilter_gcd_sound_independent_nonvacuous :
-    ∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
-      (_ : P.coeff 0 = σ) (_ : 1 < mahlerMeasure P) (_ : mahlerMeasure P < theta0), True :=
-  ⟨lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
-    omega0_gt_one, lehmerPoly_mahler_lt_theta0, trivial⟩
 
 theorem trace_eval_two_sub_neg_two_mod_four_nonvacuous :
     ∃ (_ : Polynomial ℤ), True :=

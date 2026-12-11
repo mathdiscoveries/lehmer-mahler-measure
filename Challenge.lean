@@ -25,9 +25,9 @@ public import Mathlib.Topology.UniformSpace.Compact
 /-!
 # Palomar Challenge: Lehmer Mahler Measure Sparsity Barriers, Mod-8 Salem Congruences, & Universal `d = 12` Continuous-LP Collapse
 
-Standalone specification for the 60 compared theorems of `LehmerMahler` (`comparator.json`):
+Standalone specification for the 59 compared theorems of `LehmerMahler` (`comparator.json`):
 - 37 pure-term, tactic-free definitions matching `LehmerMahler` identically.
-- All 60 compared theorems covering Lemma 1.1, Theorem 1A, Theorem 1B, Lemma 1.2,
+- All 59 compared theorems covering Lemma 1.1, Theorem 1A, Theorem 1B, Lemma 1.2,
   Proposition 1C witnesses, Theorem 2A, Theorem 2B, Theorem 3A, Theorem 3B (including
   the single-copy `N = 1` degree bounds at `B = 1, 2, 4, 6, 8`), and Theorem 3C,
   with `sorry` stubs only in theorem bodies.
@@ -224,7 +224,7 @@ def singleCopyB8Deg50CertNodes : List (ℤ × ℕ × ℕ) :=
     (233, 120, 1),
     (59, 30, 1) ]
 
-/-! ## Compared Theorems (60 Statements) -/
+/-! ## Compared Theorems (59 Statements) -/
 
 theorem log_mahlerMeasure_eq_circleAverage {P : Polynomial ℤ} (hP : P ≠ 0) :
     Real.log (mahlerMeasure P) = circleAverage (fun z : ℂ => Real.log ‖aeval z P‖) 0 1 := by
@@ -378,18 +378,16 @@ theorem prefilter_eval_four_lower_bound {R : Polynomial ℤ} {r : ℕ}
     (47089 : ℝ) / 625 < |((R.eval 4 : ℤ) : ℝ)| ∧ 75 < (R.eval 4).natAbs := by
   sorry
 
+/-- **Lemma 1.2 (Part 2c — Exact Self-Inversiveness Form of the `x = 4` Pre-Filter):**
+Under `SmythHypothesis`, for every monic `P ∈ ℤ[X]` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀`,
+setting `Q := C σ * P - recipPoly P`, we have `Q = 0` (equivalently `C σ * P = recipPoly P`).
+In particular `Q.eval 4 = 0`, so the base-4 GCD pre-filter test is a weaker check implied
+directly by `Q = 0`. -/
 theorem prefilter_gcd_sound (hS : SmythHypothesis)
     {P : Polynomial ℤ} (hmon : P.Monic) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
     (hP0 : P.coeff 0 = σ) (hMlt : mahlerMeasure P < theta0) :
     let Q : Polynomial ℤ := C σ * P - recipPoly P
-    Q.eval 4 = 0 ∨ 75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs := by
-  sorry
-
-theorem prefilter_gcd_sound_independent (hS : SmythHypothesis)
-    {P : Polynomial ℤ} (hmon : P.Monic) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
-    (hP0 : P.coeff 0 = σ) (hMgt : 1 < mahlerMeasure P) (hMlt : mahlerMeasure P < theta0) :
-    let Q : Polynomial ℤ := C σ * P - recipPoly P
-    Q.eval 4 = 0 ∨ 75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs := by
+    Q = 0 := by
   sorry
 
 theorem prop1C_pentanomial_omega0_witnesses :

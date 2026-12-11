@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "LehmerMahler/Verify.lean",
-  "print_axioms_statements": 244,
+  "declarations_verified": 243,
+  "axioms_stdout_sha256": "25df07a7ac4598cd2ca1fe32b90b327009ff2b10c3350b9f4ff6497151f69f7a",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -52,7 +53,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 486,
+      "line": 484,
       "kind": "division_operator",
       "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
       "snippet": "(1 / π) * ∫ θ in (0 : ℝ)..π, Real.log |aeval (2 * Real.cos θ) Ψ| =",
@@ -67,7 +68,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 486,
+      "line": 484,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
       "api": "Real.log",
@@ -85,7 +86,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 491,
+      "line": 489,
       "kind": "division_operator",
       "declaration": "LehmerMahler.arcsine_jensen_nonneg",
       "snippet": "0 ≤ (1 / π) * ∫ θ in (0 : ℝ)..π, Real.log |aeval (2 * Real.cos θ) Ψ|",
@@ -100,7 +101,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 491,
+      "line": 489,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.arcsine_jensen_nonneg",
       "api": "Real.log",
@@ -127,7 +128,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 531,
+      "line": 529,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
       "snippet": "(X - C γ₁) * ∏ i : Fin 4, (X - C (γs i)))",
@@ -138,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 610,
+      "line": 608,
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_barrier_crossing",
       "snippet": "(6 : ℝ) / 5 < mahlerMeasure P ∧ omega0 < mahlerMeasure P",
@@ -153,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 600,
+      "line": 598,
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
       "snippet": "(6 : ℝ) / 5 < mahlerMeasure P ∧ omega0 < mahlerMeasure P",
@@ -182,7 +183,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 513,
+      "line": 511,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
       "api": ".natDegree",
@@ -199,7 +200,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 521,
+      "line": 519,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
       "snippet": "((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|)",
@@ -213,7 +214,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 505,
+      "line": 503,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.finite_resultant_cone_pos_sup",
       "api": ".natDegree",
@@ -420,28 +421,6 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 384,
-      "kind": "nat_truncating_sub",
-      "declaration": "LehmerMahler.prefilter_gcd_sound",
-      "snippet": "let Q : Polynomial ℤ := C σ * P - recipPoly P",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 391,
-      "kind": "nat_truncating_sub",
-      "declaration": "LehmerMahler.prefilter_gcd_sound_independent",
-      "snippet": "let Q : Polynomial ℤ := C σ * P - recipPoly P",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
       "line": 319,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.quadrinomial_diff_factorization",
@@ -484,7 +463,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 584,
+      "line": 582,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB1Deg8_cert",
       "snippet": "|aeval ((-41 : ℝ) / 30) (cyclotomicTracePoly 1)| ^ 3 ∧",
@@ -499,7 +478,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 625,
+      "line": 623,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -514,7 +493,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 642,
+      "line": 640,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -529,7 +508,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 659,
+      "line": 657,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -544,7 +523,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 676,
+      "line": 674,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -574,7 +553,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 501,
+      "line": 499,
       "kind": "division_operator",
       "declaration": "LehmerMahler.theta_excision_duality",
       "snippet": "(∀ j : Fin J, κ ≤ (1 / (volume E).toReal) * ∫ θ in E, Real.log |aeval (2 * Real.cos θ) (Ψs j)|)",
@@ -589,7 +568,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 495,
+      "line": 493,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.theta_excision_duality",
       "api": ".natDegree",
@@ -609,7 +588,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 498,
+      "line": 496,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.theta_excision_duality",
       "snippet": "E ⊆ Set.Icc δ (π - δ) ∧",
@@ -690,7 +669,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 470,
+      "line": 468,
       "kind": "division_operator",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "snippet": "(|(c : ℝ)| + Real.sqrt ((c : ℝ) ^ 2 - 16)) / 2 ≤ mahlerMeasure (twoBlockPoly m a ε c)",
@@ -705,7 +684,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 470,
+      "line": 468,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "api": "Real.sqrt",
@@ -720,7 +699,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 470,
+      "line": 468,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "snippet": "(|(c : ℝ)| + Real.sqrt ((c : ℝ) ^ 2 - 16)) / 2 ≤ mahlerMeasure (twoBlockPoly m a ε c)",
@@ -731,7 +710,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 571,
+      "line": 569,
       "kind": "division_operator",
       "declaration": "LehmerMahler.universalD12Cert_sound_B8",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod",
@@ -779,994 +758,17 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 60,
-    "exact_lean_claims": 60,
+    "total_claims": 59,
+    "exact_lean_claims": 59,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 60,
+      "exact": 59,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
     },
     "errors": []
   },
-  "target": "LehmerMahler",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "LehmerMahler/Sanity.lean",
-  "source_files": 8,
-  "sources_sha256": "2ba7f05c4df3a97b5b04f935567e4945598d46da7ba1d993fb5c28282f152732",
-  "per_file_sha256": {
-    "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
-    "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
-    "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
-    "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
-    "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
-    "LehmerMahler/Sanity.lean": "43dcbbdb817036c7b931316afb78cb462249b793468775b73b9aa42ccd92c26e",
-    "LehmerMahler/SparsityAndPrefilter.lean": "e4e6b41ff12e8e72344e9f027559f428944afbba4c55e598a64635f70459cc90",
-    "LehmerMahler/Verify.lean": "9cbdc0dbb4bb300cd03538f39eb18c021b817f5dd5a259c425770465ab90fa2c"
-  },
-  "inputs_sha256": {
-    "LehmerMahler/Verify.lean": "9cbdc0dbb4bb300cd03538f39eb18c021b817f5dd5a259c425770465ab90fa2c",
-    "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
-    "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
-    "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
-    "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
-    "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
-    "LehmerMahler/SparsityAndPrefilter.lean": "e4e6b41ff12e8e72344e9f027559f428944afbba4c55e598a64635f70459cc90",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3"
-  },
-  "per_file_code_signatures": {
-    "LehmerMahler.lean": {
-      "code_sha256": "fdf16469933d68565336f7314ebd54cf6726564a24840d39c66146760ffdf0d1",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/Basic.lean": {
-      "code_sha256": "e01a10f32df8c013647a1b48610a0c8b27a2c094a37065d37d52454238e0392a",
-      "code_lines": 1630,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "mod_doc"
-        ],
-        [
-          564,
-          false,
-          "mod_doc"
-        ],
-        [
-          793,
-          false,
-          "decl_doc"
-        ],
-        [
-          886,
-          false,
-          "decl_doc"
-        ],
-        [
-          893,
-          false,
-          "decl_doc"
-        ],
-        [
-          964,
-          false,
-          "decl_doc"
-        ],
-        [
-          969,
-          false,
-          "mod_doc"
-        ],
-        [
-          969,
-          false,
-          "decl_doc"
-        ],
-        [
-          1112,
-          false,
-          "decl_doc"
-        ],
-        [
-          1145,
-          false,
-          "decl_doc"
-        ],
-        [
-          1185,
-          false,
-          "decl_doc"
-        ],
-        [
-          1226,
-          false,
-          "decl_doc"
-        ],
-        [
-          1451,
-          false,
-          "mod_doc"
-        ],
-        [
-          1451,
-          false,
-          "decl_doc"
-        ],
-        [
-          1565,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/Defs.lean": {
-      "code_sha256": "84da0d9b820808e23846d19fb8a7a3114158e22fb1d4fe9a42ba0a46918915f0",
-      "code_lines": 165,
-      "doc_slots": [
-        [
-          17,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/LPCollapseAndSOS.lean": {
-      "code_sha256": "f3e547a1b3ecd7137421f371d717e1951cca1936d43c3d1e6f3b88447f9d523f",
-      "code_lines": 3018,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          253,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          598,
-          false,
-          "decl_doc"
-        ],
-        [
-          675,
-          false,
-          "decl_doc"
-        ],
-        [
-          730,
-          false,
-          "mod_doc"
-        ],
-        [
-          746,
-          false,
-          "decl_doc"
-        ],
-        [
-          786,
-          false,
-          "decl_doc"
-        ],
-        [
-          946,
-          false,
-          "decl_doc"
-        ],
-        [
-          996,
-          false,
-          "decl_doc"
-        ],
-        [
-          1004,
-          false,
-          "decl_doc"
-        ],
-        [
-          1225,
-          false,
-          "decl_doc"
-        ],
-        [
-          1234,
-          false,
-          "decl_doc"
-        ],
-        [
-          1655,
-          false,
-          "decl_doc"
-        ],
-        [
-          1830,
-          false,
-          "decl_doc"
-        ],
-        [
-          1900,
-          false,
-          "mod_doc"
-        ],
-        [
-          1934,
-          false,
-          "decl_doc"
-        ],
-        [
-          2050,
-          false,
-          "decl_doc"
-        ],
-        [
-          2053,
-          false,
-          "decl_doc"
-        ],
-        [
-          2249,
-          false,
-          "decl_doc"
-        ],
-        [
-          2336,
-          false,
-          "decl_doc"
-        ],
-        [
-          2366,
-          false,
-          "decl_doc"
-        ],
-        [
-          2410,
-          false,
-          "decl_doc"
-        ],
-        [
-          2412,
-          false,
-          "decl_doc"
-        ],
-        [
-          2415,
-          false,
-          "decl_doc"
-        ],
-        [
-          2417,
-          false,
-          "decl_doc"
-        ],
-        [
-          2423,
-          false,
-          "decl_doc"
-        ],
-        [
-          2425,
-          false,
-          "decl_doc"
-        ],
-        [
-          2512,
-          false,
-          "decl_doc"
-        ],
-        [
-          2543,
-          false,
-          "decl_doc"
-        ],
-        [
-          2552,
-          false,
-          "decl_doc"
-        ],
-        [
-          2584,
-          false,
-          "mod_doc"
-        ],
-        [
-          2600,
-          false,
-          "decl_doc"
-        ],
-        [
-          2605,
-          false,
-          "decl_doc"
-        ],
-        [
-          2610,
-          false,
-          "decl_doc"
-        ],
-        [
-          2615,
-          false,
-          "decl_doc"
-        ],
-        [
-          2617,
-          false,
-          "decl_doc"
-        ],
-        [
-          2620,
-          false,
-          "decl_doc"
-        ],
-        [
-          2650,
-          false,
-          "decl_doc"
-        ],
-        [
-          2656,
-          false,
-          "decl_doc"
-        ],
-        [
-          2659,
-          false,
-          "decl_doc"
-        ],
-        [
-          2666,
-          false,
-          "decl_doc"
-        ],
-        [
-          2711,
-          false,
-          "decl_doc"
-        ],
-        [
-          2717,
-          false,
-          "decl_doc"
-        ],
-        [
-          2720,
-          false,
-          "decl_doc"
-        ],
-        [
-          2727,
-          false,
-          "decl_doc"
-        ],
-        [
-          2772,
-          false,
-          "decl_doc"
-        ],
-        [
-          2778,
-          false,
-          "decl_doc"
-        ],
-        [
-          2781,
-          false,
-          "decl_doc"
-        ],
-        [
-          2788,
-          false,
-          "decl_doc"
-        ],
-        [
-          2833,
-          false,
-          "decl_doc"
-        ],
-        [
-          2839,
-          false,
-          "decl_doc"
-        ],
-        [
-          2842,
-          false,
-          "decl_doc"
-        ],
-        [
-          2849,
-          false,
-          "decl_doc"
-        ],
-        [
-          2893,
-          false,
-          "mod_doc"
-        ],
-        [
-          2893,
-          false,
-          "decl_doc"
-        ],
-        [
-          2896,
-          false,
-          "decl_doc"
-        ],
-        [
-          2899,
-          false,
-          "decl_doc"
-        ],
-        [
-          2903,
-          false,
-          "decl_doc"
-        ],
-        [
-          2998,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/Mod8SalemAndTwoBlock.lean": {
-      "code_sha256": "820755e6504aa8df29af6515e5831cf27bab197f4e3b1d5449480a31575d9cc3",
-      "code_lines": 802,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "mod_doc"
-        ],
-        [
-          324,
-          false,
-          "decl_doc"
-        ],
-        [
-          381,
-          false,
-          "decl_doc"
-        ],
-        [
-          438,
-          false,
-          "mod_doc"
-        ],
-        [
-          438,
-          false,
-          "decl_doc"
-        ],
-        [
-          468,
-          false,
-          "decl_doc"
-        ],
-        [
-          498,
-          false,
-          "decl_doc"
-        ],
-        [
-          564,
-          false,
-          "decl_doc"
-        ],
-        [
-          772,
-          false,
-          "decl_doc"
-        ],
-        [
-          779,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/Sanity.lean": {
-      "code_sha256": "d982ed6057e494181d9345606383486762b704d50537ef57cbecb1b5ec9c5239",
-      "code_lines": 433,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          27,
-          false,
-          "mod_doc"
-        ],
-        [
-          228,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/SparsityAndPrefilter.lean": {
-      "code_sha256": "1ad168457b31db07e40aefc97b0a38f5ed1367a7411dde9cfb935f0be52b8d10",
-      "code_lines": 1425,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "mod_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          307,
-          false,
-          "decl_doc"
-        ],
-        [
-          379,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          476,
-          false,
-          "mod_doc"
-        ],
-        [
-          476,
-          false,
-          "decl_doc"
-        ],
-        [
-          501,
-          false,
-          "decl_doc"
-        ],
-        [
-          525,
-          false,
-          "decl_doc"
-        ],
-        [
-          558,
-          false,
-          "decl_doc"
-        ],
-        [
-          588,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "decl_doc"
-        ],
-        [
-          693,
-          false,
-          "decl_doc"
-        ],
-        [
-          728,
-          false,
-          "mod_doc"
-        ],
-        [
-          773,
-          false,
-          "decl_doc"
-        ],
-        [
-          852,
-          false,
-          "decl_doc"
-        ],
-        [
-          947,
-          false,
-          "decl_doc"
-        ],
-        [
-          1016,
-          false,
-          "decl_doc"
-        ],
-        [
-          1100,
-          false,
-          "decl_doc"
-        ],
-        [
-          1110,
-          false,
-          "decl_doc"
-        ],
-        [
-          1267,
-          false,
-          "mod_doc"
-        ],
-        [
-          1328,
-          false,
-          "decl_doc"
-        ],
-        [
-          1345,
-          false,
-          "decl_doc"
-        ],
-        [
-          1363,
-          false,
-          "decl_doc"
-        ],
-        [
-          1381,
-          false,
-          "decl_doc"
-        ],
-        [
-          1399,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LehmerMahler/Verify.lean": {
-      "code_sha256": "00903dca7f7c958776e68e0f31eda42868c53c706a7966c1dbb06939421f5ddf",
-      "code_lines": 490,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3",
-    "lakefile.toml": "31af00f6756d953d394ef93467b7ad320124c777cdc27819107fcf52bb607b5c"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "LehmerMahler.Sanity.log_mahlerMeasure_eq_circleAverage_nonvacuous",
-      "LehmerMahler.Sanity.mahlerMeasureC_expand_nonvacuous",
-      "LehmerMahler.Sanity.mahlerMeasure_expand_nonvacuous",
-      "LehmerMahler.Sanity.recipPoly_eq_constCoeff_mul_of_mahler_eq_one_nonvacuous",
-      "LehmerMahler.Sanity.mahlerMeasure_monomial_barrier_nonvacuous",
-      "LehmerMahler.Sanity.mahlerMeasure_binomial_barrier_nonvacuous",
-      "LehmerMahler.Sanity.trinomial_unit_dichotomy_nonvacuous",
-      "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_nonvacuous",
-      "LehmerMahler.Sanity.quadrinomial_diff_factorization_nonvacuous",
-      "LehmerMahler.Sanity.quadrinomial_diff_eq_zero_iff_nonvacuous",
-      "LehmerMahler.Sanity.quadrinomial_height1_selfRecip_factor_nonvacuous",
-      "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_nonvacuous",
-      "LehmerMahler.Sanity.quadrinomial_height1_barrier_nonvacuous",
-      "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous",
-      "LehmerMahler.Sanity.height1_pentanomial_selfRecip_canonical_nonvacuous",
-      "LehmerMahler.Sanity.prefilter_eval_four_lower_bound_nonvacuous",
-      "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
-      "LehmerMahler.Sanity.prefilter_gcd_sound_independent_nonvacuous",
-      "LehmerMahler.Sanity.trace_eval_two_sub_neg_two_mod_four_nonvacuous",
-      "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
-      "LehmerMahler.Sanity.salem_even_gross_mcmullen_nonvacuous",
-      "LehmerMahler.Sanity.salem_even_mod8_second_branch_nonvacuous",
-      "LehmerMahler.Sanity.salemPoly_mod8_dichotomy_nonvacuous",
-      "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_lower_bound_nonvacuous",
-      "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_ge_two_nonvacuous",
-      "LehmerMahler.Sanity.arcsine_jensen_eq_log_mahlerMeasure_nonvacuous",
-      "LehmerMahler.Sanity.arcsine_jensen_nonneg_nonvacuous",
-      "LehmerMahler.Sanity.theta_excision_duality_nonvacuous",
-      "LehmerMahler.Sanity.finite_resultant_cone_pos_sup_nonvacuous",
-      "LehmerMahler.Sanity.finite_resultant_cone_impossibility_nonvacuous",
-      "LehmerMahler.Sanity.cyclotomicTracePoly_lehmer_resultant_ge_one_nonvacuous",
-      "LehmerMahler.Sanity.universal_d12_continuous_lp_collapse_all_B_nonvacuous",
-      "LehmerMahler.Sanity.universal_d12_lp_bound_all_B_nonvacuous",
-      "LehmerMahler.Sanity.mem_cyclotomicOrdersB8_iff_nonvacuous",
-      "LehmerMahler.Sanity.universalD12Cert_sound_B8_nonvacuous",
-      "LehmerMahler.Sanity.universalD12Cert_lp_collapse_B8_nonvacuous",
-      "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous",
-      "LehmerMahler.Sanity.deg8_salem_mahlerMeasure_gt_six_fifths_nonvacuous",
-      "LehmerMahler.Sanity.deg8_barrier_crossing_nonvacuous",
-      "LehmerMahler.Sanity.singleCopyB2Deg16_lp_collapse_nonvacuous",
-      "LehmerMahler.Sanity.singleCopyB4Deg20_lp_collapse_nonvacuous",
-      "LehmerMahler.Sanity.singleCopyB6Deg26_lp_collapse_nonvacuous",
-      "LehmerMahler.Sanity.singleCopyB8Deg50_lp_collapse_nonvacuous",
-      "LehmerMahler.Sanity.recipPoly_aff",
-      "LehmerMahler.Sanity.recipPoly_neg_test",
-      "LehmerMahler.Sanity.isSelfRecip_aff",
-      "LehmerMahler.Sanity.isSelfRecip_neg",
-      "LehmerMahler.Sanity.isSignedSelfRecip_aff",
-      "LehmerMahler.Sanity.isSignedSelfRecip_neg",
-      "LehmerMahler.Sanity.recipFromTrace_aff",
-      "LehmerMahler.Sanity.recipFromTrace_neg",
-      "LehmerMahler.Sanity.tracePolyAux_aff",
-      "LehmerMahler.Sanity.tracePolyAux_neg",
-      "LehmerMahler.Sanity.tracePoly_aff",
-      "LehmerMahler.Sanity.tracePoly_neg",
-      "LehmerMahler.Sanity.mahlerMeasureC_aff",
-      "LehmerMahler.Sanity.mahlerMeasureC_neg",
-      "LehmerMahler.Sanity.mahlerMeasure_aff",
-      "LehmerMahler.Sanity.mahlerMeasure_neg_test",
-      "LehmerMahler.Sanity.plasticPoly_aff",
-      "LehmerMahler.Sanity.plasticPoly_neg",
-      "LehmerMahler.Sanity.theta0_aff",
-      "LehmerMahler.Sanity.theta0_neg",
-      "LehmerMahler.Sanity.lehmerPoly_aff",
-      "LehmerMahler.Sanity.lehmerPoly_neg",
-      "LehmerMahler.Sanity.lehmerTracePoly_aff",
-      "LehmerMahler.Sanity.lehmerTracePoly_neg",
-      "LehmerMahler.Sanity.omega0_aff",
-      "LehmerMahler.Sanity.omega0_neg",
-      "LehmerMahler.Sanity.gammaSub_aff",
-      "LehmerMahler.Sanity.gammaSub_neg",
-      "LehmerMahler.Sanity.gammaSup_aff",
-      "LehmerMahler.Sanity.gammaSup_neg",
-      "LehmerMahler.Sanity.pentaDeg12A_aff",
-      "LehmerMahler.Sanity.pentaDeg12A_neg",
-      "LehmerMahler.Sanity.pentaDeg12B_aff",
-      "LehmerMahler.Sanity.pentaDeg12B_neg",
-      "LehmerMahler.Sanity.pentaDeg14Neg_aff",
-      "LehmerMahler.Sanity.pentaDeg14Neg_neg",
-      "LehmerMahler.Sanity.pentaNewmanDeg14_aff",
-      "LehmerMahler.Sanity.pentaNewmanDeg14_neg",
-      "LehmerMahler.Sanity.isNormalizedSalemTrace_aff",
-      "LehmerMahler.Sanity.isNormalizedSalemTrace_neg",
-      "LehmerMahler.Sanity.isNormalizedSalemPoly_aff",
-      "LehmerMahler.Sanity.isNormalizedSalemPoly_neg",
-      "LehmerMahler.Sanity.salemDeg8Branch1Poly_aff",
-      "LehmerMahler.Sanity.salemDeg8Branch1Poly_neg",
-      "LehmerMahler.Sanity.salemDeg8Branch1Trace_aff",
-      "LehmerMahler.Sanity.salemDeg8Branch1Trace_neg",
-      "LehmerMahler.Sanity.salemDeg8Branch2Poly_aff",
-      "LehmerMahler.Sanity.salemDeg8Branch2Poly_neg",
-      "LehmerMahler.Sanity.salemDeg8Branch2Trace_aff",
-      "LehmerMahler.Sanity.salemDeg8Branch2Trace_neg",
-      "LehmerMahler.Sanity.twoBlockPoly_aff",
-      "LehmerMahler.Sanity.twoBlockPoly_neg",
-      "LehmerMahler.Sanity.cyclotomicTracePoly_aff",
-      "LehmerMahler.Sanity.cyclotomicTracePoly_neg",
-      "LehmerMahler.Sanity.cyclotomicOrdersB8_aff",
-      "LehmerMahler.Sanity.cyclotomicOrdersB8_neg",
-      "LehmerMahler.Sanity.universalD12CertNodes_aff",
-      "LehmerMahler.Sanity.universalD12CertNodes_neg",
-      "LehmerMahler.Sanity.cyclotomicOrdersB2_aff",
-      "LehmerMahler.Sanity.cyclotomicOrdersB2_neg",
-      "LehmerMahler.Sanity.cyclotomicOrdersB4_aff",
-      "LehmerMahler.Sanity.cyclotomicOrdersB4_neg",
-      "LehmerMahler.Sanity.cyclotomicOrdersB6_aff",
-      "LehmerMahler.Sanity.cyclotomicOrdersB6_neg",
-      "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_aff",
-      "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_neg",
-      "LehmerMahler.Sanity.singleCopyB4Deg20CertNodes_aff",
-      "LehmerMahler.Sanity.singleCopyB4Deg20CertNodes_neg",
-      "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_aff",
-      "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_neg",
-      "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_aff",
-      "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_neg"
-    ],
-    "nonvacuous_witnesses": 43,
-    "positive_tests": 36,
-    "negative_tests": 36,
-    "errors": []
-  },
-  "declarations_verified": 244,
-  "axioms_stdout_sha256": "cf014ed6aa5737b5cdb310296cc7158bee22c916b8e2b863f663f7839afdc959",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1919,8 +921,7 @@
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": "∀ {a b c d : Nat},   instLTNat.lt 0 a →     instLTNat.lt a b →       instLTNat.lt b c →         instLTNat.lt c d →           ∀ {c₁ c₂ c₃ σ : Int},             Eq (instHMul.hMul c₁ c₁) 1 →               Eq (instHMul.hMul c₂ c₂) 1 →                 Eq (instHMul.hMul c₃ c₃) 1 →                   Eq (instHMul.hMul σ σ) 1 →                     Eq                         (LehmerMahler.recipPoly                           (instHAdd.hAdd                             (instHAdd.hAdd                               (instHAdd.hAdd                                 (instHAdd.hAdd (instHPow.hPow Polynomial.X d)                                   (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₃)                                     (instHPow.hPow Polynomial.X c)))                                 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₂)                                   (instHPow.hPow Polynomial.X b)))                               (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₁) (instHPow.hPow Polynomial.X a)))                             (RingHom.instFunLike.coe Polynomial.C σ)))                         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ)                           (instHAdd.hAdd                             (instHAdd.hAdd                               (instHAdd.hAdd                                 (instHAdd.hAdd (instHPow.hPow Polynomial.X d)                                   (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₃)                                     (instHPow.hPow Polynomial.X c)))                                 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₂)                                   (instHPow.hPow Polynomial.X b)))                               (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₁) (instHPow.hPow Polynomial.X a)))                             (RingHom.instFunLike.coe Polynomial.C σ))) →                       And (Eq d (instHMul.hMul 2 b))                         (And (Eq σ 1)                           (And (Eq c (instHSub.hSub (instHMul.hMul 2 b) a))                             (And (Eq c₃ c₁)                               (Eq                                 (instHAdd.hAdd                                   (instHAdd.hAdd                                     (instHAdd.hAdd                                       (instHAdd.hAdd (instHPow.hPow Polynomial.X d)                                         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₃)                                           (instHPow.hPow Polynomial.X c)))                                       (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₂)                                         (instHPow.hPow Polynomial.X b)))                                     (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₁)                                       (instHPow.hPow Polynomial.X a)))                                   (RingHom.instFunLike.coe Polynomial.C σ))                                 (instHAdd.hAdd                                   (instHMul.hMul                                     (instHAdd.hAdd (instHPow.hPow Polynomial.X (instHSub.hSub (instHMul.hMul 2 b) a))                                       (RingHom.instFunLike.coe Polynomial.C c₁))                                     (instHAdd.hAdd (instHPow.hPow Polynomial.X a)                                       (RingHom.instFunLike.coe Polynomial.C c₁)))                                   (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₂)                                     (instHPow.hPow Polynomial.X b)))))))",
       "LehmerMahler.trace_root_bound_of_mahler_lt_plastic": "∀ {R : Polynomial Int} {r : Nat},   LehmerMahler.IsSelfRecip R →     R.Monic →       Eq R.natDegree (instHMul.hMul 2 r) →         Real.instLT.lt (LehmerMahler.mahlerMeasure R) (1324718 / 1000000) →           ∀ {γ : Complex},             Eq (AlgHom.funLike.coe (Polynomial.aeval γ) (LehmerMahler.tracePoly R)) 0 →               Real.instLT.lt (Complex.instNorm.norm γ) (52 / 25)",
       "LehmerMahler.prefilter_eval_four_lower_bound": "∀ {R : Polynomial Int} {r : Nat},   LehmerMahler.IsSelfRecip R →     R.Monic →       Eq R.natDegree (instHMul.hMul 2 r) →         instLENat.le 2 r →           Real.instLT.lt (LehmerMahler.mahlerMeasure R) (1324718 / 1000000) →             And (Real.instLT.lt (47089 / 625) (abs (Polynomial.eval 4 R).cast))               (instLTNat.lt 75 (Polynomial.eval 4 R).natAbs)",
-      "LehmerMahler.prefilter_gcd_sound": "LehmerMahler.SmythHypothesis →   ∀ {P : Polynomial Int},     P.Monic →       ∀ {σ : Int},         Or (Eq σ 1) (Eq σ (-1)) →           Eq (Finsupp.instFunLike.coe P.coeff 0) σ →             Real.instLT.lt (LehmerMahler.mahlerMeasure P) LehmerMahler.theta0 →               have Q :=                 instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) P) (LehmerMahler.recipPoly P);               Or (Eq (Polynomial.eval 4 Q) 0)                 (instLTNat.lt 75 ((Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs))",
-      "LehmerMahler.prefilter_gcd_sound_independent": "LehmerMahler.SmythHypothesis →   ∀ {P : Polynomial Int},     P.Monic →       ∀ {σ : Int},         Or (Eq σ 1) (Eq σ (-1)) →           Eq (Finsupp.instFunLike.coe P.coeff 0) σ →             Real.instLT.lt 1 (LehmerMahler.mahlerMeasure P) →               Real.instLT.lt (LehmerMahler.mahlerMeasure P) LehmerMahler.theta0 →                 have Q :=                   instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) P) (LehmerMahler.recipPoly P);                 Or (Eq (Polynomial.eval 4 Q) 0)                   (instLTNat.lt 75 ((Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs))",
+      "LehmerMahler.prefilter_gcd_sound": "LehmerMahler.SmythHypothesis →   ∀ {P : Polynomial Int},     P.Monic →       ∀ {σ : Int},         Or (Eq σ 1) (Eq σ (-1)) →           Eq (Finsupp.instFunLike.coe P.coeff 0) σ →             Real.instLT.lt (LehmerMahler.mahlerMeasure P) LehmerMahler.theta0 →               have Q :=                 instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) P) (LehmerMahler.recipPoly P);               Eq Q 0",
       "LehmerMahler.pentaDeg12A": "Polynomial Int",
       "LehmerMahler.pentaDeg12B": "Polynomial Int",
       "LehmerMahler.pentaDeg14Neg": "Polynomial Int",
@@ -2017,7 +1018,7 @@
     },
     "trusted_definition_surface": [],
     "custom_definition_count": 0,
-    "spec_comparator_checked": 104,
+    "spec_comparator_checked": 98,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -2050,8 +1051,7 @@
       "LehmerMahler.self_inversive_below_theta0": "LehmerMahler.SmythHypothesis → ∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → P.coeff 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P",
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": "∀ {a b c d : ℕ}, 0 < a → a < b → b < c → c < d → ∀ {c₁ c₂ c₃ σ : ℤ}, c₁ * c₁ = 1 → c₂ * c₂ = 1 → c₃ * c₃ = 1 → σ * σ = 1 → LehmerMahler.recipPoly (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ) = Polynomial.C σ * (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ) → d = 2 * b ∧ σ = 1 ∧ c = 2 * b - a ∧ c₃ = c₁ ∧ Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ = (Polynomial.X ^ (2 * b - a) + Polynomial.C c₁) * (Polynomial.X ^ a + Polynomial.C c₁) + Polynomial.C c₂ * Polynomial.X ^ b",
       "LehmerMahler.prefilter_eval_four_lower_bound": "∀ {R : Polynomial ℤ} {r : ℕ}, LehmerMahler.IsSelfRecip R → R.Monic → R.natDegree = 2 * r → 2 ≤ r → LehmerMahler.mahlerMeasure R < 1324718 / 1000000 → 47089 / 625 < |↑(Polynomial.eval 4 R)| ∧ 75 < (Polynomial.eval 4 R).natAbs",
-      "LehmerMahler.prefilter_gcd_sound": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs",
-      "LehmerMahler.prefilter_gcd_sound_independent": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            1 < LehmerMahler.mahlerMeasure P →\n              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n                have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs",
+      "LehmerMahler.prefilter_gcd_sound": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n              Q = 0",
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": "(LehmerMahler.pentaDeg12A = Polynomial.cyclotomic 6 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12A = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12A.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12A.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg12A.coeff k = -1 ∨ LehmerMahler.pentaDeg12A.coeff k = 0 ∨ LehmerMahler.pentaDeg12A.coeff k = 1) ∧ (LehmerMahler.pentaDeg12B = Polynomial.cyclotomic 3 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12B = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12B.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12B.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg12B.coeff k = -1 ∨ LehmerMahler.pentaDeg12B.coeff k = 0 ∨ LehmerMahler.pentaDeg12B.coeff k = 1) ∧ (LehmerMahler.pentaDeg14Neg = Polynomial.cyclotomic 10 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg14Neg = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg14Neg.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaDeg14Neg.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg14Neg.coeff k = -1 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 0 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 1) ∧ LehmerMahler.pentaNewmanDeg14 = Polynomial.cyclotomic 5 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaNewmanDeg14 = LehmerMahler.omega0 ∧ LehmerMahler.pentaNewmanDeg14.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaNewmanDeg14.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaNewmanDeg14.coeff k = 0 ∨ LehmerMahler.pentaNewmanDeg14.coeff k = 1",
       "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": "∀ (Q : Polynomial ℤ), 4 ∣ Polynomial.eval 2 Q - Polynomial.eval (-2) Q",
       "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": "∀ (Q : Polynomial ℤ), 8 ∣ Polynomial.eval 2 Q + Polynomial.eval (-2) Q - 2 * Polynomial.eval 0 Q",
@@ -2112,8 +1112,7 @@
       "LehmerMahler.self_inversive_below_theta0": "3fcbf6ed50f8beb07a423b27917815e984c17f6a65f291038a9e977ac26499ee",
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": "28b8fb0167ced31b2f3c35a4f399afcf63d6d57b1649f8a96be47d5a87a8d076",
       "LehmerMahler.prefilter_eval_four_lower_bound": "3009ba39c71c3f03865c1c8db19051c9d70caf06ae925da8862a4c1554933099",
-      "LehmerMahler.prefilter_gcd_sound": "1d73a1d32728246ada5040c469c2633ac68720ca3483a89f7c221e0be98f00a2",
-      "LehmerMahler.prefilter_gcd_sound_independent": "84e7c322165099909054b697a206912c24446b77893cf3eaee448c685483ea1a",
+      "LehmerMahler.prefilter_gcd_sound": "08feac825015b9dfacf0ef7cee7071c32e960dbfc6ff6a769cd1c3380aa43882",
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": "4325c94da9c603f6702933f1079bc0aa062eb61b81087a5347b5bce92774be86",
       "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": "869b4d5854a8fbcb6da2839c6f4e60659a94310e2deae3355c992b22fc7a5ed4",
       "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": "f20b692a25f38fae189b63be35bf710d70c16010e44ef6700dcd4b4bb9a2840a",
@@ -2175,7 +1174,6 @@
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": 17,
       "LehmerMahler.prefilter_eval_four_lower_bound": 7,
       "LehmerMahler.prefilter_gcd_sound": 6,
-      "LehmerMahler.prefilter_gcd_sound_independent": 7,
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": 0,
       "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": 1,
       "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": 1,
@@ -2237,7 +1235,6 @@
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": "∃ (a : ℕ) (b : ℕ) (c : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < c) (_ : c < d) (c₁ : ℤ) (c₂ : ℤ) (c₃ : ℤ) (σ : ℤ) (_ : c₁ * c₁ = 1) (_ : c₂ * c₂ = 1) (_ : c₃ * c₃ = 1) (_ : σ * σ = 1) (_ : LehmerMahler.recipPoly (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ) = Polynomial.C σ * (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ)), True",
       "LehmerMahler.prefilter_eval_four_lower_bound": "∃ (R : Polynomial ℤ) (r : ℕ) (_ : LehmerMahler.IsSelfRecip R) (_ : R.Monic) (_ : R.natDegree = 2 * r) (_ : 2 ≤ r) (_ : LehmerMahler.mahlerMeasure R < 1324718 / 1000000), True",
       "LehmerMahler.prefilter_gcd_sound": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
-      "LehmerMahler.prefilter_gcd_sound_independent": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : 1 < LehmerMahler.mahlerMeasure P) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": "True",
       "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": "∃ (Q : Polynomial ℤ), True",
       "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": "∃ (Q : Polynomial ℤ), True",
@@ -2336,9 +1333,6 @@
       "LehmerMahler.prefilter_gcd_sound": [
         "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
         "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous"
-      ],
-      "LehmerMahler.prefilter_gcd_sound_independent": [
-        "LehmerMahler.Sanity.prefilter_gcd_sound_independent_nonvacuous"
       ],
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": [],
       "LehmerMahler.quadrinomial_diff_eq_zero_iff": [
@@ -2439,6 +1433,45 @@
       ]
     },
     "surface": [
+      "LehmerMahler.mahlerMeasure",
+      "LehmerMahler.mahlerMeasureC",
+      "LehmerMahler.recipPoly",
+      "LehmerMahler.theta0",
+      "LehmerMahler.plasticPoly",
+      "LehmerMahler.lehmerTracePoly",
+      "LehmerMahler.gammaSub",
+      "LehmerMahler.omega0",
+      "LehmerMahler.lehmerPoly",
+      "LehmerMahler.gammaSup",
+      "LehmerMahler.SmythHypothesis",
+      "LehmerMahler.IsSignedSelfRecip",
+      "LehmerMahler.IsSelfRecip",
+      "LehmerMahler.pentaNewmanDeg14",
+      "LehmerMahler.pentaDeg14Neg",
+      "LehmerMahler.pentaDeg12B",
+      "LehmerMahler.pentaDeg12A",
+      "LehmerMahler.IsNormalizedSalemTrace",
+      "LehmerMahler.IsNormalizedSalemPoly",
+      "LehmerMahler.tracePoly",
+      "LehmerMahler.tracePolyAux",
+      "LehmerMahler.salemDeg8Branch1Trace",
+      "LehmerMahler.salemDeg8Branch1Poly",
+      "LehmerMahler.salemDeg8Branch2Trace",
+      "LehmerMahler.salemDeg8Branch2Poly",
+      "LehmerMahler.twoBlockPoly",
+      "LehmerMahler.recipFromTrace",
+      "LehmerMahler.cyclotomicTracePoly",
+      "LehmerMahler.cyclotomicOrdersB8",
+      "LehmerMahler.universalD12CertNodes",
+      "LehmerMahler.singleCopyB2Deg16CertNodes",
+      "LehmerMahler.cyclotomicOrdersB2",
+      "LehmerMahler.singleCopyB4Deg20CertNodes",
+      "LehmerMahler.cyclotomicOrdersB4",
+      "LehmerMahler.singleCopyB6Deg26CertNodes",
+      "LehmerMahler.cyclotomicOrdersB6",
+      "LehmerMahler.singleCopyB8Deg50CertNodes"
+    ],
+    "domain_model_surface": [
       "LehmerMahler.mahlerMeasure",
       "LehmerMahler.mahlerMeasureC",
       "LehmerMahler.recipPoly",
@@ -3021,20 +2054,6 @@
         "statement": "Polynomial.eval 0 LehmerMahler.salemDeg8Branch2Trace = 4"
       },
       {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LehmerMahler.lehmerPoly"
-        ],
-        "name": "LehmerMahler.lehmerPoly.eq_1",
-        "statement": "LehmerMahler.lehmerPoly = Polynomial.X ^ 10 + Polynomial.X ^ 9 - Polynomial.X ^ 7 - Polynomial.X ^ 6 - Polynomial.X ^ 5 - Polynomial.X ^ 4 - Polynomial.X ^ 3 + Polynomial.X + 1"
-      },
-      {
         "axioms": [],
         "bad_axioms": [],
         "class": "affirmative",
@@ -3247,21 +2266,6 @@
         ],
         "name": "LehmerMahler.Sanity.salemDeg8Branch1Trace_neg",
         "statement": "Polynomial.eval 2 LehmerMahler.salemDeg8Branch1Trace ≠ 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LehmerMahler.mahlerMeasure",
-          "LehmerMahler.theta0"
-        ],
-        "name": "LehmerMahler.Sanity.prefilter_gcd_sound_independent_nonvacuous",
-        "statement": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : 1 < LehmerMahler.mahlerMeasure P) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
       },
       {
         "axioms": [
@@ -4510,14 +3514,89 @@
         "statement": "∃ (m : ℕ) (a : ℕ) (_ : 1 ≤ a) (_ : a < m) (ε : ℤ) (c : ℤ) (_ : ε = 1 ∨ ε = -1) (_ : 4 ≤ |c|), True"
       }
     ],
+    "definition_tests": {
+      "affirmative": [
+        "LehmerMahler.Sanity.cyclotomicOrdersB2_aff",
+        "LehmerMahler.Sanity.cyclotomicOrdersB4_aff",
+        "LehmerMahler.Sanity.cyclotomicOrdersB6_aff",
+        "LehmerMahler.Sanity.cyclotomicOrdersB8_aff",
+        "LehmerMahler.Sanity.cyclotomicTracePoly_aff",
+        "LehmerMahler.Sanity.gammaSub_aff",
+        "LehmerMahler.Sanity.gammaSup_aff",
+        "LehmerMahler.Sanity.isNormalizedSalemPoly_aff",
+        "LehmerMahler.Sanity.isNormalizedSalemTrace_aff",
+        "LehmerMahler.Sanity.isSelfRecip_aff",
+        "LehmerMahler.Sanity.isSignedSelfRecip_aff",
+        "LehmerMahler.Sanity.lehmerPoly_aff",
+        "LehmerMahler.Sanity.lehmerTracePoly_aff",
+        "LehmerMahler.Sanity.mahlerMeasureC_aff",
+        "LehmerMahler.Sanity.mahlerMeasure_aff",
+        "LehmerMahler.Sanity.omega0_aff",
+        "LehmerMahler.Sanity.pentaDeg12A_aff",
+        "LehmerMahler.Sanity.pentaDeg12B_aff",
+        "LehmerMahler.Sanity.pentaDeg14Neg_aff",
+        "LehmerMahler.Sanity.pentaNewmanDeg14_aff",
+        "LehmerMahler.Sanity.plasticPoly_aff",
+        "LehmerMahler.Sanity.recipFromTrace_aff",
+        "LehmerMahler.Sanity.recipPoly_aff",
+        "LehmerMahler.Sanity.salemDeg8Branch1Poly_aff",
+        "LehmerMahler.Sanity.salemDeg8Branch1Trace_aff",
+        "LehmerMahler.Sanity.salemDeg8Branch2Poly_aff",
+        "LehmerMahler.Sanity.salemDeg8Branch2Trace_aff",
+        "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_aff",
+        "LehmerMahler.Sanity.singleCopyB4Deg20CertNodes_aff",
+        "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_aff",
+        "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_aff",
+        "LehmerMahler.Sanity.theta0_aff",
+        "LehmerMahler.Sanity.tracePolyAux_aff",
+        "LehmerMahler.Sanity.tracePoly_aff",
+        "LehmerMahler.Sanity.twoBlockPoly_aff",
+        "LehmerMahler.Sanity.universalD12CertNodes_aff"
+      ],
+      "negative": [
+        "LehmerMahler.Sanity.cyclotomicOrdersB2_neg",
+        "LehmerMahler.Sanity.cyclotomicOrdersB4_neg",
+        "LehmerMahler.Sanity.cyclotomicOrdersB6_neg",
+        "LehmerMahler.Sanity.cyclotomicOrdersB8_neg",
+        "LehmerMahler.Sanity.cyclotomicTracePoly_neg",
+        "LehmerMahler.Sanity.gammaSub_neg",
+        "LehmerMahler.Sanity.gammaSup_neg",
+        "LehmerMahler.Sanity.isNormalizedSalemPoly_neg",
+        "LehmerMahler.Sanity.isNormalizedSalemTrace_neg",
+        "LehmerMahler.Sanity.isSelfRecip_neg",
+        "LehmerMahler.Sanity.isSignedSelfRecip_neg",
+        "LehmerMahler.Sanity.lehmerPoly_neg",
+        "LehmerMahler.Sanity.lehmerTracePoly_neg",
+        "LehmerMahler.Sanity.mahlerMeasureC_neg",
+        "LehmerMahler.Sanity.mahlerMeasure_neg_test",
+        "LehmerMahler.Sanity.omega0_neg",
+        "LehmerMahler.Sanity.pentaDeg12A_neg",
+        "LehmerMahler.Sanity.pentaDeg12B_neg",
+        "LehmerMahler.Sanity.pentaDeg14Neg_neg",
+        "LehmerMahler.Sanity.pentaNewmanDeg14_neg",
+        "LehmerMahler.Sanity.plasticPoly_neg",
+        "LehmerMahler.Sanity.recipFromTrace_neg",
+        "LehmerMahler.Sanity.recipPoly_neg_test",
+        "LehmerMahler.Sanity.salemDeg8Branch1Poly_neg",
+        "LehmerMahler.Sanity.salemDeg8Branch1Trace_neg",
+        "LehmerMahler.Sanity.salemDeg8Branch2Poly_neg",
+        "LehmerMahler.Sanity.salemDeg8Branch2Trace_neg",
+        "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_neg",
+        "LehmerMahler.Sanity.singleCopyB4Deg20CertNodes_neg",
+        "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_neg",
+        "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_neg",
+        "LehmerMahler.Sanity.theta0_neg",
+        "LehmerMahler.Sanity.tracePolyAux_neg",
+        "LehmerMahler.Sanity.tracePoly_neg",
+        "LehmerMahler.Sanity.twoBlockPoly_neg",
+        "LehmerMahler.Sanity.universalD12CertNodes_neg"
+      ]
+    },
     "cited_hypotheses": [
       "LehmerMahler.SmythHypothesis"
     ],
     "cited_binders": {
       "LehmerMahler.prefilter_gcd_sound": [
-        "hS"
-      ],
-      "LehmerMahler.prefilter_gcd_sound_independent": [
         "hS"
       ],
       "LehmerMahler.quadrinomial_equal_inner_barrier": [
@@ -4533,6 +3612,975 @@
         "hS"
       ]
     }
+  },
+  "target": "LehmerMahler",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "LehmerMahler/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "dad069560e2d0d2eedea64339a2df3e0108880937cef91a36da66259eb6cc16e",
+  "per_file_sha256": {
+    "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
+    "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
+    "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
+    "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
+    "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
+    "LehmerMahler/Sanity.lean": "35c92005ca703d825e3c55355a32300330ae40d92df13f8c05e383fed136e272",
+    "LehmerMahler/SparsityAndPrefilter.lean": "14bce20f3c73d3155f53f8ecc9c976461607b878b0153e60304cf9bf0e7bc9c5",
+    "LehmerMahler/Verify.lean": "3c3feb067e4c19c765933b181636e4d5974a85a3c67883552a79fb4f791e14ba"
+  },
+  "inputs_sha256": {
+    "LehmerMahler/Verify.lean": "3c3feb067e4c19c765933b181636e4d5974a85a3c67883552a79fb4f791e14ba",
+    "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
+    "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
+    "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
+    "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
+    "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
+    "LehmerMahler/SparsityAndPrefilter.lean": "14bce20f3c73d3155f53f8ecc9c976461607b878b0153e60304cf9bf0e7bc9c5",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3"
+  },
+  "per_file_code_signatures": {
+    "LehmerMahler.lean": {
+      "code_sha256": "fdf16469933d68565336f7314ebd54cf6726564a24840d39c66146760ffdf0d1",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/Basic.lean": {
+      "code_sha256": "e01a10f32df8c013647a1b48610a0c8b27a2c094a37065d37d52454238e0392a",
+      "code_lines": 1630,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "mod_doc"
+        ],
+        [
+          564,
+          false,
+          "mod_doc"
+        ],
+        [
+          793,
+          false,
+          "decl_doc"
+        ],
+        [
+          886,
+          false,
+          "decl_doc"
+        ],
+        [
+          893,
+          false,
+          "decl_doc"
+        ],
+        [
+          964,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "mod_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          1112,
+          false,
+          "decl_doc"
+        ],
+        [
+          1145,
+          false,
+          "decl_doc"
+        ],
+        [
+          1185,
+          false,
+          "decl_doc"
+        ],
+        [
+          1226,
+          false,
+          "decl_doc"
+        ],
+        [
+          1451,
+          false,
+          "mod_doc"
+        ],
+        [
+          1451,
+          false,
+          "decl_doc"
+        ],
+        [
+          1565,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/Defs.lean": {
+      "code_sha256": "84da0d9b820808e23846d19fb8a7a3114158e22fb1d4fe9a42ba0a46918915f0",
+      "code_lines": 165,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/LPCollapseAndSOS.lean": {
+      "code_sha256": "f3e547a1b3ecd7137421f371d717e1951cca1936d43c3d1e6f3b88447f9d523f",
+      "code_lines": 3018,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          675,
+          false,
+          "decl_doc"
+        ],
+        [
+          730,
+          false,
+          "mod_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          786,
+          false,
+          "decl_doc"
+        ],
+        [
+          946,
+          false,
+          "decl_doc"
+        ],
+        [
+          996,
+          false,
+          "decl_doc"
+        ],
+        [
+          1004,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1234,
+          false,
+          "decl_doc"
+        ],
+        [
+          1655,
+          false,
+          "decl_doc"
+        ],
+        [
+          1830,
+          false,
+          "decl_doc"
+        ],
+        [
+          1900,
+          false,
+          "mod_doc"
+        ],
+        [
+          1934,
+          false,
+          "decl_doc"
+        ],
+        [
+          2050,
+          false,
+          "decl_doc"
+        ],
+        [
+          2053,
+          false,
+          "decl_doc"
+        ],
+        [
+          2249,
+          false,
+          "decl_doc"
+        ],
+        [
+          2336,
+          false,
+          "decl_doc"
+        ],
+        [
+          2366,
+          false,
+          "decl_doc"
+        ],
+        [
+          2410,
+          false,
+          "decl_doc"
+        ],
+        [
+          2412,
+          false,
+          "decl_doc"
+        ],
+        [
+          2415,
+          false,
+          "decl_doc"
+        ],
+        [
+          2417,
+          false,
+          "decl_doc"
+        ],
+        [
+          2423,
+          false,
+          "decl_doc"
+        ],
+        [
+          2425,
+          false,
+          "decl_doc"
+        ],
+        [
+          2512,
+          false,
+          "decl_doc"
+        ],
+        [
+          2543,
+          false,
+          "decl_doc"
+        ],
+        [
+          2552,
+          false,
+          "decl_doc"
+        ],
+        [
+          2584,
+          false,
+          "mod_doc"
+        ],
+        [
+          2600,
+          false,
+          "decl_doc"
+        ],
+        [
+          2605,
+          false,
+          "decl_doc"
+        ],
+        [
+          2610,
+          false,
+          "decl_doc"
+        ],
+        [
+          2615,
+          false,
+          "decl_doc"
+        ],
+        [
+          2617,
+          false,
+          "decl_doc"
+        ],
+        [
+          2620,
+          false,
+          "decl_doc"
+        ],
+        [
+          2650,
+          false,
+          "decl_doc"
+        ],
+        [
+          2656,
+          false,
+          "decl_doc"
+        ],
+        [
+          2659,
+          false,
+          "decl_doc"
+        ],
+        [
+          2666,
+          false,
+          "decl_doc"
+        ],
+        [
+          2711,
+          false,
+          "decl_doc"
+        ],
+        [
+          2717,
+          false,
+          "decl_doc"
+        ],
+        [
+          2720,
+          false,
+          "decl_doc"
+        ],
+        [
+          2727,
+          false,
+          "decl_doc"
+        ],
+        [
+          2772,
+          false,
+          "decl_doc"
+        ],
+        [
+          2778,
+          false,
+          "decl_doc"
+        ],
+        [
+          2781,
+          false,
+          "decl_doc"
+        ],
+        [
+          2788,
+          false,
+          "decl_doc"
+        ],
+        [
+          2833,
+          false,
+          "decl_doc"
+        ],
+        [
+          2839,
+          false,
+          "decl_doc"
+        ],
+        [
+          2842,
+          false,
+          "decl_doc"
+        ],
+        [
+          2849,
+          false,
+          "decl_doc"
+        ],
+        [
+          2893,
+          false,
+          "mod_doc"
+        ],
+        [
+          2893,
+          false,
+          "decl_doc"
+        ],
+        [
+          2896,
+          false,
+          "decl_doc"
+        ],
+        [
+          2899,
+          false,
+          "decl_doc"
+        ],
+        [
+          2903,
+          false,
+          "decl_doc"
+        ],
+        [
+          2998,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/Mod8SalemAndTwoBlock.lean": {
+      "code_sha256": "820755e6504aa8df29af6515e5831cf27bab197f4e3b1d5449480a31575d9cc3",
+      "code_lines": 802,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          438,
+          false,
+          "mod_doc"
+        ],
+        [
+          438,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          772,
+          false,
+          "decl_doc"
+        ],
+        [
+          779,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/Sanity.lean": {
+      "code_sha256": "f36212cab182bc7e6a67c66f496e529166b63aebd056b690a2370266b5a61a6c",
+      "code_lines": 428,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/SparsityAndPrefilter.lean": {
+      "code_sha256": "06fb23fc50514fdfc80d99ae8bb0d8ff32a4f648815dc8f814bb95df821ff1ba",
+      "code_lines": 1265,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "mod_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          501,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          558,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          693,
+          false,
+          "decl_doc"
+        ],
+        [
+          728,
+          false,
+          "mod_doc"
+        ],
+        [
+          773,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          947,
+          false,
+          "decl_doc"
+        ],
+        [
+          1016,
+          false,
+          "decl_doc"
+        ],
+        [
+          1100,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "mod_doc"
+        ],
+        [
+          1168,
+          false,
+          "decl_doc"
+        ],
+        [
+          1185,
+          false,
+          "decl_doc"
+        ],
+        [
+          1203,
+          false,
+          "decl_doc"
+        ],
+        [
+          1221,
+          false,
+          "decl_doc"
+        ],
+        [
+          1239,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/Verify.lean": {
+      "code_sha256": "799f0acadc86917af19f24c0178f1c26a1e96e03966191228861968527080122",
+      "code_lines": 488,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3",
+    "lakefile.toml": "31af00f6756d953d394ef93467b7ad320124c777cdc27819107fcf52bb607b5c"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "LehmerMahler.Sanity.singleCopyB8Deg50_lp_collapse_nonvacuous",
+      "LehmerMahler.Sanity.recipPoly_aff",
+      "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_aff",
+      "LehmerMahler.Sanity.salemDeg8Branch2Trace_aff",
+      "LehmerMahler.Sanity.mem_cyclotomicOrdersB8_iff_nonvacuous",
+      "LehmerMahler.Sanity.quadrinomial_diff_factorization_nonvacuous",
+      "LehmerMahler.Sanity.salem_even_gross_mcmullen_nonvacuous",
+      "LehmerMahler.Sanity.cyclotomicOrdersB4_neg",
+      "LehmerMahler.Sanity.mahlerMeasureC_expand_nonvacuous",
+      "LehmerMahler.Sanity.prefilter_eval_four_lower_bound_nonvacuous",
+      "LehmerMahler.Sanity.isNormalizedSalemPoly_neg",
+      "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_neg",
+      "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous",
+      "LehmerMahler.Sanity.cyclotomicTracePoly_aff",
+      "LehmerMahler.Sanity.isSelfRecip_aff",
+      "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_nonvacuous",
+      "LehmerMahler.Sanity.plasticPoly_neg",
+      "LehmerMahler.Sanity.height1_pentanomial_selfRecip_canonical_nonvacuous",
+      "LehmerMahler.Sanity.cyclotomicOrdersB8_aff",
+      "LehmerMahler.Sanity.universal_d12_lp_bound_all_B_nonvacuous",
+      "LehmerMahler.Sanity.salemDeg8Branch1Trace_neg",
+      "LehmerMahler.Sanity.gammaSub_aff",
+      "LehmerMahler.Sanity.arcsine_jensen_nonneg_nonvacuous",
+      "LehmerMahler.Sanity.deg8_barrier_crossing_nonvacuous",
+      "LehmerMahler.Sanity.finite_resultant_cone_impossibility_nonvacuous",
+      "LehmerMahler.Sanity.isNormalizedSalemTrace_aff",
+      "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_neg",
+      "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_neg",
+      "LehmerMahler.Sanity.pentaNewmanDeg14_neg",
+      "LehmerMahler.Sanity.tracePoly_aff",
+      "LehmerMahler.Sanity.tracePolyAux_aff",
+      "LehmerMahler.Sanity.lehmerTracePoly_aff",
+      "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_nonvacuous",
+      "LehmerMahler.Sanity.theta0_aff",
+      "LehmerMahler.Sanity.universalD12CertNodes_neg",
+      "LehmerMahler.Sanity.singleCopyB4Deg20_lp_collapse_nonvacuous",
+      "LehmerMahler.Sanity.twoBlockPoly_neg",
+      "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_aff",
+      "LehmerMahler.Sanity.salemDeg8Branch1Poly_neg",
+      "LehmerMahler.Sanity.pentaDeg12A_aff",
+      "LehmerMahler.Sanity.salemDeg8Branch1Poly_aff",
+      "LehmerMahler.Sanity.plasticPoly_aff",
+      "LehmerMahler.Sanity.omega0_aff",
+      "LehmerMahler.Sanity.theta_excision_duality_nonvacuous",
+      "LehmerMahler.Sanity.mahlerMeasureC_aff",
+      "LehmerMahler.Sanity.cyclotomicOrdersB2_aff",
+      "LehmerMahler.Sanity.recipPoly_eq_constCoeff_mul_of_mahler_eq_one_nonvacuous",
+      "LehmerMahler.Sanity.quadrinomial_height1_barrier_nonvacuous",
+      "LehmerMahler.Sanity.pentaDeg12A_neg",
+      "LehmerMahler.Sanity.theta0_neg",
+      "LehmerMahler.Sanity.pentaDeg12B_neg",
+      "LehmerMahler.Sanity.gammaSub_neg",
+      "LehmerMahler.Sanity.isNormalizedSalemTrace_neg",
+      "LehmerMahler.Sanity.pentaDeg14Neg_aff",
+      "LehmerMahler.Sanity.mahlerMeasure_monomial_barrier_nonvacuous",
+      "LehmerMahler.Sanity.tracePolyAux_neg",
+      "LehmerMahler.Sanity.mahlerMeasure_aff",
+      "LehmerMahler.Sanity.twoBlockPoly_aff",
+      "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_aff",
+      "LehmerMahler.Sanity.singleCopyB2Deg16_lp_collapse_nonvacuous",
+      "LehmerMahler.Sanity.singleCopyB4Deg20CertNodes_neg",
+      "LehmerMahler.Sanity.finite_resultant_cone_pos_sup_nonvacuous",
+      "LehmerMahler.Sanity.cyclotomicTracePoly_lehmer_resultant_ge_one_nonvacuous",
+      "LehmerMahler.Sanity.cyclotomicOrdersB4_aff",
+      "LehmerMahler.Sanity.universalD12CertNodes_aff",
+      "LehmerMahler.Sanity.trinomial_unit_dichotomy_nonvacuous",
+      "LehmerMahler.Sanity.isNormalizedSalemPoly_aff",
+      "LehmerMahler.Sanity.cyclotomicTracePoly_neg",
+      "LehmerMahler.Sanity.isSignedSelfRecip_neg",
+      "LehmerMahler.Sanity.lehmerPoly_aff",
+      "LehmerMahler.Sanity.mahlerMeasure_expand_nonvacuous",
+      "LehmerMahler.Sanity.mahlerMeasureC_neg",
+      "LehmerMahler.Sanity.singleCopyB6Deg26_lp_collapse_nonvacuous",
+      "LehmerMahler.Sanity.salemDeg8Branch2Trace_neg",
+      "LehmerMahler.Sanity.universalD12Cert_lp_collapse_B8_nonvacuous",
+      "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_lower_bound_nonvacuous",
+      "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
+      "LehmerMahler.Sanity.lehmerPoly_neg",
+      "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous",
+      "LehmerMahler.Sanity.mahlerMeasure_neg_test",
+      "LehmerMahler.Sanity.cyclotomicOrdersB6_neg",
+      "LehmerMahler.Sanity.recipFromTrace_neg",
+      "LehmerMahler.Sanity.salemDeg8Branch1Trace_aff",
+      "LehmerMahler.Sanity.pentaNewmanDeg14_aff",
+      "LehmerMahler.Sanity.isSelfRecip_neg",
+      "LehmerMahler.Sanity.isSignedSelfRecip_aff",
+      "LehmerMahler.Sanity.deg8_salem_mahlerMeasure_gt_six_fifths_nonvacuous",
+      "LehmerMahler.Sanity.omega0_neg",
+      "LehmerMahler.Sanity.pentaDeg12B_aff",
+      "LehmerMahler.Sanity.salemDeg8Branch2Poly_aff",
+      "LehmerMahler.Sanity.arcsine_jensen_eq_log_mahlerMeasure_nonvacuous",
+      "LehmerMahler.Sanity.recipFromTrace_aff",
+      "LehmerMahler.Sanity.cyclotomicOrdersB2_neg",
+      "LehmerMahler.Sanity.pentaDeg14Neg_neg",
+      "LehmerMahler.Sanity.recipPoly_neg_test",
+      "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
+      "LehmerMahler.Sanity.tracePoly_neg",
+      "LehmerMahler.Sanity.lehmerTracePoly_neg",
+      "LehmerMahler.Sanity.cyclotomicOrdersB8_neg",
+      "LehmerMahler.Sanity.cyclotomicOrdersB6_aff",
+      "LehmerMahler.Sanity.log_mahlerMeasure_eq_circleAverage_nonvacuous",
+      "LehmerMahler.Sanity.quadrinomial_height1_selfRecip_factor_nonvacuous",
+      "LehmerMahler.Sanity.salem_even_mod8_second_branch_nonvacuous",
+      "LehmerMahler.Sanity.salemPoly_mod8_dichotomy_nonvacuous",
+      "LehmerMahler.Sanity.gammaSup_aff",
+      "LehmerMahler.Sanity.universalD12Cert_sound_B8_nonvacuous",
+      "LehmerMahler.Sanity.gammaSup_neg",
+      "LehmerMahler.Sanity.universal_d12_continuous_lp_collapse_all_B_nonvacuous",
+      "LehmerMahler.Sanity.quadrinomial_diff_eq_zero_iff_nonvacuous",
+      "LehmerMahler.Sanity.singleCopyB4Deg20CertNodes_aff",
+      "LehmerMahler.Sanity.trace_eval_two_sub_neg_two_mod_four_nonvacuous",
+      "LehmerMahler.Sanity.salemDeg8Branch2Poly_neg",
+      "LehmerMahler.Sanity.mahlerMeasure_binomial_barrier_nonvacuous",
+      "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_ge_two_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 42,
+    "positive_tests": 36,
+    "negative_tests": 36,
+    "errors": []
   },
   "axioms_out": "LehmerMahler/axioms.out",
   "reader_copy_rewrites": {

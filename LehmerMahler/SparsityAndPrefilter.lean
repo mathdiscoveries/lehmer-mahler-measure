@@ -29,7 +29,8 @@ pentanomial witnesses attaining `Ω₀`:
   `prefilter_eval_four_lower_bound`, `prefilter_gcd_sound`):** Self-inversiveness below
   `θ₀` (given `SmythHypothesis`), unconditional canonical reciprocal height-1 pentanomial
   form, unconditional `|R(4)| > 47089/625 > 75` for monic self-reciprocal `R` of even degree
-  `2r ≥ 4` with `M(R) < 1324718/10^6`, and `SmythHypothesis`-conditional `x = 4` GCD pre-filter.
+  `2r ≥ 4` with `M(R) < 1324718/10^6`, and `SmythHypothesis`-conditional exact vanishing
+  `Q = C σ * P - recipPoly P = 0` (which directly implies the weaker base-4 GCD check).
 - **Proposition 1C (`prop1C_pentanomial_omega0_witnesses`):**
   Pure-kernel verification of the four named height-1 / Newman `{0, 1}` pentanomial witnesses
   attaining Lehmer's `Ω₀`, including exact cyclotomic factorizations, Mahler measures,
@@ -1217,183 +1218,18 @@ theorem prefilter_eval_four_lower_bound {R : Polynomial ℤ} {r : ℕ}
   rw [← hnat] at h75
   exact_mod_cast h75
 
-/-- **Lemma 1.2 (Part 2c — Full `x = 4` GCD Pre-Filter Soundness):**
+/-- **Lemma 1.2 (Part 2c — Exact Self-Inversiveness Form of the `x = 4` Pre-Filter):**
 Under `SmythHypothesis`, for every monic `P ∈ ℤ[X]` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀`,
-setting `Q := σ P - P*`, either `Q(4) = 0` or
-`75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs` (hence `> 7`). -/
+setting `Q := C σ * P - recipPoly P`, we have `Q = 0` (equivalently `C σ * P = recipPoly P`).
+In particular `Q.eval 4 = 0`, so the base-4 GCD pre-filter test is a weaker check implied
+directly by `Q = 0`. -/
 theorem prefilter_gcd_sound (hS : SmythHypothesis)
     {P : Polynomial ℤ} (hmon : P.Monic) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
     (hP0 : P.coeff 0 = σ) (hMlt : mahlerMeasure P < theta0) :
     let Q : Polynomial ℤ := C σ * P - recipPoly P
-    Q.eval 4 = 0 ∨ 75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs := by
+    Q = 0 := by
   intro Q
-  have hrec := self_inversive_below_theta0 hS hmon hσ hP0 hMlt
-  left
-  have hQ0 : Q = 0 := sub_eq_zero.mpr hrec.symm
-  simp [hQ0]
-
-/-- **Independent `x = 4` GCD Pre-Filter Soundness (`1 < M(P) < θ₀` via Smyth alone):**
-Even without invoking self-inversiveness of all cyclotomic factors of `P`, any monic `P`
-with `P(0) = σ ∈ {±1}` and `1 < M(P) < θ₀` has an irreducible monic self-reciprocal factor
-`R ∣ P` of even degree `2r ≥ 4`, forcing `R(4) ∣ gcd(|P(4)|, |Q(4)|)` and `75 < gcd`
-whenever `Q(4) ≠ 0`. -/
-theorem prefilter_gcd_sound_independent (hS : SmythHypothesis)
-    {P : Polynomial ℤ} (hmon : P.Monic) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
-    (hP0 : P.coeff 0 = σ) (hMgt : 1 < mahlerMeasure P) (hMlt : mahlerMeasure P < theta0) :
-    let Q : Polynomial ℤ := C σ * P - recipPoly P
-    Q.eval 4 = 0 ∨ 75 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs := by
-  intro Q
-  by_cases hQ4 : Q.eval 4 = 0
-  · exact Or.inl hQ4
-  · right
-    have hσne : σ ≠ 0 := by rcases hσ with rfl | rfl <;> norm_num
-    obtain ⟨R₀, hR₀irr, hR₀P, hR₀0, hR₀gt⟩ :=
-      exists_irreducible_factor_mahler_gt_one hmon.ne_zero (by rw [hP0]; exact hσne) hMgt
-    have hR₀lc : R₀.leadingCoeff = 1 ∨ R₀.leadingCoeff = -1 := by
-      obtain ⟨S, hS'⟩ := hR₀P
-      have hlc := congrArg Polynomial.leadingCoeff hS'
-      rw [hmon.leadingCoeff, Polynomial.leadingCoeff_mul] at hlc
-      have h1 : |R₀.leadingCoeff| * |S.leadingCoeff| = 1 := by rw [← abs_mul, ← hlc]; norm_num
-      have hR1 : 1 ≤ |R₀.leadingCoeff| :=
-        Int.one_le_abs (Polynomial.leadingCoeff_ne_zero.mpr hR₀irr.ne_zero)
-      have hS1 : 1 ≤ |S.leadingCoeff| := by
-        have hSne : S ≠ 0 := fun h => by rw [h, mul_zero] at hS'; exact hmon.ne_zero hS'
-        exact Int.one_le_abs (Polynomial.leadingCoeff_ne_zero.mpr hSne)
-      exact (abs_eq (by norm_num : (0 : ℤ) ≤ 1)).mp (by nlinarith)
-    set R : Polynomial ℤ := C R₀.leadingCoeff * R₀
-    have huR : IsUnit (C R₀.leadingCoeff : Polynomial ℤ) := by
-      rcases hR₀lc with h | h
-      · rw [h, map_one]; exact isUnit_one
-      · rw [h, map_neg, map_one]; exact isUnit_one.neg
-    have hRmon : R.Monic := by
-      rw [Polynomial.Monic, Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C]
-      rcases hR₀lc with h | h <;> rw [h] <;> norm_num
-    have hRirr : Irreducible R := (associated_unit_mul_left R₀ _ huR).symm.irreducible hR₀irr
-    have hRP : R ∣ P := by
-      obtain ⟨S, hS'⟩ := hR₀P
-      refine ⟨C R₀.leadingCoeff * S, ?_⟩
-      have hsq : C R₀.leadingCoeff * C R₀.leadingCoeff = (1 : Polynomial ℤ) := by
-        rw [← map_mul]; rcases hR₀lc with h | h <;> rw [h] <;> norm_num
-      calc P = R₀ * S := hS'
-        _ = (C R₀.leadingCoeff * C R₀.leadingCoeff) * (R₀ * S) := by rw [hsq, one_mul]
-        _ = R * (C R₀.leadingCoeff * S) := by ring
-    have hRgt : 1 < mahlerMeasure R := by
-      rw [mahlerMeasure_mul, mahlerMeasure_C]
-      have h1 : |(R₀.leadingCoeff : ℝ)| = 1 := by rcases hR₀lc with h | h <;> rw [h] <;> norm_num
-      rwa [h1, one_mul]
-    have hRlt : mahlerMeasure R < theta0 :=
-      lt_of_le_of_lt (mahlerMeasure_dvd_le hmon.ne_zero hRP) hMlt
-    have hR0 : R.coeff 0 ≠ 0 := by
-      rw [Polynomial.coeff_C_mul]
-      rcases hR₀lc with h | h <;> rw [h] <;> simpa using hR₀0
-    have hRsigned : IsSignedSelfRecip R := by
-      by_contra hnot
-      have := hS R hRirr hR0 hnot
-      linarith
-    have hRrec : IsSelfRecip R := by
-      rcases hRsigned with hpos | hneg
-      · exact hpos
-      · exfalso
-        have hev := congrArg (Polynomial.eval 1) hneg
-        rw [recipPoly_eval_one, Polynomial.eval_neg] at hev
-        have hR1 : R.eval 1 = 0 := by linarith
-        have hdvd1 : X - (1 : Polynomial ℤ) ∣ R := Polynomial.dvd_iff_isRoot.mpr hR1
-        obtain ⟨T, hT⟩ := hdvd1
-        have hX1_not_unit : ¬ IsUnit (X - (1 : Polynomial ℤ)) := by
-          intro hu
-          have hdeg0 := Polynomial.natDegree_eq_zero_of_isUnit hu
-          have hdeg1 : (X - (1 : Polynomial ℤ)).natDegree = 1 := by compute_degree!
-          omega
-        rcases hRirr.isUnit_or_isUnit hT with h1 | h2
-        · exact hX1_not_unit h1
-        · obtain ⟨u, hu, hTu⟩ := Polynomial.isUnit_iff.mp h2
-          have hMT : mahlerMeasure T = 1 := by
-            rw [← hTu, mahlerMeasure_C]
-            rcases Int.isUnit_iff.mp hu with rfl | rfl <;> norm_num
-          have hMR1 : mahlerMeasure R = 1 := by
-            rw [hT, mahlerMeasure_mul, hMT, mul_one,
-              show X - (1 : Polynomial ℤ) = cyclotomic 1 ℤ from (Polynomial.cyclotomic_one ℤ).symm,
-              mahlerMeasure_cyclotomic le_rfl]
-          linarith
-    have heven : Even R.natDegree := by
-      by_contra hodd
-      rw [Nat.not_even_iff_odd] at hodd
-      have hev := congrArg (Polynomial.eval (-1)) hRrec
-      rw [recipPoly_eval_neg_one, Odd.neg_one_pow hodd] at hev
-      have hRm1 : R.eval (-1) = 0 := by linarith
-      have hdvd2 : X + (1 : Polynomial ℤ) ∣ R := by
-        have : X - C (-1 : ℤ) ∣ R := Polynomial.dvd_iff_isRoot.mpr hRm1
-        simpa [sub_neg_eq_add] using this
-      obtain ⟨T, hT⟩ := hdvd2
-      have hX2_not_unit : ¬ IsUnit (X + (1 : Polynomial ℤ)) := by
-        intro hu
-        have hdeg0 := Polynomial.natDegree_eq_zero_of_isUnit hu
-        have hdeg1 : (X + (1 : Polynomial ℤ)).natDegree = 1 := by compute_degree!
-        omega
-      rcases hRirr.isUnit_or_isUnit hT with h1 | h2
-      · exact hX2_not_unit h1
-      · obtain ⟨u, hu, hTu⟩ := Polynomial.isUnit_iff.mp h2
-        have hMT : mahlerMeasure T = 1 := by
-          rw [← hTu, mahlerMeasure_C]
-          rcases Int.isUnit_iff.mp hu with rfl | rfl <;> norm_num
-        have hMR1 : mahlerMeasure R = 1 := by
-          rw [hT, mahlerMeasure_mul, hMT, mul_one,
-            show X + (1 : Polynomial ℤ) = cyclotomic 2 ℤ from (Polynomial.cyclotomic_two ℤ).symm,
-            mahlerMeasure_cyclotomic (by norm_num)]
-        linarith
-    obtain ⟨r, hr_eq⟩ := heven
-    have hdeg : R.natDegree = 2 * r := by omega
-    have hr2 : 2 ≤ r := by
-      by_contra hlt2
-      have hr01 : r = 0 ∨ r = 1 := by omega
-      rcases hr01 with rfl | rfl
-      · have hR1 : R = 1 := Polynomial.eq_one_of_monic_natDegree_zero hRmon (by omega)
-        rw [hR1, mahlerMeasure_one] at hRgt; linarith
-      · have hR2 : R = X ^ 2 + C (R.coeff 1) * X + 1 := by
-          have hR0_eq : R.coeff 0 = 1 := by
-            have := congrArg Polynomial.leadingCoeff hRrec
-            rw [recipPoly_leadingCoeff hR0, hRmon.leadingCoeff] at this
-            exact this
-          ext i
-          rcases i with _ | _ | _ | i
-          · simp [hR0_eq]
-          · simp [Polynomial.coeff_one]
-          · have hlc2 : R.coeff 2 = 1 := by
-              have := hRmon.leadingCoeff; rw [Polynomial.leadingCoeff, hdeg] at this; exact this
-            rw [hlc2, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_X_pow,
-              Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_one]
-            simp
-          · have h0i : R.coeff (i + 3) = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-            rw [h0i, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_X_pow,
-              Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_one]
-            simp
-        rw [hR2] at hRgt hRlt
-        by_cases hcle : |R.coeff 1| ≤ 2
-        · have := (mahlerMeasure_unit_quad_pos (R.coeff 1)).1 hcle; linarith
-        · have := ((mahlerMeasure_unit_quad_pos (R.coeff 1)).2 (by omega)).2.2; linarith
-    have hR4_gt : 75 < (R.eval 4).natAbs :=
-      (prefilter_eval_four_lower_bound hRrec hRmon hdeg hr2 (lt_trans hRlt theta0_lt_hi)).2
-    have hRQ : R ∣ Q := by
-      have hRrec_dvd : R ∣ recipPoly P := by
-        obtain ⟨S, hS'⟩ := hRP
-        rw [hS', recipPoly_mul, hRrec]
-        exact dvd_mul_right R _
-      exact dvd_sub (dvd_mul_of_dvd_right hRP _) hRrec_dvd
-    have hdvd_P4 : (R.eval 4).natAbs ∣ (P.eval 4).natAbs := by
-      obtain ⟨S, hS'⟩ := hRP
-      have hev : P.eval 4 = R.eval 4 * S.eval 4 := by rw [hS', Polynomial.eval_mul]
-      rw [hev, Int.natAbs_mul]
-      exact dvd_mul_right _ _
-    have hdvd_Q4 : (R.eval 4).natAbs ∣ (Q.eval 4).natAbs := by
-      obtain ⟨S, hS'⟩ := hRQ
-      have hev : Q.eval 4 = R.eval 4 * S.eval 4 := by rw [hS', Polynomial.eval_mul]
-      rw [hev, Int.natAbs_mul]
-      exact dvd_mul_right _ _
-    have hdvd_gcd : (R.eval 4).natAbs ∣ Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs :=
-      Nat.dvd_gcd hdvd_P4 hdvd_Q4
-    have hgcd_pos : 0 < Nat.gcd (P.eval 4).natAbs (Q.eval 4).natAbs :=
-      Nat.pos_of_ne_zero fun h0 => hQ4 (Int.natAbs_eq_zero.mp ((Nat.gcd_eq_zero_iff.mp h0).2))
-    exact lt_of_lt_of_le hR4_gt (Nat.le_of_dvd hgcd_pos hdvd_gcd)
+  exact sub_eq_zero.mpr (self_inversive_below_theta0 hS hmon hσ hP0 hMlt).symm
 
 /-! ## Proposition 1C: Explicit `Ω₀` Height-1 & Newman Pentanomial Witnesses -/
 

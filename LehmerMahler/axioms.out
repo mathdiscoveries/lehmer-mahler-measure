@@ -554,19 +554,8 @@ LehmerMahler.prefilter_gcd_sound : LehmerMahler.SmythHypothesis →
           P.coeff 0 = σ →
             LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →
               have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;
-              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs
+              Q = 0
 'LehmerMahler.prefilter_gcd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-LehmerMahler.prefilter_gcd_sound_independent : LehmerMahler.SmythHypothesis →
-  ∀ {P : Polynomial ℤ},
-    P.Monic →
-      ∀ {σ : ℤ},
-        σ = 1 ∨ σ = -1 →
-          P.coeff 0 = σ →
-            1 < LehmerMahler.mahlerMeasure P →
-              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →
-                have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;
-                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs
-'LehmerMahler.prefilter_gcd_sound_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 LehmerMahler.pentaDeg12A : Polynomial ℤ
 'LehmerMahler.pentaDeg12A' depends on axioms: [propext, Classical.choice, Quot.sound]
 LehmerMahler.pentaDeg12B : Polynomial ℤ

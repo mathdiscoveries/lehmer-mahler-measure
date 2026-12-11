@@ -754,15 +754,9 @@
     },
     {
       "name": "LehmerMahler.prefilter_gcd_sound",
-      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs",
-      "statement_sha256": "1d73a1d32728246ada5040c469c2633ac68720ca3483a89f7c221e0be98f00a2",
-      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          (P.coeff : ℕ → ℤ) 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n              Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs"
-    },
-    {
-      "name": "LehmerMahler.prefilter_gcd_sound_independent",
-      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            1 < LehmerMahler.mahlerMeasure P →\n              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n                have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs",
-      "statement_sha256": "84e7c322165099909054b697a206912c24446b77893cf3eaee448c685483ea1a",
-      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          (P.coeff : ℕ → ℤ) 0 = σ →\n            1 < LehmerMahler.mahlerMeasure P →\n              LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n                have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n                Polynomial.eval 4 Q = 0 ∨ 75 < (Polynomial.eval 4 P).natAbs.gcd (Polynomial.eval 4 Q).natAbs"
+      "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          P.coeff 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n              Q = 0",
+      "statement_sha256": "08feac825015b9dfacf0ef7cee7071c32e960dbfc6ff6a769cd1c3380aa43882",
+      "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          (P.coeff : ℕ → ℤ) 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n              Q = 0"
     },
     {
       "name": "LehmerMahler.prop1C_pentanomial_omega0_witnesses",

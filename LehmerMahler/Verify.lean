@@ -10,10 +10,10 @@ public import LehmerMahler
 /-!
 # LehmerMahler.Verify
 
-Pure-kernel declaration & axiom audit covering the 244 explicitly queried
+Pure-kernel declaration & axiom audit covering the 243 explicitly queried
 declarations across the five core modules of `LehmerMahler` (`Defs`, `Basic`,
 `SparsityAndPrefilter`, `Mod8SalemAndTwoBlock`, `LPCollapseAndSOS`), including
-all 60 compared theorems in `Challenge.lean` / `Solution.lean` (`comparator.json`).
+all 59 compared theorems in `Challenge.lean` / `Solution.lean` (`comparator.json`).
 
 Generated and checked by AI systems.
 -/
@@ -248,7 +248,7 @@ Generated and checked by AI systems.
 #check @LehmerMahler.exists_irreducible_factor_mahler_gt_one
 #print axioms LehmerMahler.exists_irreducible_factor_mahler_gt_one
 
--- === Thematic group 2: Sparsity & Prefilter (44 declarations: 40 SparsityAndPrefilter.lean + 4 Defs.lean) ===
+-- === Thematic group 2: Sparsity & Prefilter (43 declarations: 39 SparsityAndPrefilter.lean + 4 Defs.lean) ===
 #check @LehmerMahler.cyclotomic_four_int
 #print axioms LehmerMahler.cyclotomic_four_int
 #check @LehmerMahler.mahlerMeasure_monomial_barrier
@@ -297,8 +297,6 @@ Generated and checked by AI systems.
 #print axioms LehmerMahler.prefilter_eval_four_lower_bound
 #check @LehmerMahler.prefilter_gcd_sound
 #print axioms LehmerMahler.prefilter_gcd_sound
-#check @LehmerMahler.prefilter_gcd_sound_independent
-#print axioms LehmerMahler.prefilter_gcd_sound_independent
 #check @LehmerMahler.pentaDeg12A
 #print axioms LehmerMahler.pentaDeg12A
 #check @LehmerMahler.pentaDeg12B

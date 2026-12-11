@@ -28,7 +28,6 @@
     "LehmerMahler.height1_pentanomial_selfRecip_canonical",
     "LehmerMahler.prefilter_eval_four_lower_bound",
     "LehmerMahler.prefilter_gcd_sound",
-    "LehmerMahler.prefilter_gcd_sound_independent",
     "LehmerMahler.prop1C_pentanomial_omega0_witnesses",
     "LehmerMahler.trace_eval_two_sub_neg_two_mod_four",
     "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight",
