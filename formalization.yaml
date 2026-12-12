@@ -89,7 +89,7 @@ sources:
     location: "https://doi.org/10.4064/aa-34-4-391-401"
     relationship: background
     author_endorsement: not-contacted
-    note: "Acta Arith. 34 (1979), 391-401 (bibliographic metadata checked via Crossref). Classical asymptotic lower bound (log log d / log d)^3 on Mahler measure."
+    note: "Acta Arith. 34 (1979), 391-401 (bibliographic metadata checked via Crossref). Classical asymptotic lower bound of order (log log d / log d)^3 on log M for nonzero algebraic integers of degree d that are not roots of unity."
   - title: "Speculations concerning the range of Mahler's measure"
     authors:
       - "D. W. Boyd"
@@ -107,7 +107,7 @@ sources:
     location: "https://doi.org/10.4064/aa-74-1-81-95"
     relationship: background
     author_endorsement: not-contacted
-    note: "Acta Arith. 74 (1996), 81-95 (bibliographic metadata checked via Crossref). Quantitative improvement of Dobrowolski's lower bound on Mahler measure."
+    note: "Acta Arith. 74 (1996), 81-95 (bibliographic metadata checked via Crossref). Effective quantitative improvement of Dobrowolski's lower bound on log M for nonzero algebraic integers of degree d that are not roots of unity."
   - title: "Polynomials with height 1 and prescribed vanishing at 1"
     authors:
       - "P. Borwein"
