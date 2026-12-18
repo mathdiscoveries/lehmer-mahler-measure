@@ -759,6 +759,12 @@
       "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {P : Polynomial ℤ},\n    P.Monic →\n      ∀ {σ : ℤ},\n        σ = 1 ∨ σ = -1 →\n          (P.coeff : ℕ → ℤ) 0 = σ →\n            LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n              have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n              Q = 0"
     },
     {
+      "name": "LehmerMahler.prefilter_gcd_sound_unconditional",
+      "statement": "∀ {P : Polynomial ℤ},\n  P.Monic →\n    ∀ {σ : ℤ},\n      σ = 1 ∨ σ = -1 →\n        P.coeff 0 = σ →\n          LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n            have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n            Q = 0",
+      "statement_sha256": "3491f865c7b4e7e9eaa8f529b67ddd4a627e513732aed0d9e6b12ded7dd5e7d1",
+      "statement_typed": "∀ {P : Polynomial ℤ},\n  P.Monic →\n    ∀ {σ : ℤ},\n      σ = 1 ∨ σ = -1 →\n        (P.coeff : ℕ → ℤ) 0 = σ →\n          LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n            have Q := (Polynomial.C : ℤ → Polynomial ℤ) σ * P - LehmerMahler.recipPoly P;\n            Q = 0"
+    },
+    {
       "name": "LehmerMahler.prop1C_pentanomial_omega0_witnesses",
       "statement": "(LehmerMahler.pentaDeg12A = Polynomial.cyclotomic 6 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12A = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12A.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12A.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg12A.coeff k = -1 ∨ LehmerMahler.pentaDeg12A.coeff k = 0 ∨ LehmerMahler.pentaDeg12A.coeff k = 1) ∧ (LehmerMahler.pentaDeg12B = Polynomial.cyclotomic 3 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg12B = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg12B.support = {0, 5, 6, 7, 12} ∧ LehmerMahler.pentaDeg12B.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg12B.coeff k = -1 ∨ LehmerMahler.pentaDeg12B.coeff k = 0 ∨ LehmerMahler.pentaDeg12B.coeff k = 1) ∧ (LehmerMahler.pentaDeg14Neg = Polynomial.cyclotomic 10 ℤ * LehmerMahler.lehmerPoly ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaDeg14Neg = LehmerMahler.omega0 ∧ LehmerMahler.pentaDeg14Neg.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaDeg14Neg.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaDeg14Neg.coeff k = -1 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 0 ∨ LehmerMahler.pentaDeg14Neg.coeff k = 1) ∧ LehmerMahler.pentaNewmanDeg14 = Polynomial.cyclotomic 5 ℤ * LehmerMahler.lehmerPoly.comp (-Polynomial.X) ∧ LehmerMahler.mahlerMeasure LehmerMahler.pentaNewmanDeg14 = LehmerMahler.omega0 ∧ LehmerMahler.pentaNewmanDeg14.support = {0, 3, 7, 11, 14} ∧ LehmerMahler.pentaNewmanDeg14.support.card = 5 ∧ ∀ (k : ℕ), LehmerMahler.pentaNewmanDeg14.coeff k = 0 ∨ LehmerMahler.pentaNewmanDeg14.coeff k = 1",
       "statement_sha256": "4325c94da9c603f6702933f1079bc0aa062eb61b81087a5347b5bce92774be86",
@@ -783,10 +789,22 @@
       "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₁ σ η : ℤ},\n            c₁ ≠ 0 →\n              σ * σ = 1 →\n                η * η = 1 →\n                  ¬(a + b = d ∧ σ = η) →\n                    have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) (η * c₁) * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                    1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
     },
     {
+      "name": "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional",
+      "statement": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ η : ℤ},\n          c₁ ≠ 0 →\n            σ * σ = 1 →\n              η * η = 1 →\n                ¬(a + b = d ∧ σ = η) →\n                  have P := Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                  1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "c2c87089bd26b4028e8c82dd4df092c721417f2769a2cab0b41ee5d4260bcfbd",
+      "statement_typed": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ η : ℤ},\n          c₁ ≠ 0 →\n            σ * σ = 1 →\n              η * η = 1 →\n                ¬(a + b = d ∧ σ = η) →\n                  have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) (η * c₁) * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                  1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
       "name": "LehmerMahler.quadrinomial_height1_barrier",
       "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₂ c₁ σ : ℤ},\n            c₂ * c₂ = 1 →\n              c₁ * c₁ = 1 →\n                σ * σ = 1 →\n                  have P := Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                  LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
       "statement_sha256": "b5b27583c2621ad1995ced4e27001c26ba9d2a6582f9cc5394a0651c7a9e60bb",
       "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {a b d : ℕ},\n    0 < a →\n      a < b →\n        b < d →\n          ∀ {c₂ c₁ σ : ℤ},\n            c₂ * c₂ = 1 →\n              c₁ * c₁ = 1 →\n                σ * σ = 1 →\n                  have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                  LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "name": "LehmerMahler.quadrinomial_height1_barrier_unconditional",
+      "statement": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₂ c₁ σ : ℤ},\n          c₂ * c₂ = 1 →\n            c₁ * c₁ = 1 →\n              σ * σ = 1 →\n                have P := Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "4d9a015edec1fa85494f9d141adf4ad4ab770be4679280ef013cbabb4359732e",
+      "statement_typed": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₂ c₁ σ : ℤ},\n          c₂ * c₂ = 1 →\n            c₁ * c₁ = 1 →\n              σ * σ = 1 →\n                have P := Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c₂ * Polynomial.X ^ b + (Polynomial.C : ℤ → Polynomial ℤ) c₁ * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) σ;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
     },
     {
       "name": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
@@ -839,6 +857,12 @@
       "statement": "LehmerMahler.SmythHypothesis → ∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → P.coeff 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P",
       "statement_sha256": "3fcbf6ed50f8beb07a423b27917815e984c17f6a65f291038a9e977ac26499ee",
       "statement_typed": "LehmerMahler.SmythHypothesis → ∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → (P.coeff : ℕ → ℤ) 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = (Polynomial.C : ℤ → Polynomial ℤ) σ * P"
+    },
+    {
+      "name": "LehmerMahler.self_inversive_below_theta0_unconditional",
+      "statement": "∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → P.coeff 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P",
+      "statement_sha256": "de4db7a54baf7d59fa84f86c2996b457020019aa86b0e31a0114571f0609b54a",
+      "statement_typed": "∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → (P.coeff : ℕ → ℤ) 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = (Polynomial.C : ℤ → Polynomial ℤ) σ * P"
     },
     {
       "cast_targets": [
@@ -912,6 +936,11 @@
       "statement_sha256": "0ed0d642983012cc8288df90c81f3dc86663be128c3eef0d69fff46357c2b621"
     },
     {
+      "name": "LehmerMahler.smyth_theorem",
+      "statement": "LehmerMahler.SmythHypothesis",
+      "statement_sha256": "cf5c0cecf21ead70b1917e95d62dbb668d63d1144e309bbb669fc0d60546b1cb"
+    },
+    {
       "name": "LehmerMahler.sos_deg8_poly_identity",
       "statement": "27 - (2 - Polynomial.X) ^ 3 * (2 + Polynomial.X) = (Polynomial.X + 1) ^ 2 * ((Polynomial.X - 3) ^ 2 + 2)",
       "statement_sha256": "4fb5ae0836743fe281a7b59889ea4b5242336e0c69e2990241a6a9bce00e9136"
@@ -937,6 +966,12 @@
       "statement": "LehmerMahler.SmythHypothesis →\n  ∀ {a d : ℕ},\n    0 < a →\n      a < d →\n        ∀ {a_d c a_0 : ℤ},\n          a_d ≠ 0 →\n            c ≠ 0 →\n              a_0 ≠ 0 →\n                have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
       "statement_sha256": "b4b2a76f937cbda5c66c4ea5da5d096e4421487cbff3f41d3e31d91ceb7fba72",
       "statement_typed": "LehmerMahler.SmythHypothesis →\n  ∀ {a d : ℕ},\n    0 < a →\n      a < d →\n        ∀ {a_d c a_0 : ℤ},\n          a_d ≠ 0 →\n            c ≠ 0 →\n              a_0 ≠ 0 →\n                have P := (Polynomial.C : ℤ → Polynomial ℤ) a_d * Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) a_0;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
+    },
+    {
+      "name": "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional",
+      "statement": "∀ {a d : ℕ},\n  0 < a →\n    a < d →\n      ∀ {a_d c a_0 : ℤ},\n        a_d ≠ 0 →\n          c ≠ 0 →\n            a_0 ≠ 0 →\n              have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;\n              LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "statement_sha256": "6270ed43113441c0d37f4caa500861c3dd736334522f079d493f4f7e11921f8e",
+      "statement_typed": "∀ {a d : ℕ},\n  0 < a →\n    a < d →\n      ∀ {a_d c a_0 : ℤ},\n        a_d ≠ 0 →\n          c ≠ 0 →\n            a_0 ≠ 0 →\n              have P := (Polynomial.C : ℤ → Polynomial ℤ) a_d * Polynomial.X ^ d + (Polynomial.C : ℤ → Polynomial ℤ) c * Polynomial.X ^ a + (Polynomial.C : ℤ → Polynomial ℤ) a_0;\n              LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P"
     },
     {
       "name": "LehmerMahler.trinomial_unit_dichotomy",

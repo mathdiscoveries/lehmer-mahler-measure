@@ -13,9 +13,12 @@ import Mathlib.Tactic
 # Sanity, Hypothesis-Satisfiability Witnesses, and Definition Tests (`LehmerMahler.Sanity`)
 
 Provides:
-1. Exact kernel-checked canonical hypothesis-satisfiability witnesses (`∃ ..., True`) for all 42
-   binder-bearing compared theorems of `Challenge.lean` (with cited `SmythHypothesis`
-   binders omitted for the 5 `SmythHypothesis`-conditional theorems).
+1. Exact kernel-checked canonical hypothesis-satisfiability witnesses (`∃ ..., True`) for all 48
+   binder-bearing compared theorems of `Challenge.lean`. The `SmythHypothesis` binder of the 5
+   `SmythHypothesis`-conditional theorems is part of each of their witnesses and is supplied by
+   the proved `smyth_theorem`; the statement `smyth_theorem : SmythHypothesis` is read through
+   the definition of `SmythHypothesis`, whose binders are a polynomial `P`, `Irreducible P`,
+   `P.coeff 0 ≠ 0` and `¬ IsSignedSelfRecip P`.
 2. Concrete affirmative and negative definition tests for all 36 non-`Sort` public
    definitions in the Trusted Definition Surface of `Challenge.lean` (`72` tests).
 
@@ -46,6 +49,16 @@ private lemma lehmerPoly_coeff_zero : lehmerPoly.coeff 0 = 1 := by
 private lemma lehmerPoly_mahler_lt_theta0 : mahlerMeasure lehmerPoly < theta0 :=
   lt_trans omega0_lt_six_fifths six_fifths_lt_theta0
 
+private lemma linearTwo_not_isSignedSelfRecip :
+    ¬ IsSignedSelfRecip (X + C 2 : Polynomial ℤ) := by
+  rintro (h | h)
+  all_goals
+    have hc := congrArg (fun p : Polynomial ℤ => p.coeff 0) h
+    rw [recipPoly_coeff_zero, (Polynomial.monic_X_add_C (2 : ℤ)).leadingCoeff] at hc
+    simp only [Polynomial.coeff_neg, Polynomial.coeff_add, Polynomial.coeff_X,
+      Polynomial.coeff_C_zero] at hc
+    norm_num at hc
+
 private lemma salemDeg8Branch1Trace_isSalem :
     IsNormalizedSalemTrace salemDeg8Branch1Trace (2 * 2) := by
   have h := salemDeg8Branch1_sharp.1.2.2.2.2
@@ -58,7 +71,7 @@ private lemma salemDeg8Branch2Trace_isSalem :
   rw [salemDeg8Branch2_sharp.2.1] at h
   exact h
 
-/-! ### Part 1: Canonical Hypothesis-Satisfiability Witnesses (`42` Binder-Bearing Compared Theorems) -/
+/-! ### Part 1: Canonical Hypothesis-Satisfiability Witnesses (`48` Binder-Bearing Compared Theorems) -/
 
 theorem log_mahlerMeasure_eq_circleAverage_nonvacuous :
     ∃ (P : Polynomial ℤ) (_ : P ≠ 0), True :=
@@ -90,9 +103,10 @@ theorem trinomial_unit_dichotomy_nonvacuous :
   ⟨1, 3, by omega, by omega, 1, -1, -1, by norm_num, by norm_num, by norm_num, trivial⟩
 
 theorem trinomial_mahlerMeasure_barrier_nonvacuous :
-    ∃ (a d : ℕ) (_ : 0 < a) (_ : a < d) (a_d c a_0 : ℤ)
+    ∃ (_ : SmythHypothesis) (a d : ℕ) (_ : 0 < a) (_ : a < d) (a_d c a_0 : ℤ)
       (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True :=
-  ⟨1, 3, by omega, by omega, 1, -1, -1, by norm_num, by norm_num, by norm_num, trivial⟩
+  ⟨smyth_theorem, 1, 3, by omega, by omega, 1, -1, -1,
+    by norm_num, by norm_num, by norm_num, trivial⟩
 
 theorem quadrinomial_diff_factorization_nonvacuous :
     ∃ (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (_ : ℤ) (σ η : ℤ)
@@ -110,21 +124,21 @@ theorem quadrinomial_height1_selfRecip_factor_nonvacuous :
   ⟨1, 2, 3, by omega, by omega, by omega, 1, 1, by norm_num, by norm_num, by omega, trivial⟩
 
 theorem quadrinomial_equal_inner_barrier_nonvacuous :
-    ∃ (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ σ η : ℤ)
+    ∃ (_ : SmythHypothesis) (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ σ η : ℤ)
       (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬ (a + b = d ∧ σ = η)), True :=
-  ⟨1, 2, 4, by omega, by omega, by omega, -1, 1, 1,
+  ⟨smyth_theorem, 1, 2, 4, by omega, by omega, by omega, -1, 1, 1,
     by norm_num, by norm_num, by norm_num, fun h => by omega, trivial⟩
 
 theorem quadrinomial_height1_barrier_nonvacuous :
-    ∃ (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ c₁ σ : ℤ)
+    ∃ (_ : SmythHypothesis) (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ c₁ σ : ℤ)
       (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True :=
-  ⟨1, 2, 4, by omega, by omega, by omega, -1, -1, 1,
+  ⟨smyth_theorem, 1, 2, 4, by omega, by omega, by omega, -1, -1, 1,
     by norm_num, by norm_num, by norm_num, trivial⟩
 
 theorem self_inversive_below_theta0_nonvacuous :
-    ∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
+    ∃ (_ : SmythHypothesis) (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
       (_ : P.coeff 0 = σ) (_ : mahlerMeasure P < theta0), True :=
-  ⟨lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
+  ⟨smyth_theorem, lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
     lehmerPoly_mahler_lt_theta0, trivial⟩
 
 theorem height1_pentanomial_selfRecip_canonical_nonvacuous :
@@ -153,9 +167,9 @@ theorem prefilter_eval_four_lower_bound_nonvacuous :
     trivial⟩
 
 theorem prefilter_gcd_sound_nonvacuous :
-    ∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
+    ∃ (_ : SmythHypothesis) (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
       (_ : P.coeff 0 = σ) (_ : mahlerMeasure P < theta0), True :=
-  ⟨lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
+  ⟨smyth_theorem, lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
     lehmerPoly_mahler_lt_theta0, trivial⟩
 
 theorem trace_eval_two_sub_neg_two_mod_four_nonvacuous :
@@ -297,6 +311,45 @@ theorem singleCopyB8Deg50_lp_collapse_nonvacuous :
         ∏ n ∈ cyclotomicOrdersB8.toFinset, |aeval u (cyclotomicTracePoly n)| ^ w n ≤ M),
       True :=
   ⟨fun _ => 0, 1, fun _ _ => le_rfl, zero_le_one, fun _ _ => by simp, trivial⟩
+
+-- Smyth's theorem and the five hypothesis-free restatements
+
+theorem smyth_theorem_nonvacuous :
+    ∃ (P : Polynomial ℤ) (_ : Irreducible P) (_ : P.coeff 0 ≠ 0)
+      (_ : ¬ IsSignedSelfRecip P), True :=
+  ⟨X + C 2,
+    Polynomial.Monic.irreducible_of_degree_eq_one (Polynomial.degree_X_add_C (2 : ℤ))
+      (Polynomial.monic_X_add_C (2 : ℤ)),
+    by simp, linearTwo_not_isSignedSelfRecip, trivial⟩
+
+theorem trinomial_mahlerMeasure_barrier_unconditional_nonvacuous :
+    ∃ (a d : ℕ) (_ : 0 < a) (_ : a < d) (a_d c a_0 : ℤ)
+      (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True :=
+  ⟨1, 3, by omega, by omega, 1, -1, -1, by norm_num, by norm_num, by norm_num, trivial⟩
+
+theorem quadrinomial_equal_inner_barrier_unconditional_nonvacuous :
+    ∃ (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ σ η : ℤ)
+      (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬ (a + b = d ∧ σ = η)), True :=
+  ⟨1, 2, 4, by omega, by omega, by omega, -1, 1, 1,
+    by norm_num, by norm_num, by norm_num, fun h => by omega, trivial⟩
+
+theorem quadrinomial_height1_barrier_unconditional_nonvacuous :
+    ∃ (a b d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ c₁ σ : ℤ)
+      (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True :=
+  ⟨1, 2, 4, by omega, by omega, by omega, -1, -1, 1,
+    by norm_num, by norm_num, by norm_num, trivial⟩
+
+theorem self_inversive_below_theta0_unconditional_nonvacuous :
+    ∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
+      (_ : P.coeff 0 = σ) (_ : mahlerMeasure P < theta0), True :=
+  ⟨lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
+    lehmerPoly_mahler_lt_theta0, trivial⟩
+
+theorem prefilter_gcd_sound_unconditional_nonvacuous :
+    ∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1)
+      (_ : P.coeff 0 = σ) (_ : mahlerMeasure P < theta0), True :=
+  ⟨lehmerPoly, lehmerPoly_monic, 1, Or.inl rfl, lehmerPoly_coeff_zero,
+    lehmerPoly_mahler_lt_theta0, trivial⟩
 
 /-! ### Part 2: Affirmative & Negative Definition Tests (`36` Non-`Sort` Definitions) -/
 

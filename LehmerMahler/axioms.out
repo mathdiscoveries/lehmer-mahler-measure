@@ -1141,3 +1141,278 @@ LehmerMahler.sos_deg8_rational_clearance : (61 / 30 - 2) ^ 3 * (61 / 30 + 2) * 2
             LehmerMahler.IsNormalizedSalemPoly ((-P).comp (-Polynomial.X)) 4 →
     6 / 5 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.omega0 < LehmerMahler.mahlerMeasure P
 'LehmerMahler.deg8_barrier_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.k1 : ∀ {c h : ℝ},
+  0 < c → (∀ (x0 x1 : ℝ), (c * x0) ^ 2 + (h * x0 + c * x1) ^ 2 ≤ x0 ^ 2 + x1 ^ 2) → c ≤ 1 ∧ h ^ 2 ≤ (1 - c ^ 2) ^ 2
+'LehmerMahler.Smyth.k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.schur3 : ∀ {c p q u : ℝ},
+  u = 1 - c ^ 2 →
+    0 < u →
+      p ^ 2 ≤ u ^ 2 →
+        (∀ (x0 x1 x2 : ℝ),
+            (c * x0) ^ 2 + (p * x0 + c * x1) ^ 2 + (q * x0 + p * x1 + c * x2) ^ 2 ≤ x0 ^ 2 + x1 ^ 2 + x2 ^ 2) →
+          -(u ^ 2 - p ^ 2) ≤ q * u + c * p ^ 2 ∧ q * u + c * p ^ 2 ≤ u ^ 2 - p ^ 2
+'LehmerMahler.Smyth.schur3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.caseA_fin : ∀ {c t : ℝ},
+  0 < c →
+    0 ≤ t - c + (1 - c ^ 2) →
+      t * (1 - c ^ 2) + (1 + c) * t ^ 2 + (1 - c) * (t - c) ^ 2 - 2 * (1 - c ^ 2) ^ 2 ≤ 0 → c ^ 3 + c ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.caseA_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.caseA_arith : ∀ {c p q a b : ℝ},
+  0 < c →
+    0 < 1 - c ^ 2 →
+      a = 1 ∨ a = -1 →
+        1 ≤ b ∨ b ≤ 0 →
+          -(1 - c ^ 2) ≤ p ∧ p ≤ 1 - c ^ 2 →
+            -(1 - c ^ 2) ≤ p + a * c ∧ p + a * c ≤ 1 - c ^ 2 →
+              -((1 - c ^ 2) ^ 2 - p ^ 2) ≤ q * (1 - c ^ 2) + c * p ^ 2 ∧
+                  q * (1 - c ^ 2) + c * p ^ 2 ≤ (1 - c ^ 2) ^ 2 - p ^ 2 →
+                -((1 - c ^ 2) ^ 2 - (p + a * c) ^ 2) ≤ (q + a * p + b * c) * (1 - c ^ 2) + c * (p + a * c) ^ 2 ∧
+                    (q + a * p + b * c) * (1 - c ^ 2) + c * (p + a * c) ^ 2 ≤ (1 - c ^ 2) ^ 2 - (p + a * c) ^ 2 →
+                  c ^ 3 + c ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.caseA_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.a_step : ∀ {c p a u N : ℝ},
+  0 < c → 0 ≤ u → p ^ 2 ≤ u ^ 2 → (p + a * c) ^ 2 ≤ u ^ 2 → N ≤ a ∨ a ≤ -N → N * c ≤ 2 * u
+'LehmerMahler.Smyth.a_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.fin_a2 : ∀ {c : ℝ}, 0 < c → 2 * c ≤ 2 * (1 - c ^ 2) → c ^ 3 + c ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.fin_a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.b_step : ∀ {c e q a b u N : ℝ},
+  0 < c →
+    0 ≤ u →
+      a = 1 ∨ a = -1 → e ^ 2 ≤ u ^ 2 → q ^ 2 ≤ u ^ 2 → (q + a * e + b * c) ^ 2 ≤ u ^ 2 → N ≤ b ∨ b ≤ -N → N * c ≤ 3 * u
+'LehmerMahler.Smyth.b_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.fin_b2 : ∀ {c : ℝ}, 0 < c → 2 * c ≤ 3 * (1 - c ^ 2) → c ^ 3 + c ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.fin_b2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.caseB_arith : ∀ {c e r p q a b : ℝ},
+  0 < c →
+    a = 1 ∨ a = -1 →
+      b = 1 ∨ b = -1 →
+        (∀ (x0 x1 x2 x3 : ℝ),
+            (c * x0) ^ 2 + (e * x0 + c * x1) ^ 2 + (p * x0 + r * x1 + c * x2) ^ 2 +
+                (q * x0 + p * x1 + e * x2 + c * x3) ^ 2 ≤
+              x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2) →
+          (∀ (x0 x1 x2 x3 : ℝ),
+              (c * x0) ^ 2 + (e * x0 + c * x1) ^ 2 + ((p + a * c) * x0 + r * x1 + c * x2) ^ 2 +
+                  ((q + a * e + b * c) * x0 + (p + a * c) * x1 + e * x2 + c * x3) ^ 2 ≤
+                x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2) →
+            c ^ 3 + c ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.caseB_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.int_cast_ge_one_or_le : ∀ {z : ℤ}, z ≠ 0 → 1 ≤ ↑z ∨ ↑z ≤ -1
+'LehmerMahler.Smyth.int_cast_ge_one_or_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.int_cast_pm_one : ∀ {z : ℤ}, z ≠ 0 → ¬(2 ≤ ↑z ∨ ↑z ≤ -2) → ↑z = 1 ∨ ↑z = -1
+'LehmerMahler.Smyth.int_cast_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.int_cast_ge_one_or_nonpos : ∀ (z : ℤ), 1 ≤ ↑z ∨ ↑z ≤ 0
+'LehmerMahler.Smyth.int_cast_ge_one_or_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.Compress : (ℕ → ℝ) → Prop
+'LehmerMahler.Smyth.Compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.Compress.two : ∀ {d : ℕ → ℝ},
+  LehmerMahler.Smyth.Compress d →
+    ∀ {n : ℕ}, 0 < n → ∀ (x0 x1 : ℝ), (d 0 * x0) ^ 2 + (d n * x0 + d 0 * x1) ^ 2 ≤ x0 ^ 2 + x1 ^ 2
+'LehmerMahler.Smyth.Compress.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.Compress.three : ∀ {d : ℕ → ℝ},
+  LehmerMahler.Smyth.Compress d →
+    ∀ {k : ℕ},
+      0 < k →
+        ∀ (x0 x1 x2 : ℝ),
+          (d 0 * x0) ^ 2 + (d k * x0 + d 0 * x1) ^ 2 + (d (k + k) * x0 + d k * x1 + d 0 * x2) ^ 2 ≤
+            x0 ^ 2 + x1 ^ 2 + x2 ^ 2
+'LehmerMahler.Smyth.Compress.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.Compress.four : ∀ {d : ℕ → ℝ},
+  LehmerMahler.Smyth.Compress d →
+    ∀ {m k : ℕ},
+      0 < m →
+        m < k →
+          ∀ (x0 x1 x2 x3 : ℝ),
+            (d 0 * x0) ^ 2 + (d m * x0 + d 0 * x1) ^ 2 + (d k * x0 + d (k - m) * x1 + d 0 * x2) ^ 2 +
+                (d (k + m) * x0 + d k * x1 + d m * x2 + d 0 * x3) ^ 2 ≤
+              x0 ^ 2 + x1 ^ 2 + x2 ^ 2 + x3 ^ 2
+'LehmerMahler.Smyth.Compress.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.sum_range_support : ∀ {n : ℕ} (T : Finset ℕ) {F : ℕ → ℝ},
+  (∀ i ∈ T, i ≤ n) → (∀ i ≤ n, i ∉ T → F i = 0) → ∑ i ∈ Finset.range (n + 1), F i = ∑ i ∈ T, F i
+'LehmerMahler.Smyth.sum_range_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.core_seq : ∀ {f d : ℕ → ℝ} {g : ℕ → ℤ},
+  LehmerMahler.Smyth.Compress f →
+    LehmerMahler.Smyth.Compress d →
+      g 0 = 1 →
+        (∃ n, 0 < n ∧ g n ≠ 0) →
+          (∀ (n : ℕ), f n = ∑ i ∈ Finset.range (n + 1), ↑(g i) * d (n - i)) → 0 < d 0 → d 0 ^ 3 + d 0 ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.core_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.IsContrR : PowerSeries ℝ → Prop
+'LehmerMahler.Smyth.IsContrR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.IsContrR.compress : ∀ {h : PowerSeries ℝ},
+  LehmerMahler.Smyth.IsContrR h → LehmerMahler.Smyth.Compress fun n => (PowerSeries.coeff n) h
+'LehmerMahler.Smyth.IsContrR.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.core : ∀ {F D : PowerSeries ℝ} {G : PowerSeries ℤ},
+  LehmerMahler.Smyth.IsContrR F →
+    LehmerMahler.Smyth.IsContrR D →
+      PowerSeries.constantCoeff G = 1 →
+        G ≠ 1 →
+          F = (PowerSeries.map (Int.castRingHom ℝ)) G * D →
+            0 < PowerSeries.constantCoeff D → PowerSeries.constantCoeff D ^ 3 + PowerSeries.constantCoeff D ^ 2 - 1 ≤ 0
+'LehmerMahler.Smyth.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.IsContr : PowerSeries ℂ → Prop
+'LehmerMahler.Smyth.IsContr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.isContr_one : LehmerMahler.Smyth.IsContr 1
+'LehmerMahler.Smyth.isContr_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.IsContr.mul : ∀ {h₁ h₂ : PowerSeries ℂ},
+  LehmerMahler.Smyth.IsContr h₁ → LehmerMahler.Smyth.IsContr h₂ → LehmerMahler.Smyth.IsContr (h₁ * h₂)
+'LehmerMahler.Smyth.IsContr.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.isContr_C : ∀ {a : ℂ}, ‖a‖ ≤ 1 → LehmerMahler.Smyth.IsContr (PowerSeries.C a)
+'LehmerMahler.Smyth.isContr_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coeff_zero_num : ∀ (α : ℂ) (w : PowerSeries ℂ),
+  (PowerSeries.coeff 0) ((PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α)) * w) =
+    -((starRingEnd ℂ) α * (PowerSeries.coeff 0) w)
+'LehmerMahler.Smyth.coeff_zero_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coeff_succ_num : ∀ (α : ℂ) (w : PowerSeries ℂ) (n : ℕ),
+  (PowerSeries.coeff (n + 1)) ((PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α)) * w) =
+    (PowerSeries.coeff n) w - (starRingEnd ℂ) α * (PowerSeries.coeff (n + 1)) w
+'LehmerMahler.Smyth.coeff_succ_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coeff_zero_den : ∀ (α : ℂ) (w : PowerSeries ℂ),
+  (PowerSeries.coeff 0) ((1 - PowerSeries.C α * PowerSeries.X) * w) = (PowerSeries.coeff 0) w
+'LehmerMahler.Smyth.coeff_zero_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coeff_succ_den : ∀ (α : ℂ) (w : PowerSeries ℂ) (n : ℕ),
+  (PowerSeries.coeff (n + 1)) ((1 - PowerSeries.C α * PowerSeries.X) * w) =
+    (PowerSeries.coeff (n + 1)) w - α * (PowerSeries.coeff n) w
+'LehmerMahler.Smyth.coeff_succ_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.constantCoeff_den : ∀ (α : ℂ), PowerSeries.constantCoeff (1 - PowerSeries.C α * PowerSeries.X) = 1
+'LehmerMahler.Smyth.constantCoeff_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.constantCoeff_num : ∀ (α : ℂ),
+  PowerSeries.constantCoeff (PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α)) = -(starRingEnd ℂ) α
+'LehmerMahler.Smyth.constantCoeff_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.normSq_tele : ∀ (α x y : ℂ),
+  Complex.normSq (x - (starRingEnd ℂ) α * y) + Complex.normSq y + Complex.normSq α * Complex.normSq x =
+    Complex.normSq (y - α * x) + Complex.normSq α * Complex.normSq y + Complex.normSq x
+'LehmerMahler.Smyth.normSq_tele' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.telescope : ∀ (α : ℂ) (w : PowerSeries ℂ) (N : ℕ),
+  ∑ n ∈ Finset.range (N + 1),
+        Complex.normSq ((PowerSeries.coeff n) ((PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α)) * w)) +
+      Complex.normSq ((PowerSeries.coeff N) w) =
+    ∑ n ∈ Finset.range (N + 1), Complex.normSq ((PowerSeries.coeff n) ((1 - PowerSeries.C α * PowerSeries.X) * w)) +
+      Complex.normSq α * Complex.normSq ((PowerSeries.coeff N) w)
+'LehmerMahler.Smyth.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.isContr_blaschke : ∀ {α : ℂ},
+  ‖α‖ ≤ 1 →
+    LehmerMahler.Smyth.IsContr
+      ((PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α)) * (1 - PowerSeries.C α * PowerSeries.X)⁻¹)
+'LehmerMahler.Smyth.isContr_blaschke' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.isContr_blaschke_inv : ∀ {α : ℂ},
+  1 ≤ ‖α‖ →
+    LehmerMahler.Smyth.IsContr
+      ((1 - PowerSeries.C α * PowerSeries.X) * (PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α))⁻¹)
+'LehmerMahler.Smyth.isContr_blaschke_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.factor_step_le : ∀ {A : Type u_1} [inst : CommRing A] {n d di N D f g : A},
+  di * d = 1 → N * g = f * D → n * N * g = n * di * f * (d * D)
+'LehmerMahler.Smyth.factor_step_le' depends on axioms: [propext]
+@LehmerMahler.Smyth.factor_step_gt : ∀ {A : Type u_1} [inst : CommRing A] {n d ni N D f g : A},
+  n * ni = 1 → N * g = f * D → n * N * (d * ni * g) = f * (d * D)
+'LehmerMahler.Smyth.factor_step_gt' depends on axioms: [propext]
+LehmerMahler.Smyth.exists_factor : ∀ (R : Multiset ℂ),
+  ∃ f g,
+    LehmerMahler.Smyth.IsContr f ∧
+      LehmerMahler.Smyth.IsContr g ∧
+        (Multiset.map (fun α => PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) α)) R).prod * g =
+            f * (Multiset.map (fun α => 1 - PowerSeries.C α * PowerSeries.X) R).prod ∧
+          ‖PowerSeries.constantCoeff g‖ * (Multiset.map (fun α => max 1 ‖α‖) R).prod = 1
+'LehmerMahler.Smyth.exists_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.reSeries : PowerSeries ℂ → PowerSeries ℝ
+'LehmerMahler.Smyth.reSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coeff_reSeries : ∀ (n : ℕ) (h : PowerSeries ℂ),
+  (PowerSeries.coeff n) (LehmerMahler.Smyth.reSeries h) = ((PowerSeries.coeff n) h).re
+'LehmerMahler.Smyth.coeff_reSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.constantCoeff_reSeries : ∀ (h : PowerSeries ℂ),
+  PowerSeries.constantCoeff (LehmerMahler.Smyth.reSeries h) = (PowerSeries.constantCoeff h).re
+'LehmerMahler.Smyth.constantCoeff_reSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.IsContr.re : ∀ {h : PowerSeries ℂ},
+  LehmerMahler.Smyth.IsContr h → LehmerMahler.Smyth.IsContrR (LehmerMahler.Smyth.reSeries h)
+'LehmerMahler.Smyth.IsContr.re' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.reSeries_intMap_mul : ∀ (G : PowerSeries ℤ) (g : PowerSeries ℂ),
+  LehmerMahler.Smyth.reSeries ((PowerSeries.map (Int.castRingHom ℂ)) G * g) =
+    (PowerSeries.map (Int.castRingHom ℝ)) G * LehmerMahler.Smyth.reSeries g
+'LehmerMahler.Smyth.reSeries_intMap_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.reverse_X_sub_C : ∀ (a : ℂ),
+  (Polynomial.X - Polynomial.C a).reverse = 1 - Polynomial.C a * Polynomial.X
+'LehmerMahler.Smyth.reverse_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.reverse_prod_X_sub_C : ∀ (R : Multiset ℂ),
+  (Multiset.map (fun a => Polynomial.X - Polynomial.C a) R).prod.reverse =
+    (Multiset.map (fun a => 1 - Polynomial.C a * Polynomial.X) R).prod
+'LehmerMahler.Smyth.reverse_prod_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coe_prod_num : ∀ (R : Multiset ℂ),
+  ↑(Multiset.map (fun a => Polynomial.X - Polynomial.C ((starRingEnd ℂ) a)) R).prod =
+    (Multiset.map (fun a => PowerSeries.X - PowerSeries.C ((starRingEnd ℂ) a)) R).prod
+'LehmerMahler.Smyth.coe_prod_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.coe_prod_den : ∀ (R : Multiset ℂ),
+  ↑(Multiset.map (fun a => 1 - Polynomial.C a * Polynomial.X) R).prod =
+    (Multiset.map (fun a => 1 - PowerSeries.C a * PowerSeries.X) R).prod
+'LehmerMahler.Smyth.coe_prod_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.two_le_abs_cast : ∀ {z : ℤ}, z ≠ 0 → ¬(z = 1 ∨ z = -1) → 2 ≤ |↑z|
+'LehmerMahler.Smyth.two_le_abs_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.Smyth.exists_real_factor : ∀ (P : Polynomial ℤ),
+  P.leadingCoeff = 1 ∨ P.leadingCoeff = -1 →
+    ∀ {G : PowerSeries ℤ} {s : ℤ},
+      s = 1 ∨ s = -1 →
+        G * ↑P.reverse = PowerSeries.C s * ↑P →
+          ∃ F D,
+            LehmerMahler.Smyth.IsContrR F ∧
+              LehmerMahler.Smyth.IsContrR D ∧
+                F = (PowerSeries.map (Int.castRingHom ℝ)) G * D ∧
+                  0 < PowerSeries.constantCoeff D ∧ PowerSeries.constantCoeff D * LehmerMahler.mahlerMeasure P = 1
+'LehmerMahler.Smyth.exists_real_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.Smyth.bound_of_unit_ends : ∀ {P : Polynomial ℤ},
+  P.leadingCoeff = 1 ∨ P.leadingCoeff = -1 →
+    P.coeff 0 = 1 ∨ P.coeff 0 = -1 →
+      ¬LehmerMahler.IsSignedSelfRecip P → LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.Smyth.bound_of_unit_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+LehmerMahler.smyth_theorem : LehmerMahler.SmythHypothesis
+'LehmerMahler.smyth_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional : ∀ {a d : ℕ},
+  0 < a →
+    a < d →
+      ∀ {a_d c a_0 : ℤ},
+        a_d ≠ 0 →
+          c ≠ 0 →
+            a_0 ≠ 0 →
+              have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;
+              LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.quadrinomial_equal_inner_barrier_unconditional : ∀ {a b d : ℕ},
+  0 < a →
+    a < b →
+      b < d →
+        ∀ {c₁ σ η : ℤ},
+          c₁ ≠ 0 →
+            σ * σ = 1 →
+              η * η = 1 →
+                ¬(a + b = d ∧ σ = η) →
+                  have P :=
+                    Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                      Polynomial.C σ;
+                  1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.quadrinomial_equal_inner_barrier_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.quadrinomial_height1_barrier_unconditional : ∀ {a b d : ℕ},
+  0 < a →
+    a < b →
+      b < d →
+        ∀ {c₂ c₁ σ : ℤ},
+          c₂ * c₂ = 1 →
+            c₁ * c₁ = 1 →
+              σ * σ = 1 →
+                have P :=
+                  Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a +
+                    Polynomial.C σ;
+                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P
+'LehmerMahler.quadrinomial_height1_barrier_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.self_inversive_below_theta0_unconditional : ∀ {P : Polynomial ℤ},
+  P.Monic →
+    ∀ {σ : ℤ},
+      σ = 1 ∨ σ = -1 →
+        P.coeff 0 = σ →
+          LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P
+'LehmerMahler.self_inversive_below_theta0_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LehmerMahler.prefilter_gcd_sound_unconditional : ∀ {P : Polynomial ℤ},
+  P.Monic →
+    ∀ {σ : ℤ},
+      σ = 1 ∨ σ = -1 →
+        P.coeff 0 = σ →
+          LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →
+            have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;
+            Q = 0
+'LehmerMahler.prefilter_gcd_sound_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

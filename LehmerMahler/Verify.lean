@@ -10,10 +10,11 @@ public import LehmerMahler
 /-!
 # LehmerMahler.Verify
 
-Pure-kernel declaration & axiom audit covering the 243 explicitly queried
-declarations across the five core modules of `LehmerMahler` (`Defs`, `Basic`,
-`SparsityAndPrefilter`, `Mod8SalemAndTwoBlock`, `LPCollapseAndSOS`), including
-all 59 compared theorems in `Challenge.lean` / `Solution.lean` (`comparator.json`).
+Pure-kernel declaration & axiom audit covering the 299 explicitly queried
+declarations across the seven core modules of `LehmerMahler` (`Defs`, `Basic`,
+`SparsityAndPrefilter`, `Mod8SalemAndTwoBlock`, `LPCollapseAndSOS`, `SmythKernel`,
+`Smyth`), including all 65 compared theorems in `Challenge.lean` / `Solution.lean`
+(`comparator.json`).
 
 Generated and checked by AI systems.
 -/
@@ -511,3 +512,117 @@ Generated and checked by AI systems.
 #print axioms LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths
 #check @LehmerMahler.deg8_barrier_crossing
 #print axioms LehmerMahler.deg8_barrier_crossing
+
+-- === Thematic group 5: Smyth's theorem (56 declarations: 21 SmythKernel.lean + 35 Smyth.lean) ===
+#check @LehmerMahler.Smyth.k1
+#print axioms LehmerMahler.Smyth.k1
+#check @LehmerMahler.Smyth.schur3
+#print axioms LehmerMahler.Smyth.schur3
+#check @LehmerMahler.Smyth.caseA_fin
+#print axioms LehmerMahler.Smyth.caseA_fin
+#check @LehmerMahler.Smyth.caseA_arith
+#print axioms LehmerMahler.Smyth.caseA_arith
+#check @LehmerMahler.Smyth.a_step
+#print axioms LehmerMahler.Smyth.a_step
+#check @LehmerMahler.Smyth.fin_a2
+#print axioms LehmerMahler.Smyth.fin_a2
+#check @LehmerMahler.Smyth.b_step
+#print axioms LehmerMahler.Smyth.b_step
+#check @LehmerMahler.Smyth.fin_b2
+#print axioms LehmerMahler.Smyth.fin_b2
+#check @LehmerMahler.Smyth.caseB_arith
+#print axioms LehmerMahler.Smyth.caseB_arith
+#check @LehmerMahler.Smyth.int_cast_ge_one_or_le
+#print axioms LehmerMahler.Smyth.int_cast_ge_one_or_le
+#check @LehmerMahler.Smyth.int_cast_pm_one
+#print axioms LehmerMahler.Smyth.int_cast_pm_one
+#check @LehmerMahler.Smyth.int_cast_ge_one_or_nonpos
+#print axioms LehmerMahler.Smyth.int_cast_ge_one_or_nonpos
+#check @LehmerMahler.Smyth.Compress
+#print axioms LehmerMahler.Smyth.Compress
+#check @LehmerMahler.Smyth.Compress.two
+#print axioms LehmerMahler.Smyth.Compress.two
+#check @LehmerMahler.Smyth.Compress.three
+#print axioms LehmerMahler.Smyth.Compress.three
+#check @LehmerMahler.Smyth.Compress.four
+#print axioms LehmerMahler.Smyth.Compress.four
+#check @LehmerMahler.Smyth.sum_range_support
+#print axioms LehmerMahler.Smyth.sum_range_support
+#check @LehmerMahler.Smyth.core_seq
+#print axioms LehmerMahler.Smyth.core_seq
+#check @LehmerMahler.Smyth.IsContrR
+#print axioms LehmerMahler.Smyth.IsContrR
+#check @LehmerMahler.Smyth.IsContrR.compress
+#print axioms LehmerMahler.Smyth.IsContrR.compress
+#check @LehmerMahler.Smyth.core
+#print axioms LehmerMahler.Smyth.core
+#check @LehmerMahler.Smyth.IsContr
+#print axioms LehmerMahler.Smyth.IsContr
+#check @LehmerMahler.Smyth.isContr_one
+#print axioms LehmerMahler.Smyth.isContr_one
+#check @LehmerMahler.Smyth.IsContr.mul
+#print axioms LehmerMahler.Smyth.IsContr.mul
+#check @LehmerMahler.Smyth.isContr_C
+#print axioms LehmerMahler.Smyth.isContr_C
+#check @LehmerMahler.Smyth.coeff_zero_num
+#print axioms LehmerMahler.Smyth.coeff_zero_num
+#check @LehmerMahler.Smyth.coeff_succ_num
+#print axioms LehmerMahler.Smyth.coeff_succ_num
+#check @LehmerMahler.Smyth.coeff_zero_den
+#print axioms LehmerMahler.Smyth.coeff_zero_den
+#check @LehmerMahler.Smyth.coeff_succ_den
+#print axioms LehmerMahler.Smyth.coeff_succ_den
+#check @LehmerMahler.Smyth.constantCoeff_den
+#print axioms LehmerMahler.Smyth.constantCoeff_den
+#check @LehmerMahler.Smyth.constantCoeff_num
+#print axioms LehmerMahler.Smyth.constantCoeff_num
+#check @LehmerMahler.Smyth.normSq_tele
+#print axioms LehmerMahler.Smyth.normSq_tele
+#check @LehmerMahler.Smyth.telescope
+#print axioms LehmerMahler.Smyth.telescope
+#check @LehmerMahler.Smyth.isContr_blaschke
+#print axioms LehmerMahler.Smyth.isContr_blaschke
+#check @LehmerMahler.Smyth.isContr_blaschke_inv
+#print axioms LehmerMahler.Smyth.isContr_blaschke_inv
+#check @LehmerMahler.Smyth.factor_step_le
+#print axioms LehmerMahler.Smyth.factor_step_le
+#check @LehmerMahler.Smyth.factor_step_gt
+#print axioms LehmerMahler.Smyth.factor_step_gt
+#check @LehmerMahler.Smyth.exists_factor
+#print axioms LehmerMahler.Smyth.exists_factor
+#check @LehmerMahler.Smyth.reSeries
+#print axioms LehmerMahler.Smyth.reSeries
+#check @LehmerMahler.Smyth.coeff_reSeries
+#print axioms LehmerMahler.Smyth.coeff_reSeries
+#check @LehmerMahler.Smyth.constantCoeff_reSeries
+#print axioms LehmerMahler.Smyth.constantCoeff_reSeries
+#check @LehmerMahler.Smyth.IsContr.re
+#print axioms LehmerMahler.Smyth.IsContr.re
+#check @LehmerMahler.Smyth.reSeries_intMap_mul
+#print axioms LehmerMahler.Smyth.reSeries_intMap_mul
+#check @LehmerMahler.Smyth.reverse_X_sub_C
+#print axioms LehmerMahler.Smyth.reverse_X_sub_C
+#check @LehmerMahler.Smyth.reverse_prod_X_sub_C
+#print axioms LehmerMahler.Smyth.reverse_prod_X_sub_C
+#check @LehmerMahler.Smyth.coe_prod_num
+#print axioms LehmerMahler.Smyth.coe_prod_num
+#check @LehmerMahler.Smyth.coe_prod_den
+#print axioms LehmerMahler.Smyth.coe_prod_den
+#check @LehmerMahler.Smyth.two_le_abs_cast
+#print axioms LehmerMahler.Smyth.two_le_abs_cast
+#check @LehmerMahler.Smyth.exists_real_factor
+#print axioms LehmerMahler.Smyth.exists_real_factor
+#check @LehmerMahler.Smyth.bound_of_unit_ends
+#print axioms LehmerMahler.Smyth.bound_of_unit_ends
+#check @LehmerMahler.smyth_theorem
+#print axioms LehmerMahler.smyth_theorem
+#check @LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional
+#print axioms LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional
+#check @LehmerMahler.quadrinomial_equal_inner_barrier_unconditional
+#print axioms LehmerMahler.quadrinomial_equal_inner_barrier_unconditional
+#check @LehmerMahler.quadrinomial_height1_barrier_unconditional
+#print axioms LehmerMahler.quadrinomial_height1_barrier_unconditional
+#check @LehmerMahler.self_inversive_below_theta0_unconditional
+#print axioms LehmerMahler.self_inversive_below_theta0_unconditional
+#check @LehmerMahler.prefilter_gcd_sound_unconditional
+#print axioms LehmerMahler.prefilter_gcd_sound_unconditional

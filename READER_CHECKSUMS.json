@@ -1,25 +1,7 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
-    {
-      "path": ".zenodo.json",
-      "source_sha256": "6e4379fbbeb997a7d439ae9fb7ff034d38ac0d473aed3ff9f65e6d94e4259642",
-      "source_lines": 61,
-      "reader_sha256": "05a048de257665b31a4f7a1bb73e1c10db2b4c80e12dc274328a3222b1ad4469",
-      "reader_lines": 126,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "LehmerMahler.lean",
-      "source_sha256": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
-      "source_lines": 55,
-      "reader_sha256": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
-      "reader_lines": 55,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "e3199d1f0d34ae64cae0c68f3059fbf8334523999ce86d36237e12ffb075043a",
-      "dossier_code_sha256": "524f66a71b8e210f4adc8fb7acdccdec38184c1144b8c3a0e32f0b2fdf2ed273"
-    },
     {
       "path": "LehmerMahler/Basic.lean",
       "source_sha256": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
@@ -28,7 +10,109 @@
       "reader_lines": 1799,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "9911b794801f50666cf6f9e5ff569f592a44327cd343e703f5530a4e8a28e8e4",
-      "dossier_code_sha256": "b7b660c96aab019105890bd59f9c203cd594510f220144af1a7c4134acb828e2"
+      "dossier_code_sha256": "e01a10f32df8c013647a1b48610a0c8b27a2c094a37065d37d52454238e0392a",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "mod_doc"
+        ],
+        [
+          564,
+          false,
+          "mod_doc"
+        ],
+        [
+          793,
+          false,
+          "decl_doc"
+        ],
+        [
+          886,
+          false,
+          "decl_doc"
+        ],
+        [
+          893,
+          false,
+          "decl_doc"
+        ],
+        [
+          964,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "mod_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          1112,
+          false,
+          "decl_doc"
+        ],
+        [
+          1145,
+          false,
+          "decl_doc"
+        ],
+        [
+          1185,
+          false,
+          "decl_doc"
+        ],
+        [
+          1226,
+          false,
+          "decl_doc"
+        ],
+        [
+          1451,
+          false,
+          "mod_doc"
+        ],
+        [
+          1451,
+          false,
+          "decl_doc"
+        ],
+        [
+          1565,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "LehmerMahler/LPCollapseAndSOS.lean",
@@ -38,7 +122,334 @@
       "reader_lines": 3350,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "825b347463deb678d7da587d11cf79d8f906a15a753f02093866bdc01a8e03ac",
-      "dossier_code_sha256": "1b147fafb961a34c42ed257f04f7ec079d3c0cf4f6174a5763103044640d95c0"
+      "dossier_code_sha256": "f3e547a1b3ecd7137421f371d717e1951cca1936d43c3d1e6f3b88447f9d523f",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          675,
+          false,
+          "decl_doc"
+        ],
+        [
+          730,
+          false,
+          "mod_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          786,
+          false,
+          "decl_doc"
+        ],
+        [
+          946,
+          false,
+          "decl_doc"
+        ],
+        [
+          996,
+          false,
+          "decl_doc"
+        ],
+        [
+          1004,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1234,
+          false,
+          "decl_doc"
+        ],
+        [
+          1655,
+          false,
+          "decl_doc"
+        ],
+        [
+          1830,
+          false,
+          "decl_doc"
+        ],
+        [
+          1900,
+          false,
+          "mod_doc"
+        ],
+        [
+          1934,
+          false,
+          "decl_doc"
+        ],
+        [
+          2050,
+          false,
+          "decl_doc"
+        ],
+        [
+          2053,
+          false,
+          "decl_doc"
+        ],
+        [
+          2249,
+          false,
+          "decl_doc"
+        ],
+        [
+          2336,
+          false,
+          "decl_doc"
+        ],
+        [
+          2366,
+          false,
+          "decl_doc"
+        ],
+        [
+          2410,
+          false,
+          "decl_doc"
+        ],
+        [
+          2412,
+          false,
+          "decl_doc"
+        ],
+        [
+          2415,
+          false,
+          "decl_doc"
+        ],
+        [
+          2417,
+          false,
+          "decl_doc"
+        ],
+        [
+          2423,
+          false,
+          "decl_doc"
+        ],
+        [
+          2425,
+          false,
+          "decl_doc"
+        ],
+        [
+          2512,
+          false,
+          "decl_doc"
+        ],
+        [
+          2543,
+          false,
+          "decl_doc"
+        ],
+        [
+          2552,
+          false,
+          "decl_doc"
+        ],
+        [
+          2584,
+          false,
+          "mod_doc"
+        ],
+        [
+          2600,
+          false,
+          "decl_doc"
+        ],
+        [
+          2605,
+          false,
+          "decl_doc"
+        ],
+        [
+          2610,
+          false,
+          "decl_doc"
+        ],
+        [
+          2615,
+          false,
+          "decl_doc"
+        ],
+        [
+          2617,
+          false,
+          "decl_doc"
+        ],
+        [
+          2620,
+          false,
+          "decl_doc"
+        ],
+        [
+          2650,
+          false,
+          "decl_doc"
+        ],
+        [
+          2656,
+          false,
+          "decl_doc"
+        ],
+        [
+          2659,
+          false,
+          "decl_doc"
+        ],
+        [
+          2666,
+          false,
+          "decl_doc"
+        ],
+        [
+          2711,
+          false,
+          "decl_doc"
+        ],
+        [
+          2717,
+          false,
+          "decl_doc"
+        ],
+        [
+          2720,
+          false,
+          "decl_doc"
+        ],
+        [
+          2727,
+          false,
+          "decl_doc"
+        ],
+        [
+          2772,
+          false,
+          "decl_doc"
+        ],
+        [
+          2778,
+          false,
+          "decl_doc"
+        ],
+        [
+          2781,
+          false,
+          "decl_doc"
+        ],
+        [
+          2788,
+          false,
+          "decl_doc"
+        ],
+        [
+          2833,
+          false,
+          "decl_doc"
+        ],
+        [
+          2839,
+          false,
+          "decl_doc"
+        ],
+        [
+          2842,
+          false,
+          "decl_doc"
+        ],
+        [
+          2849,
+          false,
+          "decl_doc"
+        ],
+        [
+          2893,
+          false,
+          "mod_doc"
+        ],
+        [
+          2893,
+          false,
+          "decl_doc"
+        ],
+        [
+          2896,
+          false,
+          "decl_doc"
+        ],
+        [
+          2899,
+          false,
+          "decl_doc"
+        ],
+        [
+          2903,
+          false,
+          "decl_doc"
+        ],
+        [
+          2998,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "LehmerMahler/Mod8SalemAndTwoBlock.lean",
@@ -48,38 +459,140 @@
       "reader_lines": 894,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "d67b795f1c3253798d2373b876b07260afc271b165837c85949af001babd0cde",
-      "dossier_code_sha256": "1bd766904ac2757cb56bb66fec748a2057fdf50b1df838224bdf4e33a0b40cd2"
+      "dossier_code_sha256": "820755e6504aa8df29af6515e5831cf27bab197f4e3b1d5449480a31575d9cc3",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "mod_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          438,
+          false,
+          "mod_doc"
+        ],
+        [
+          438,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          772,
+          false,
+          "decl_doc"
+        ],
+        [
+          779,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "LehmerMahler/fidelity.json",
-      "source_sha256": "3dc93563f0ee8fa444cf8ce17f1e82160c50161d094cab3a0fdbdf504f36d551",
-      "source_lines": 1043,
-      "reader_sha256": "b8cc5138fbaba05ab3b6275178b08af004e81b57d66279214130589a0d1ebfab",
-      "reader_lines": 932,
+      "source_sha256": "ff4dc98dbfaa3f877608628529536f0b57a3fd0ad4230cf3ad9cd6f210ed4d87",
+      "source_lines": 1518,
+      "reader_sha256": "68c6b8683b13548bff5bc3ba1856eab3cb1735a83fbde5fee519ccd5e3bc8827",
+      "reader_lines": 1108,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
-      "source_sha256": "d2bd7f72ac8af2cf72654da1b0acb8b51e80074369e9b794be34a74de6a583b6",
-      "source_lines": 4812,
-      "reader_sha256": "4dbd689253353a0c3aba97e46484d8bc89939c78255057c6c73d60cdc3883ddd",
-      "reader_lines": 4593,
+      "source_sha256": "e763bdfe604908be6fcf28f049859a58ad17a67215021d453b6cbfc99f3edfae",
+      "source_lines": 5360,
+      "reader_sha256": "2aa410db18a2e474e2c292d3b514458d09e94cb83e3f50168784be9a46e2a9a4",
+      "reader_lines": 5100,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "71113046970b83185cb471f78edbae32ea46edd528a6bbe52262d8e8a4146ac5",
-      "source_lines": 56,
-      "reader_sha256": "0abbd13a8ff2c551e397d457f0910a885f70c46c99cd71caaa72dd420c408825",
-      "reader_lines": 58,
+      "source_sha256": "dc5af5f68cee5c1b1758925c23e92f4dd02bb1349a5be62aa00ee267b2a1ea59",
+      "source_lines": 57,
+      "reader_sha256": "f59891b77adc2df228635a2c5f13284948b17e7d2d6995dc26c65a7acff85ad2",
+      "reader_lines": 59,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "771a323fee5d082ff748218bbc814a58bcf2c634de77ff1d90c594b1d59f94ee",
-      "source_lines": 414,
-      "reader_sha256": "6734f33fdd7eb3da33521d90d84de3c556c7210e5c54407bb1efc984f78878eb",
-      "reader_lines": 414,
+      "source_sha256": "59724699265dc090c2b9a6cc0ab4b5776b95c41ec293f0a742bf56b5ac145ef6",
+      "source_lines": 426,
+      "reader_sha256": "76f807924beb233d740c857c0c66b0cd6cdba9bb94c1d083c2a5ab41958696f8",
+      "reader_lines": 426,
       "summary": "standalone reader metadata export"
     },
     {

@@ -25,11 +25,13 @@ public import Mathlib.Topology.UniformSpace.Compact
 /-!
 # Palomar Challenge: Lehmer Mahler Measure Sparsity Barriers, Mod-8 Salem Congruences, & Universal `d = 12` Continuous-LP Collapse
 
-Standalone specification for the 59 compared theorems of `LehmerMahler` (`comparator.json`):
+Standalone specification for the 65 compared theorems of `LehmerMahler` (`comparator.json`):
 - 37 pure-term, tactic-free definitions matching `LehmerMahler` identically.
-- All 59 compared theorems covering Lemma 1.1, Theorem 1A, Theorem 1B, Lemma 1.2,
+- All 65 compared theorems covering Lemma 1.1, Theorem 1A, Theorem 1B, Lemma 1.2,
   Proposition 1C witnesses, Theorem 2A, Theorem 2B, Theorem 3A, Theorem 3B (including
-  the single-copy `N = 1` degree bounds at `B = 1, 2, 4, 6, 8`), and Theorem 3C,
+  the single-copy `N = 1` degree bounds at `B = 1, 2, 4, 6, 8`), Theorem 3C, Smyth's
+  theorem (`smyth_theorem : SmythHypothesis`), and the five restatements of the
+  `SmythHypothesis`-conditional theorems without that hypothesis,
   with `sorry` stubs only in theorem bodies.
 
 Generated and checked by AI systems.
@@ -224,7 +226,7 @@ def singleCopyB8Deg50CertNodes : List (ℤ × ℕ × ℕ) :=
     (233, 120, 1),
     (59, 30, 1) ]
 
-/-! ## Compared Theorems (59 Statements) -/
+/-! ## Compared Theorems (65 Statements) -/
 
 theorem log_mahlerMeasure_eq_circleAverage {P : Polynomial ℤ} (hP : P ≠ 0) :
     Real.log (mahlerMeasure P) = circleAverage (fun z : ℂ => Real.log ‖aeval z P‖) 0 1 := by
@@ -674,6 +676,53 @@ theorem singleCopyB8Deg50_lp_collapse (w : ℕ → ℝ) (M : ℝ)
           |aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧
     (1 : ℝ) ≤ (∏ n ∈ cyclotomicOrdersB8.toFinset,
       |aeval (gammaSub : ℝ) (cyclotomicTracePoly n)| ^ w n) * M ^ 24 := by
+  sorry
+
+/-! ## Smyth's Theorem and the Hypothesis-Free Restatements (6 Statements) -/
+
+/-- **Smyth's theorem** (Smyth 1971): every irreducible `P ∈ ℤ[X]` with `P(0) ≠ 0` that is
+neither `P*` nor `-P*` has `θ₀ ≤ M(P)`. -/
+theorem smyth_theorem : SmythHypothesis := by
+  sorry
+
+/-- `trinomial_mahlerMeasure_barrier` without the hypothesis `SmythHypothesis`. -/
+theorem trinomial_mahlerMeasure_barrier_unconditional
+    {a d : ℕ} (ha : 0 < a) (had : a < d)
+    {a_d c a_0 : ℤ} (had_ne : a_d ≠ 0) (hc : c ≠ 0) (ha0_ne : a_0 ≠ 0) :
+    let P : Polynomial ℤ := C a_d * X ^ d + C c * X ^ a + C a_0
+    mahlerMeasure P = 1 ∨ theta0 ≤ mahlerMeasure P := by
+  sorry
+
+/-- `quadrinomial_equal_inner_barrier` without the hypothesis `SmythHypothesis`. -/
+theorem quadrinomial_equal_inner_barrier_unconditional
+    {a b d : ℕ} (ha : 0 < a) (hab : a < b) (hbd : b < d)
+    {c₁ σ η : ℤ} (hc₁ : c₁ ≠ 0) (hσ : σ * σ = 1) (hη : η * η = 1)
+    (hnot : ¬ (a + b = d ∧ σ = η)) :
+    let P : Polynomial ℤ := X ^ d + C (η * c₁) * X ^ b + C c₁ * X ^ a + C σ
+    1 < mahlerMeasure P ∧ theta0 ≤ mahlerMeasure P := by
+  sorry
+
+/-- `quadrinomial_height1_barrier` without the hypothesis `SmythHypothesis`. -/
+theorem quadrinomial_height1_barrier_unconditional
+    {a b d : ℕ} (ha : 0 < a) (hab : a < b) (hbd : b < d)
+    {c₂ c₁ σ : ℤ} (hc₂ : c₂ * c₂ = 1) (hc₁ : c₁ * c₁ = 1) (hσ : σ * σ = 1) :
+    let P : Polynomial ℤ := X ^ d + C c₂ * X ^ b + C c₁ * X ^ a + C σ
+    mahlerMeasure P = 1 ∨ theta0 ≤ mahlerMeasure P := by
+  sorry
+
+/-- `self_inversive_below_theta0` without the hypothesis `SmythHypothesis`. -/
+theorem self_inversive_below_theta0_unconditional
+    {P : Polynomial ℤ} (hmon : P.Monic) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
+    (hP0 : P.coeff 0 = σ) (hMlt : mahlerMeasure P < theta0) :
+    recipPoly P = C σ * P := by
+  sorry
+
+/-- `prefilter_gcd_sound` without the hypothesis `SmythHypothesis`. -/
+theorem prefilter_gcd_sound_unconditional
+    {P : Polynomial ℤ} (hmon : P.Monic) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
+    (hP0 : P.coeff 0 = σ) (hMlt : mahlerMeasure P < theta0) :
+    let Q : Polynomial ℤ := C σ * P - recipPoly P
+    Q = 0 := by
   sorry
 
 end LehmerMahler

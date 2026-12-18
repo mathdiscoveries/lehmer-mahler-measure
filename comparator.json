@@ -60,7 +60,13 @@
     "LehmerMahler.singleCopyB2Deg16_lp_collapse",
     "LehmerMahler.singleCopyB4Deg20_lp_collapse",
     "LehmerMahler.singleCopyB6Deg26_lp_collapse",
-    "LehmerMahler.singleCopyB8Deg50_lp_collapse"
+    "LehmerMahler.singleCopyB8Deg50_lp_collapse",
+    "LehmerMahler.smyth_theorem",
+    "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional",
+    "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional",
+    "LehmerMahler.quadrinomial_height1_barrier_unconditional",
+    "LehmerMahler.self_inversive_below_theta0_unconditional",
+    "LehmerMahler.prefilter_gcd_sound_unconditional"
   ],
   "definition_names": [],
   "permitted_axioms": [

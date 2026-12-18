@@ -1,13 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "LehmerMahler/Verify.lean",
-  "declarations_verified": 243,
-  "axioms_stdout_sha256": "25df07a7ac4598cd2ca1fe32b90b327009ff2b10c3350b9f4ff6497151f69f7a",
+  "declarations_verified": 299,
+  "axioms_stdout_sha256": "409f612a02a76a1931656781e40a3ad8bcf7b58aa1795646f7e89a353d0da25a",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 116,
+      "line": 118,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.IsNormalizedSalemPoly",
       "api": ".natDegree",
@@ -23,7 +23,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 110,
+      "line": 112,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.IsNormalizedSalemTrace",
       "api": ".natDegree",
@@ -39,7 +39,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 111,
+      "line": 113,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.IsNormalizedSalemTrace",
       "snippet": "∃ (γ₁ : ℝ) (γs : Fin (m - 1) → ℝ),",
@@ -53,7 +53,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 484,
+      "line": 486,
       "kind": "division_operator",
       "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
       "snippet": "(1 / π) * ∫ θ in (0 : ℝ)..π, Real.log |aeval (2 * Real.cos θ) Ψ| =",
@@ -68,7 +68,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 484,
+      "line": 486,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure",
       "api": "Real.log",
@@ -86,7 +86,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 489,
+      "line": 491,
       "kind": "division_operator",
       "declaration": "LehmerMahler.arcsine_jensen_nonneg",
       "snippet": "0 ≤ (1 / π) * ∫ θ in (0 : ℝ)..π, Real.log |aeval (2 * Real.cos θ) Ψ|",
@@ -101,7 +101,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 489,
+      "line": 491,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.arcsine_jensen_nonneg",
       "api": "Real.log",
@@ -117,7 +117,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 135,
+      "line": 137,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.cyclotomicTracePoly",
       "snippet": "if n = 1 then X - 2",
@@ -128,7 +128,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 529,
+      "line": 531,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one",
       "snippet": "(X - C γ₁) * ∏ i : Fin 4, (X - C (γs i)))",
@@ -139,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 608,
+      "line": 610,
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_barrier_crossing",
       "snippet": "(6 : ℝ) / 5 < mahlerMeasure P ∧ omega0 < mahlerMeasure P",
@@ -154,7 +154,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 598,
+      "line": 600,
       "kind": "division_operator",
       "declaration": "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths",
       "snippet": "(6 : ℝ) / 5 < mahlerMeasure P ∧ omega0 < mahlerMeasure P",
@@ -183,7 +183,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 511,
+      "line": 513,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
       "api": ".natDegree",
@@ -200,7 +200,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 519,
+      "line": 521,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.finite_resultant_cone_impossibility",
       "snippet": "((m - 1 : ℕ) : ℝ) * (∑ j : Fin J, c j * Real.log |aeval u (Ψs j)|)",
@@ -214,7 +214,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 503,
+      "line": 505,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.finite_resultant_cone_pos_sup",
       "api": ".natDegree",
@@ -231,7 +231,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 89,
+      "line": 91,
       "kind": "division_operator",
       "declaration": "LehmerMahler.gammaSub",
       "snippet": "def gammaSub : ℚ := 2026417 / 1000000",
@@ -246,7 +246,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 91,
+      "line": 93,
       "kind": "division_operator",
       "declaration": "LehmerMahler.gammaSup",
       "snippet": "def gammaSup : ℚ := 2026418 / 1000000",
@@ -261,7 +261,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 370,
+      "line": 372,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.height1_pentanomial_selfRecip_canonical",
       "snippet": "d = 2 * b ∧ σ = 1 ∧ c = 2 * b - a ∧ c₃ = c₁ ∧",
@@ -275,7 +275,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 256,
+      "line": 258,
       "kind": "division_operator",
       "declaration": "LehmerMahler.lehmerTracePoly_eval_gammaSub",
       "snippet": "aeval gammaSub lehmerTracePoly = -(37717322096892811638008143 : ℚ) / 10 ^ 30",
@@ -304,7 +304,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 265,
+      "line": 267,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.lehmerTracePoly_roots_structure",
       "snippet": "(X - C γ₁) * ∏ i : Fin 4, (X - C (γs i)) ∧",
@@ -315,7 +315,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 230,
+      "line": 232,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.log_mahlerMeasure_eq_circleAverage",
       "api": "Real.log",
@@ -330,7 +330,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 270,
+      "line": 272,
       "kind": "division_operator",
       "declaration": "LehmerMahler.omega0_gt_lo",
       "snippet": "theorem omega0_gt_lo : (1176280 : ℝ) / 1000000 < omega0",
@@ -345,7 +345,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 273,
+      "line": 275,
       "kind": "division_operator",
       "declaration": "LehmerMahler.omega0_lt_hi",
       "snippet": "theorem omega0_lt_hi : omega0 < (1176281 : ℝ) / 1000000",
@@ -360,7 +360,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 276,
+      "line": 278,
       "kind": "division_operator",
       "declaration": "LehmerMahler.omega0_lt_six_fifths",
       "snippet": "theorem omega0_lt_six_fifths : omega0 < (6 : ℝ) / 5",
@@ -375,7 +375,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 249,
+      "line": 251,
       "kind": "division_operator",
       "declaration": "LehmerMahler.plasticPoly_mahlerMeasure_bracket",
       "snippet": "(1324717 : ℝ) / 1000000 < r ∧",
@@ -390,7 +390,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 377,
+      "line": 379,
       "kind": "division_operator",
       "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
       "snippet": "(hMlt : mahlerMeasure R < (1324718 : ℝ) / 1000000) :",
@@ -405,7 +405,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 376,
+      "line": 378,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.prefilter_eval_four_lower_bound",
       "api": ".natDegree",
@@ -421,7 +421,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 319,
+      "line": 321,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.quadrinomial_diff_factorization",
       "snippet": "C σ * P - recipPoly P =",
@@ -435,7 +435,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 332,
+      "line": 334,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.quadrinomial_height1_selfRecip_factor",
       "snippet": "P = (X ^ (d - a) + C c₁) * (X ^ a + C (σ * c₁)) ∧ mahlerMeasure P = 1",
@@ -449,7 +449,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 57,
+      "line": 59,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.recipFromTrace",
       "snippet": "∑ j ∈ Finset.range (m + 1), C (Q.coeff j) * X ^ (m - j) * (X ^ 2 + 1) ^ j",
@@ -463,7 +463,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 582,
+      "line": 584,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB1Deg8_cert",
       "snippet": "|aeval ((-41 : ℝ) / 30) (cyclotomicTracePoly 1)| ^ 3 ∧",
@@ -478,7 +478,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 623,
+      "line": 625,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB2Deg16_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -493,7 +493,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 640,
+      "line": 642,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB4Deg20_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -508,7 +508,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 657,
+      "line": 659,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB6Deg26_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -523,7 +523,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 674,
+      "line": 676,
       "kind": "division_operator",
       "declaration": "LehmerMahler.singleCopyB8Deg50_lp_collapse",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod) ∧",
@@ -538,7 +538,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 279,
+      "line": 281,
       "kind": "division_operator",
       "declaration": "LehmerMahler.six_fifths_lt_theta0",
       "snippet": "theorem six_fifths_lt_theta0 : (6 : ℝ) / 5 < theta0",
@@ -553,7 +553,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 499,
+      "line": 501,
       "kind": "division_operator",
       "declaration": "LehmerMahler.theta_excision_duality",
       "snippet": "(∀ j : Fin J, κ ≤ (1 / (volume E).toReal) * ∫ θ in E, Real.log |aeval (2 * Real.cos θ) (Ψs j)|)",
@@ -568,7 +568,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 493,
+      "line": 495,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.theta_excision_duality",
       "api": ".natDegree",
@@ -588,7 +588,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 496,
+      "line": 498,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.theta_excision_duality",
       "snippet": "E ⊆ Set.Icc δ (π - δ) ∧",
@@ -599,7 +599,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 66,
+      "line": 68,
       "kind": "division_operator",
       "declaration": "LehmerMahler.tracePoly",
       "snippet": "tracePolyAux (P.natDegree / 2) P",
@@ -614,7 +614,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 66,
+      "line": 68,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.tracePoly",
       "api": ".natDegree",
@@ -630,7 +630,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 63,
+      "line": 65,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.tracePolyAux",
       "snippet": "C c * X ^ (m + 1) + tracePolyAux m ((P - C c * (X ^ 2 + 1) ^ (m + 1)).divX)",
@@ -641,7 +641,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 297,
+      "line": 299,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.trinomial_unit_dichotomy",
       "snippet": "P = C a_d * Polynomial.expand ℤ a (X ^ 2 + C (a_d * c) * X - 1)) ∨",
@@ -655,7 +655,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 132,
+      "line": 134,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.twoBlockPoly",
       "snippet": "(X ^ (2 * m - a) + C ε) * (X ^ a + C ε) + C c * X ^ m",
@@ -669,7 +669,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 468,
+      "line": 470,
       "kind": "division_operator",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "snippet": "(|(c : ℝ)| + Real.sqrt ((c : ℝ) ^ 2 - 16)) / 2 ≤ mahlerMeasure (twoBlockPoly m a ε c)",
@@ -684,7 +684,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 468,
+      "line": 470,
       "kind": "junk_value_api",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "api": "Real.sqrt",
@@ -699,7 +699,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 468,
+      "line": 470,
       "kind": "nat_truncating_sub",
       "declaration": "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound",
       "snippet": "(|(c : ℝ)| + Real.sqrt ((c : ℝ) ^ 2 - 16)) / 2 ≤ mahlerMeasure (twoBlockPoly m a ε c)",
@@ -710,7 +710,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 569,
+      "line": 571,
       "kind": "division_operator",
       "declaration": "LehmerMahler.universalD12Cert_sound_B8",
       "snippet": "|aeval ((t.1 : ℝ) / (t.2.1 : ℝ)) (cyclotomicTracePoly n)| ^ t.2.2).prod",
@@ -758,11 +758,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 59,
-    "exact_lean_claims": 59,
+    "total_claims": 65,
+    "exact_lean_claims": 65,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 59,
+      "exact": 65,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
@@ -1014,11 +1014,70 @@
       "LehmerMahler.sos_deg8_real_bound": "∀ (u : Real), Real.instLE.le (instHMul.hMul (instHPow.hPow (instHSub.hSub 2 u) 3) (instHAdd.hAdd 2 u)) 27",
       "LehmerMahler.sos_deg8_rational_clearance": "And   (Eq     (instHMul.hMul (instHMul.hMul (instHPow.hPow (instHSub.hSub (61 / 30) 2) 3) (instHAdd.hAdd (61 / 30) 2))       (instHPow.hPow 27 3))     (29403 / 10000))   (Rat.instLT.lt (29403 / 10000) 3)",
       "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths": "∀ {P : Polynomial Int},   LehmerMahler.IsNormalizedSalemPoly P 4 →     And (Real.instLT.lt (6 / 5) (LehmerMahler.mahlerMeasure P))       (Real.instLT.lt LehmerMahler.omega0 (LehmerMahler.mahlerMeasure P))",
-      "LehmerMahler.deg8_barrier_crossing": "∀ {P : Polynomial Int},   Or (Int.instLEInt.le 2 (abs P.leadingCoeff))       (Or (LehmerMahler.IsNormalizedSalemPoly P 4)         (Or (LehmerMahler.IsNormalizedSalemPoly (Polynomial.instNeg.neg P) 4)           (Or (LehmerMahler.IsNormalizedSalemPoly (P.comp (Polynomial.instNeg.neg Polynomial.X)) 4)             (LehmerMahler.IsNormalizedSalemPoly ((Polynomial.instNeg.neg P).comp (Polynomial.instNeg.neg Polynomial.X))               4)))) →     And (Real.instLT.lt (6 / 5) (LehmerMahler.mahlerMeasure P))       (Real.instLT.lt LehmerMahler.omega0 (LehmerMahler.mahlerMeasure P))"
+      "LehmerMahler.deg8_barrier_crossing": "∀ {P : Polynomial Int},   Or (Int.instLEInt.le 2 (abs P.leadingCoeff))       (Or (LehmerMahler.IsNormalizedSalemPoly P 4)         (Or (LehmerMahler.IsNormalizedSalemPoly (Polynomial.instNeg.neg P) 4)           (Or (LehmerMahler.IsNormalizedSalemPoly (P.comp (Polynomial.instNeg.neg Polynomial.X)) 4)             (LehmerMahler.IsNormalizedSalemPoly ((Polynomial.instNeg.neg P).comp (Polynomial.instNeg.neg Polynomial.X))               4)))) →     And (Real.instLT.lt (6 / 5) (LehmerMahler.mahlerMeasure P))       (Real.instLT.lt LehmerMahler.omega0 (LehmerMahler.mahlerMeasure P))",
+      "LehmerMahler.Smyth.k1": "∀ {c h : Real},   Real.instLT.lt 0 c →     (∀ (x0 x1 : Real),         Real.instLE.le           (instHAdd.hAdd (instHPow.hPow (instHMul.hMul c x0) 2)             (instHPow.hPow (instHAdd.hAdd (instHMul.hMul h x0) (instHMul.hMul c x1)) 2))           (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2))) →       And (Real.instLE.le c 1)         (Real.instLE.le (instHPow.hPow h 2) (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow c 2)) 2))",
+      "LehmerMahler.Smyth.schur3": "∀ {c p q u : Real},   Eq u (instHSub.hSub 1 (instHPow.hPow c 2)) →     Real.instLT.lt 0 u →       Real.instLE.le (instHPow.hPow p 2) (instHPow.hPow u 2) →         (∀ (x0 x1 x2 : Real),             Real.instLE.le               (instHAdd.hAdd                 (instHAdd.hAdd (instHPow.hPow (instHMul.hMul c x0) 2)                   (instHPow.hPow (instHAdd.hAdd (instHMul.hMul p x0) (instHMul.hMul c x1)) 2))                 (instHPow.hPow                   (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul q x0) (instHMul.hMul p x1)) (instHMul.hMul c x2)) 2))               (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2)) (instHPow.hPow x2 2))) →           And             (Real.instLE.le (Real.instNeg.neg (instHSub.hSub (instHPow.hPow u 2) (instHPow.hPow p 2)))               (instHAdd.hAdd (instHMul.hMul q u) (instHMul.hMul c (instHPow.hPow p 2))))             (Real.instLE.le (instHAdd.hAdd (instHMul.hMul q u) (instHMul.hMul c (instHPow.hPow p 2)))               (instHSub.hSub (instHPow.hPow u 2) (instHPow.hPow p 2)))",
+      "LehmerMahler.Smyth.caseA_fin": "∀ {c t : Real},   Real.instLT.lt 0 c →     Real.instLE.le 0 (instHAdd.hAdd (instHSub.hSub t c) (instHSub.hSub 1 (instHPow.hPow c 2))) →       Real.instLE.le           (instHSub.hSub             (instHAdd.hAdd               (instHAdd.hAdd (instHMul.hMul t (instHSub.hSub 1 (instHPow.hPow c 2)))                 (instHMul.hMul (instHAdd.hAdd 1 c) (instHPow.hPow t 2)))               (instHMul.hMul (instHSub.hSub 1 c) (instHPow.hPow (instHSub.hSub t c) 2)))             (instHMul.hMul 2 (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow c 2)) 2)))           0 →         Real.instLE.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow c 3) (instHPow.hPow c 2)) 1) 0",
+      "LehmerMahler.Smyth.caseA_arith": "∀ {c p q a b : Real},   Real.instLT.lt 0 c →     Real.instLT.lt 0 (instHSub.hSub 1 (instHPow.hPow c 2)) →       Or (Eq a 1) (Eq a (-1)) →         Or (Real.instLE.le 1 b) (Real.instLE.le b 0) →           And (Real.instLE.le (Real.instNeg.neg (instHSub.hSub 1 (instHPow.hPow c 2))) p)               (Real.instLE.le p (instHSub.hSub 1 (instHPow.hPow c 2))) →             And                 (Real.instLE.le (Real.instNeg.neg (instHSub.hSub 1 (instHPow.hPow c 2)))                   (instHAdd.hAdd p (instHMul.hMul a c)))                 (Real.instLE.le (instHAdd.hAdd p (instHMul.hMul a c)) (instHSub.hSub 1 (instHPow.hPow c 2))) →               And                   (Real.instLE.le                     (Real.instNeg.neg                       (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow c 2)) 2) (instHPow.hPow p 2)))                     (instHAdd.hAdd (instHMul.hMul q (instHSub.hSub 1 (instHPow.hPow c 2)))                       (instHMul.hMul c (instHPow.hPow p 2))))                   (Real.instLE.le                     (instHAdd.hAdd (instHMul.hMul q (instHSub.hSub 1 (instHPow.hPow c 2)))                       (instHMul.hMul c (instHPow.hPow p 2)))                     (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow c 2)) 2) (instHPow.hPow p 2))) →                 And                     (Real.instLE.le                       (Real.instNeg.neg                         (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow c 2)) 2)                           (instHPow.hPow (instHAdd.hAdd p (instHMul.hMul a c)) 2)))                       (instHAdd.hAdd                         (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd q (instHMul.hMul a p)) (instHMul.hMul b c))                           (instHSub.hSub 1 (instHPow.hPow c 2)))                         (instHMul.hMul c (instHPow.hPow (instHAdd.hAdd p (instHMul.hMul a c)) 2))))                     (Real.instLE.le                       (instHAdd.hAdd                         (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd q (instHMul.hMul a p)) (instHMul.hMul b c))                           (instHSub.hSub 1 (instHPow.hPow c 2)))                         (instHMul.hMul c (instHPow.hPow (instHAdd.hAdd p (instHMul.hMul a c)) 2)))                       (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow c 2)) 2)                         (instHPow.hPow (instHAdd.hAdd p (instHMul.hMul a c)) 2))) →                   Real.instLE.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow c 3) (instHPow.hPow c 2)) 1) 0",
+      "LehmerMahler.Smyth.a_step": "∀ {c p a u N : Real},   Real.instLT.lt 0 c →     Real.instLE.le 0 u →       Real.instLE.le (instHPow.hPow p 2) (instHPow.hPow u 2) →         Real.instLE.le (instHPow.hPow (instHAdd.hAdd p (instHMul.hMul a c)) 2) (instHPow.hPow u 2) →           Or (Real.instLE.le N a) (Real.instLE.le a (Real.instNeg.neg N)) →             Real.instLE.le (instHMul.hMul N c) (instHMul.hMul 2 u)",
+      "LehmerMahler.Smyth.fin_a2": "∀ {c : Real},   Real.instLT.lt 0 c →     Real.instLE.le (instHMul.hMul 2 c) (instHMul.hMul 2 (instHSub.hSub 1 (instHPow.hPow c 2))) →       Real.instLE.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow c 3) (instHPow.hPow c 2)) 1) 0",
+      "LehmerMahler.Smyth.b_step": "∀ {c e q a b u N : Real},   Real.instLT.lt 0 c →     Real.instLE.le 0 u →       Or (Eq a 1) (Eq a (-1)) →         Real.instLE.le (instHPow.hPow e 2) (instHPow.hPow u 2) →           Real.instLE.le (instHPow.hPow q 2) (instHPow.hPow u 2) →             Real.instLE.le (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd q (instHMul.hMul a e)) (instHMul.hMul b c)) 2)                 (instHPow.hPow u 2) →               Or (Real.instLE.le N b) (Real.instLE.le b (Real.instNeg.neg N)) →                 Real.instLE.le (instHMul.hMul N c) (instHMul.hMul 3 u)",
+      "LehmerMahler.Smyth.fin_b2": "∀ {c : Real},   Real.instLT.lt 0 c →     Real.instLE.le (instHMul.hMul 2 c) (instHMul.hMul 3 (instHSub.hSub 1 (instHPow.hPow c 2))) →       Real.instLE.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow c 3) (instHPow.hPow c 2)) 1) 0",
+      "LehmerMahler.Smyth.caseB_arith": "∀ {c e r p q a b : Real},   Real.instLT.lt 0 c →     Or (Eq a 1) (Eq a (-1)) →       Or (Eq b 1) (Eq b (-1)) →         (∀ (x0 x1 x2 x3 : Real),             Real.instLE.le               (instHAdd.hAdd                 (instHAdd.hAdd                   (instHAdd.hAdd (instHPow.hPow (instHMul.hMul c x0) 2)                     (instHPow.hPow (instHAdd.hAdd (instHMul.hMul e x0) (instHMul.hMul c x1)) 2))                   (instHPow.hPow                     (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul p x0) (instHMul.hMul r x1)) (instHMul.hMul c x2)) 2))                 (instHPow.hPow                   (instHAdd.hAdd                     (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul q x0) (instHMul.hMul p x1)) (instHMul.hMul e x2))                     (instHMul.hMul c x3))                   2))               (instHAdd.hAdd                 (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2)) (instHPow.hPow x2 2))                 (instHPow.hPow x3 2))) →           (∀ (x0 x1 x2 x3 : Real),               Real.instLE.le                 (instHAdd.hAdd                   (instHAdd.hAdd                     (instHAdd.hAdd (instHPow.hPow (instHMul.hMul c x0) 2)                       (instHPow.hPow (instHAdd.hAdd (instHMul.hMul e x0) (instHMul.hMul c x1)) 2))                     (instHPow.hPow                       (instHAdd.hAdd                         (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd p (instHMul.hMul a c)) x0) (instHMul.hMul r x1))                         (instHMul.hMul c x2))                       2))                   (instHPow.hPow                     (instHAdd.hAdd                       (instHAdd.hAdd                         (instHAdd.hAdd                           (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd q (instHMul.hMul a e)) (instHMul.hMul b c)) x0)                           (instHMul.hMul (instHAdd.hAdd p (instHMul.hMul a c)) x1))                         (instHMul.hMul e x2))                       (instHMul.hMul c x3))                     2))                 (instHAdd.hAdd                   (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2)) (instHPow.hPow x2 2))                   (instHPow.hPow x3 2))) →             Real.instLE.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow c 3) (instHPow.hPow c 2)) 1) 0",
+      "LehmerMahler.Smyth.int_cast_ge_one_or_le": "∀ {z : Int}, Ne z 0 → Or (Real.instLE.le 1 z.cast) (Real.instLE.le z.cast (-1))",
+      "LehmerMahler.Smyth.int_cast_pm_one": "∀ {z : Int},   Ne z 0 → Not (Or (Real.instLE.le 2 z.cast) (Real.instLE.le z.cast (-2))) → Or (Eq z.cast 1) (Eq z.cast (-1))",
+      "LehmerMahler.Smyth.int_cast_ge_one_or_nonpos": "∀ (z : Int), Or (Real.instLE.le 1 z.cast) (Real.instLE.le z.cast 0)",
+      "LehmerMahler.Smyth.Compress": "(Nat → Real) → Prop",
+      "LehmerMahler.Smyth.Compress.two": "∀ {d : Nat → Real},   LehmerMahler.Smyth.Compress d →     ∀ {n : Nat},       instLTNat.lt 0 n →         ∀ (x0 x1 : Real),           Real.instLE.le             (instHAdd.hAdd (instHPow.hPow (instHMul.hMul (d 0) x0) 2)               (instHPow.hPow (instHAdd.hAdd (instHMul.hMul (d n) x0) (instHMul.hMul (d 0) x1)) 2))             (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2))",
+      "LehmerMahler.Smyth.Compress.three": "∀ {d : Nat → Real},   LehmerMahler.Smyth.Compress d →     ∀ {k : Nat},       instLTNat.lt 0 k →         ∀ (x0 x1 x2 : Real),           Real.instLE.le             (instHAdd.hAdd               (instHAdd.hAdd (instHPow.hPow (instHMul.hMul (d 0) x0) 2)                 (instHPow.hPow (instHAdd.hAdd (instHMul.hMul (d k) x0) (instHMul.hMul (d 0) x1)) 2))               (instHPow.hPow                 (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul (d (instHAdd.hAdd k k)) x0) (instHMul.hMul (d k) x1))                   (instHMul.hMul (d 0) x2))                 2))             (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2)) (instHPow.hPow x2 2))",
+      "LehmerMahler.Smyth.Compress.four": "∀ {d : Nat → Real},   LehmerMahler.Smyth.Compress d →     ∀ {m k : Nat},       instLTNat.lt 0 m →         instLTNat.lt m k →           ∀ (x0 x1 x2 x3 : Real),             Real.instLE.le               (instHAdd.hAdd                 (instHAdd.hAdd                   (instHAdd.hAdd (instHPow.hPow (instHMul.hMul (d 0) x0) 2)                     (instHPow.hPow (instHAdd.hAdd (instHMul.hMul (d m) x0) (instHMul.hMul (d 0) x1)) 2))                   (instHPow.hPow                     (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul (d k) x0) (instHMul.hMul (d (instHSub.hSub k m)) x1))                       (instHMul.hMul (d 0) x2))                     2))                 (instHPow.hPow                   (instHAdd.hAdd                     (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul (d (instHAdd.hAdd k m)) x0) (instHMul.hMul (d k) x1))                       (instHMul.hMul (d m) x2))                     (instHMul.hMul (d 0) x3))                   2))               (instHAdd.hAdd                 (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x0 2) (instHPow.hPow x1 2)) (instHPow.hPow x2 2))                 (instHPow.hPow x3 2))",
+      "LehmerMahler.Smyth.sum_range_support": "∀ {n : Nat} (T : Finset Nat) {F : Nat → Real},   (∀ (i : Nat), SetLike.instMembership.mem T i → instLENat.le i n) →     (∀ (i : Nat), instLENat.le i n → Not (SetLike.instMembership.mem T i) → Eq (F i) 0) →       Eq ((Finset.range (instHAdd.hAdd n 1)).sum fun i => F i) (T.sum fun i => F i)",
+      "LehmerMahler.Smyth.core_seq": "∀ {f d : Nat → Real} {g : Nat → Int},   LehmerMahler.Smyth.Compress f →     LehmerMahler.Smyth.Compress d →       Eq (g 0) 1 →         (Exists fun n => And (instLTNat.lt 0 n) (Ne (g n) 0)) →           (∀ (n : Nat),               Eq (f n)                 ((Finset.range (instHAdd.hAdd n 1)).sum fun i => instHMul.hMul (g i).cast (d (instHSub.hSub n i)))) →             Real.instLT.lt 0 (d 0) →               Real.instLE.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow (d 0) 3) (instHPow.hPow (d 0) 2)) 1) 0",
+      "LehmerMahler.Smyth.IsContrR": "PowerSeries Real → Prop",
+      "LehmerMahler.Smyth.IsContrR.compress": "∀ {h : PowerSeries Real},   LehmerMahler.Smyth.IsContrR h → LehmerMahler.Smyth.Compress fun n => LinearMap.instFunLike.coe (PowerSeries.coeff n) h",
+      "LehmerMahler.Smyth.core": "∀ {F D : PowerSeries Real} {G : PowerSeries Int},   LehmerMahler.Smyth.IsContrR F →     LehmerMahler.Smyth.IsContrR D →       Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff G) 1 →         Ne G 1 →           Eq F (instHMul.hMul (RingHom.instFunLike.coe (PowerSeries.map (Int.castRingHom Real)) G) D) →             Real.instLT.lt 0 (RingHom.instFunLike.coe PowerSeries.constantCoeff D) →               Real.instLE.le                 (instHSub.hSub                   (instHAdd.hAdd (instHPow.hPow (RingHom.instFunLike.coe PowerSeries.constantCoeff D) 3)                     (instHPow.hPow (RingHom.instFunLike.coe PowerSeries.constantCoeff D) 2))                   1)                 0",
+      "LehmerMahler.Smyth.IsContr": "PowerSeries Complex → Prop",
+      "LehmerMahler.Smyth.isContr_one": "LehmerMahler.Smyth.IsContr 1",
+      "LehmerMahler.Smyth.IsContr.mul": "∀ {h₁ h₂ : PowerSeries Complex},   LehmerMahler.Smyth.IsContr h₁ → LehmerMahler.Smyth.IsContr h₂ → LehmerMahler.Smyth.IsContr (instHMul.hMul h₁ h₂)",
+      "LehmerMahler.Smyth.isContr_C": "∀ {a : Complex},   Real.instLE.le (Complex.instNorm.norm a) 1 → LehmerMahler.Smyth.IsContr (RingHom.instFunLike.coe PowerSeries.C a)",
+      "LehmerMahler.Smyth.coeff_zero_num": "∀ (α : Complex) (w : PowerSeries Complex),   Eq     (LinearMap.instFunLike.coe (PowerSeries.coeff 0)       (instHMul.hMul         (instHSub.hSub PowerSeries.X           (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α)))         w))     (Complex.instNeg.neg       (instHMul.hMul (RingHom.instFunLike.coe (starRingEnd Complex) α)         (LinearMap.instFunLike.coe (PowerSeries.coeff 0) w)))",
+      "LehmerMahler.Smyth.coeff_succ_num": "∀ (α : Complex) (w : PowerSeries Complex) (n : Nat),   Eq     (LinearMap.instFunLike.coe (PowerSeries.coeff (instHAdd.hAdd n 1))       (instHMul.hMul         (instHSub.hSub PowerSeries.X           (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α)))         w))     (instHSub.hSub (LinearMap.instFunLike.coe (PowerSeries.coeff n) w)       (instHMul.hMul (RingHom.instFunLike.coe (starRingEnd Complex) α)         (LinearMap.instFunLike.coe (PowerSeries.coeff (instHAdd.hAdd n 1)) w)))",
+      "LehmerMahler.Smyth.coeff_zero_den": "∀ (α : Complex) (w : PowerSeries Complex),   Eq     (LinearMap.instFunLike.coe (PowerSeries.coeff 0)       (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X)) w))     (LinearMap.instFunLike.coe (PowerSeries.coeff 0) w)",
+      "LehmerMahler.Smyth.coeff_succ_den": "∀ (α : Complex) (w : PowerSeries Complex) (n : Nat),   Eq     (LinearMap.instFunLike.coe (PowerSeries.coeff (instHAdd.hAdd n 1))       (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X)) w))     (instHSub.hSub (LinearMap.instFunLike.coe (PowerSeries.coeff (instHAdd.hAdd n 1)) w)       (instHMul.hMul α (LinearMap.instFunLike.coe (PowerSeries.coeff n) w)))",
+      "LehmerMahler.Smyth.constantCoeff_den": "∀ (α : Complex),   Eq     (RingHom.instFunLike.coe PowerSeries.constantCoeff       (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X)))     1",
+      "LehmerMahler.Smyth.constantCoeff_num": "∀ (α : Complex),   Eq     (RingHom.instFunLike.coe PowerSeries.constantCoeff       (instHSub.hSub PowerSeries.X         (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α))))     (Complex.instNeg.neg (RingHom.instFunLike.coe (starRingEnd Complex) α))",
+      "LehmerMahler.Smyth.normSq_tele": "∀ (α x y : Complex),   Eq     (instHAdd.hAdd       (instHAdd.hAdd         (MonoidWithZeroHom.funLike.coe Complex.normSq           (instHSub.hSub x (instHMul.hMul (RingHom.instFunLike.coe (starRingEnd Complex) α) y)))         (MonoidWithZeroHom.funLike.coe Complex.normSq y))       (instHMul.hMul (MonoidWithZeroHom.funLike.coe Complex.normSq α) (MonoidWithZeroHom.funLike.coe Complex.normSq x)))     (instHAdd.hAdd       (instHAdd.hAdd (MonoidWithZeroHom.funLike.coe Complex.normSq (instHSub.hSub y (instHMul.hMul α x)))         (instHMul.hMul (MonoidWithZeroHom.funLike.coe Complex.normSq α)           (MonoidWithZeroHom.funLike.coe Complex.normSq y)))       (MonoidWithZeroHom.funLike.coe Complex.normSq x))",
+      "LehmerMahler.Smyth.telescope": "∀ (α : Complex) (w : PowerSeries Complex) (N : Nat),   Eq     (instHAdd.hAdd       ((Finset.range (instHAdd.hAdd N 1)).sum fun n =>         MonoidWithZeroHom.funLike.coe Complex.normSq           (LinearMap.instFunLike.coe (PowerSeries.coeff n)             (instHMul.hMul               (instHSub.hSub PowerSeries.X                 (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α)))               w)))       (MonoidWithZeroHom.funLike.coe Complex.normSq (LinearMap.instFunLike.coe (PowerSeries.coeff N) w)))     (instHAdd.hAdd       ((Finset.range (instHAdd.hAdd N 1)).sum fun n =>         MonoidWithZeroHom.funLike.coe Complex.normSq           (LinearMap.instFunLike.coe (PowerSeries.coeff n)             (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X))               w)))       (instHMul.hMul (MonoidWithZeroHom.funLike.coe Complex.normSq α)         (MonoidWithZeroHom.funLike.coe Complex.normSq (LinearMap.instFunLike.coe (PowerSeries.coeff N) w))))",
+      "LehmerMahler.Smyth.isContr_blaschke": "∀ {α : Complex},   Real.instLE.le (Complex.instNorm.norm α) 1 →     LehmerMahler.Smyth.IsContr       (instHMul.hMul         (instHSub.hSub PowerSeries.X           (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α)))         (MvPowerSeries.instInv.inv           (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X))))",
+      "LehmerMahler.Smyth.isContr_blaschke_inv": "∀ {α : Complex},   Real.instLE.le 1 (Complex.instNorm.norm α) →     LehmerMahler.Smyth.IsContr       (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X))         (MvPowerSeries.instInv.inv           (instHSub.hSub PowerSeries.X             (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α)))))",
+      "LehmerMahler.Smyth.factor_step_le": "∀ {A : Type u_1} [inst : CommRing A] {n d di N D f g : A},   Eq (instHMul.hMul di d) 1 →     Eq (instHMul.hMul N g) (instHMul.hMul f D) →       Eq (instHMul.hMul (instHMul.hMul n N) g)         (instHMul.hMul (instHMul.hMul (instHMul.hMul n di) f) (instHMul.hMul d D))",
+      "LehmerMahler.Smyth.factor_step_gt": "∀ {A : Type u_1} [inst : CommRing A] {n d ni N D f g : A},   Eq (instHMul.hMul n ni) 1 →     Eq (instHMul.hMul N g) (instHMul.hMul f D) →       Eq (instHMul.hMul (instHMul.hMul n N) (instHMul.hMul (instHMul.hMul d ni) g))         (instHMul.hMul f (instHMul.hMul d D))",
+      "LehmerMahler.Smyth.exists_factor": "∀ (R : Multiset Complex),   Exists fun f =>     Exists fun g =>       And (LehmerMahler.Smyth.IsContr f)         (And (LehmerMahler.Smyth.IsContr g)           (And             (Eq               (instHMul.hMul                 (Multiset.map                     (fun α =>                       instHSub.hSub PowerSeries.X                         (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) α)))                     R).prod                 g)               (instHMul.hMul f                 (Multiset.map                     (fun α => instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C α) PowerSeries.X))                     R).prod))             (Eq               (instHMul.hMul (Complex.instNorm.norm (RingHom.instFunLike.coe PowerSeries.constantCoeff g))                 (Multiset.map (fun α => Real.instMax.max 1 (Complex.instNorm.norm α)) R).prod)               1)))",
+      "LehmerMahler.Smyth.reSeries": "PowerSeries Complex → PowerSeries Real",
+      "LehmerMahler.Smyth.coeff_reSeries": "∀ (n : Nat) (h : PowerSeries Complex),   Eq (LinearMap.instFunLike.coe (PowerSeries.coeff n) (LehmerMahler.Smyth.reSeries h))     (LinearMap.instFunLike.coe (PowerSeries.coeff n) h).re",
+      "LehmerMahler.Smyth.constantCoeff_reSeries": "∀ (h : PowerSeries Complex),   Eq (RingHom.instFunLike.coe PowerSeries.constantCoeff (LehmerMahler.Smyth.reSeries h))     (RingHom.instFunLike.coe PowerSeries.constantCoeff h).re",
+      "LehmerMahler.Smyth.IsContr.re": "∀ {h : PowerSeries Complex}, LehmerMahler.Smyth.IsContr h → LehmerMahler.Smyth.IsContrR (LehmerMahler.Smyth.reSeries h)",
+      "LehmerMahler.Smyth.reSeries_intMap_mul": "∀ (G : PowerSeries Int) (g : PowerSeries Complex),   Eq     (LehmerMahler.Smyth.reSeries       (instHMul.hMul (RingHom.instFunLike.coe (PowerSeries.map (Int.castRingHom Complex)) G) g))     (instHMul.hMul (RingHom.instFunLike.coe (PowerSeries.map (Int.castRingHom Real)) G) (LehmerMahler.Smyth.reSeries g))",
+      "LehmerMahler.Smyth.reverse_X_sub_C": "∀ (a : Complex),   Eq (instHSub.hSub Polynomial.X (RingHom.instFunLike.coe Polynomial.C a)).reverse     (instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C a) Polynomial.X))",
+      "LehmerMahler.Smyth.reverse_prod_X_sub_C": "∀ (R : Multiset Complex),   Eq (Multiset.map (fun a => instHSub.hSub Polynomial.X (RingHom.instFunLike.coe Polynomial.C a)) R).prod.reverse     (Multiset.map (fun a => instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C a) Polynomial.X))         R).prod",
+      "LehmerMahler.Smyth.coe_prod_num": "∀ (R : Multiset Complex),   Eq     (Multiset.map           (fun a =>             instHSub.hSub Polynomial.X               (RingHom.instFunLike.coe Polynomial.C (RingHom.instFunLike.coe (starRingEnd Complex) a)))           R).prod.toPowerSeries     (Multiset.map         (fun a =>           instHSub.hSub PowerSeries.X             (RingHom.instFunLike.coe PowerSeries.C (RingHom.instFunLike.coe (starRingEnd Complex) a)))         R).prod",
+      "LehmerMahler.Smyth.coe_prod_den": "∀ (R : Multiset Complex),   Eq     (Multiset.map (fun a => instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C a) Polynomial.X))           R).prod.toPowerSeries     (Multiset.map (fun a => instHSub.hSub 1 (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C a) PowerSeries.X))         R).prod",
+      "LehmerMahler.Smyth.two_le_abs_cast": "∀ {z : Int}, Ne z 0 → Not (Or (Eq z 1) (Eq z (-1))) → Real.instLE.le 2 (abs z.cast)",
+      "LehmerMahler.Smyth.exists_real_factor": "∀ (P : Polynomial Int),   Or (Eq P.leadingCoeff 1) (Eq P.leadingCoeff (-1)) →     ∀ {G : PowerSeries Int} {s : Int},       Or (Eq s 1) (Eq s (-1)) →         Eq (instHMul.hMul G P.reverse.toPowerSeries)             (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.C s) P.toPowerSeries) →           Exists fun F =>             Exists fun D =>               And (LehmerMahler.Smyth.IsContrR F)                 (And (LehmerMahler.Smyth.IsContrR D)                   (And (Eq F (instHMul.hMul (RingHom.instFunLike.coe (PowerSeries.map (Int.castRingHom Real)) G) D))                     (And (Real.instLT.lt 0 (RingHom.instFunLike.coe PowerSeries.constantCoeff D))                       (Eq                         (instHMul.hMul (RingHom.instFunLike.coe PowerSeries.constantCoeff D)                           (LehmerMahler.mahlerMeasure P))                         1))))",
+      "LehmerMahler.Smyth.bound_of_unit_ends": "∀ {P : Polynomial Int},   Or (Eq P.leadingCoeff 1) (Eq P.leadingCoeff (-1)) →     Or (Eq (Finsupp.instFunLike.coe P.coeff 0) 1) (Eq (Finsupp.instFunLike.coe P.coeff 0) (-1)) →       Not (LehmerMahler.IsSignedSelfRecip P) → Real.instLE.le LehmerMahler.theta0 (LehmerMahler.mahlerMeasure P)",
+      "LehmerMahler.smyth_theorem": "LehmerMahler.SmythHypothesis",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": "∀ {a d : Nat},   instLTNat.lt 0 a →     instLTNat.lt a d →       ∀ {a_d c a_0 : Int},         Ne a_d 0 →           Ne c 0 →             Ne a_0 0 →               have P :=                 instHAdd.hAdd                   (instHAdd.hAdd                     (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C a_d) (instHPow.hPow Polynomial.X d))                     (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c) (instHPow.hPow Polynomial.X a)))                   (RingHom.instFunLike.coe Polynomial.C a_0);               Or (Eq (LehmerMahler.mahlerMeasure P) 1)                 (Real.instLE.le LehmerMahler.theta0 (LehmerMahler.mahlerMeasure P))",
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": "∀ {a b d : Nat},   instLTNat.lt 0 a →     instLTNat.lt a b →       instLTNat.lt b d →         ∀ {c₁ σ η : Int},           Ne c₁ 0 →             Eq (instHMul.hMul σ σ) 1 →               Eq (instHMul.hMul η η) 1 →                 Not (And (Eq (instHAdd.hAdd a b) d) (Eq σ η)) →                   have P :=                     instHAdd.hAdd                       (instHAdd.hAdd                         (instHAdd.hAdd (instHPow.hPow Polynomial.X d)                           (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHMul.hMul η c₁))                             (instHPow.hPow Polynomial.X b)))                         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₁) (instHPow.hPow Polynomial.X a)))                       (RingHom.instFunLike.coe Polynomial.C σ);                   And (Real.instLT.lt 1 (LehmerMahler.mahlerMeasure P))                     (Real.instLE.le LehmerMahler.theta0 (LehmerMahler.mahlerMeasure P))",
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": "∀ {a b d : Nat},   instLTNat.lt 0 a →     instLTNat.lt a b →       instLTNat.lt b d →         ∀ {c₂ c₁ σ : Int},           Eq (instHMul.hMul c₂ c₂) 1 →             Eq (instHMul.hMul c₁ c₁) 1 →               Eq (instHMul.hMul σ σ) 1 →                 have P :=                   instHAdd.hAdd                     (instHAdd.hAdd                       (instHAdd.hAdd (instHPow.hPow Polynomial.X d)                         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₂) (instHPow.hPow Polynomial.X b)))                       (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c₁) (instHPow.hPow Polynomial.X a)))                     (RingHom.instFunLike.coe Polynomial.C σ);                 Or (Eq (LehmerMahler.mahlerMeasure P) 1)                   (Real.instLE.le LehmerMahler.theta0 (LehmerMahler.mahlerMeasure P))",
+      "LehmerMahler.self_inversive_below_theta0_unconditional": "∀ {P : Polynomial Int},   P.Monic →     ∀ {σ : Int},       Or (Eq σ 1) (Eq σ (-1)) →         Eq (Finsupp.instFunLike.coe P.coeff 0) σ →           Real.instLT.lt (LehmerMahler.mahlerMeasure P) LehmerMahler.theta0 →             Eq (LehmerMahler.recipPoly P) (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) P)",
+      "LehmerMahler.prefilter_gcd_sound_unconditional": "∀ {P : Polynomial Int},   P.Monic →     ∀ {σ : Int},       Or (Eq σ 1) (Eq σ (-1)) →         Eq (Finsupp.instFunLike.coe P.coeff 0) σ →           Real.instLT.lt (LehmerMahler.mahlerMeasure P) LehmerMahler.theta0 →             have Q :=               instHSub.hSub (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C σ) P) (LehmerMahler.recipPoly P);             Eq Q 0"
     },
+    "verify_axiom_queries_count": 299,
     "trusted_definition_surface": [],
     "custom_definition_count": 0,
-    "spec_comparator_checked": 98,
+    "spec_comparator_checked": 104,
+    "spec_comparator_theorems_checked": 65,
+    "spec_comparator_definitions_checked": 39,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1084,7 +1143,13 @@
       "LehmerMahler.singleCopyB2Deg16_lp_collapse": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 2 ↔ n ∈ LehmerMahler.cyclotomicOrdersB2) ∧ LehmerMahler.singleCopyB2Deg16CertNodes.length = 7 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).sum = 7 ∧ (∀ t ∈ LehmerMahler.singleCopyB2Deg16CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 2 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB2Deg16CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 7",
       "LehmerMahler.singleCopyB4Deg20_lp_collapse": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 4 ↔ n ∈ LehmerMahler.cyclotomicOrdersB4) ∧ LehmerMahler.singleCopyB4Deg20CertNodes.length = 9 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).sum = 9 ∧ (∀ t ∈ LehmerMahler.singleCopyB4Deg20CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 4 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB4Deg20CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 9",
       "LehmerMahler.singleCopyB6Deg26_lp_collapse": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 6 ↔ n ∈ LehmerMahler.cyclotomicOrdersB6) ∧ LehmerMahler.singleCopyB6Deg26CertNodes.length = 12 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).sum = 12 ∧ (∀ t ∈ LehmerMahler.singleCopyB6Deg26CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 6 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB6Deg26CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 12",
-      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8) ∧ LehmerMahler.singleCopyB8Deg50CertNodes.length = 22 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).sum = 24 ∧ (∀ t ∈ LehmerMahler.singleCopyB8Deg50CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 8 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 24"
+      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "∀ (w : ℕ → ℝ) (M : ℝ), (∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) → 0 ≤ M → (∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M) → (∀ (n : ℕ), 1 ≤ n ∧ n.totient ≤ 8 ↔ n ∈ LehmerMahler.cyclotomicOrdersB8) ∧ LehmerMahler.singleCopyB8Deg50CertNodes.length = 22 ∧ (List.map (fun (t : ℤ × ℕ × ℕ) => t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).sum = 24 ∧ (∀ t ∈ LehmerMahler.singleCopyB8Deg50CertNodes, 0 < t.2.1 ∧ 1 ≤ t.2.2 ∧ -2 * ↑t.2.1 < t.1 ∧ t.1 < 2 * ↑t.2.1) ∧ (∀ (n : ℕ), 1 ≤ n → n.totient ≤ 8 → 1 ≤ |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| * (List.map (fun (t : ℤ × ℕ × ℕ) => |(Polynomial.aeval (↑t.1 / ↑t.2.1)) (LehmerMahler.cyclotomicTracePoly n)| ^ t.2.2) LehmerMahler.singleCopyB8Deg50CertNodes).prod) ∧ 1 ≤ (∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval ↑LehmerMahler.gammaSub) (LehmerMahler.cyclotomicTracePoly n)| ^ w n) * M ^ 24",
+      "LehmerMahler.smyth_theorem": "LehmerMahler.SmythHypothesis",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": "∀ {a d : ℕ},\n  0 < a →\n    a < d →\n      ∀ {a_d c a_0 : ℤ},\n        a_d ≠ 0 →\n          c ≠ 0 →\n            a_0 ≠ 0 →\n              have P := Polynomial.C a_d * Polynomial.X ^ d + Polynomial.C c * Polynomial.X ^ a + Polynomial.C a_0;\n              LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₁ σ η : ℤ},\n          c₁ ≠ 0 →\n            σ * σ = 1 →\n              η * η = 1 →\n                ¬(a + b = d ∧ σ = η) →\n                  have P := Polynomial.X ^ d + Polynomial.C (η * c₁) * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                  1 < LehmerMahler.mahlerMeasure P ∧ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": "∀ {a b d : ℕ},\n  0 < a →\n    a < b →\n      b < d →\n        ∀ {c₂ c₁ σ : ℤ},\n          c₂ * c₂ = 1 →\n            c₁ * c₁ = 1 →\n              σ * σ = 1 →\n                have P := Polynomial.X ^ d + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ;\n                LehmerMahler.mahlerMeasure P = 1 ∨ LehmerMahler.theta0 ≤ LehmerMahler.mahlerMeasure P",
+      "LehmerMahler.self_inversive_below_theta0_unconditional": "∀ {P : Polynomial ℤ}, P.Monic → ∀ {σ : ℤ}, σ = 1 ∨ σ = -1 → P.coeff 0 = σ → LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 → LehmerMahler.recipPoly P = Polynomial.C σ * P",
+      "LehmerMahler.prefilter_gcd_sound_unconditional": "∀ {P : Polynomial ℤ},\n  P.Monic →\n    ∀ {σ : ℤ},\n      σ = 1 ∨ σ = -1 →\n        P.coeff 0 = σ →\n          LehmerMahler.mahlerMeasure P < LehmerMahler.theta0 →\n            have Q := Polynomial.C σ * P - LehmerMahler.recipPoly P;\n            Q = 0"
     },
     "statement_sha256": {
       "LehmerMahler.log_mahlerMeasure_eq_circleAverage": "731316657d79285ae91dd24ab170ef1ccb6def28a4f25a0c2bcfeafff82f2195",
@@ -1145,7 +1210,13 @@
       "LehmerMahler.singleCopyB2Deg16_lp_collapse": "7c4760a733441f86d3b46f15b53fd044038cea4043a5173547df6cb009756757",
       "LehmerMahler.singleCopyB4Deg20_lp_collapse": "04e5603a96720d8074536aae1e2dbd89130470921001821778ed16766c8ca7f8",
       "LehmerMahler.singleCopyB6Deg26_lp_collapse": "99f85e535fb7dfa9566f0fcc6495451c96b3c416478edf1743b05b420de6bab3",
-      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "7e2c06df2eb688710d3d7fdc5c81ef6a543da242cf4bcc3140f10c89c7719241"
+      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "7e2c06df2eb688710d3d7fdc5c81ef6a543da242cf4bcc3140f10c89c7719241",
+      "LehmerMahler.smyth_theorem": "cf5c0cecf21ead70b1917e95d62dbb668d63d1144e309bbb669fc0d60546b1cb",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": "6270ed43113441c0d37f4caa500861c3dd736334522f079d493f4f7e11921f8e",
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": "c2c87089bd26b4028e8c82dd4df092c721417f2769a2cab0b41ee5d4260bcfbd",
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": "4d9a015edec1fa85494f9d141adf4ad4ab770be4679280ef013cbabb4359732e",
+      "LehmerMahler.self_inversive_below_theta0_unconditional": "de4db7a54baf7d59fa84f86c2996b457020019aa86b0e31a0114571f0609b54a",
+      "LehmerMahler.prefilter_gcd_sound_unconditional": "3491f865c7b4e7e9eaa8f529b67ddd4a627e513732aed0d9e6b12ded7dd5e7d1"
     },
     "binders": {
       "LehmerMahler.log_mahlerMeasure_eq_circleAverage": 2,
@@ -1162,18 +1233,18 @@
       "LehmerMahler.mahlerMeasure_monomial_barrier": 2,
       "LehmerMahler.mahlerMeasure_binomial_barrier": 6,
       "LehmerMahler.trinomial_unit_dichotomy": 10,
-      "LehmerMahler.trinomial_mahlerMeasure_barrier": 10,
+      "LehmerMahler.trinomial_mahlerMeasure_barrier": 11,
       "LehmerMahler.newmanTrinomial_deg5_mahlerMeasure": 0,
       "LehmerMahler.quadrinomial_diff_factorization": 11,
       "LehmerMahler.quadrinomial_diff_eq_zero_iff": 12,
       "LehmerMahler.quadrinomial_height1_selfRecip_factor": 11,
-      "LehmerMahler.quadrinomial_equal_inner_barrier": 13,
-      "LehmerMahler.quadrinomial_height1_barrier": 12,
+      "LehmerMahler.quadrinomial_equal_inner_barrier": 14,
+      "LehmerMahler.quadrinomial_height1_barrier": 13,
       "LehmerMahler.quadrinomial_theta0_witnesses": 0,
-      "LehmerMahler.self_inversive_below_theta0": 6,
+      "LehmerMahler.self_inversive_below_theta0": 7,
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": 17,
       "LehmerMahler.prefilter_eval_four_lower_bound": 7,
-      "LehmerMahler.prefilter_gcd_sound": 6,
+      "LehmerMahler.prefilter_gcd_sound": 7,
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": 0,
       "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": 1,
       "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": 1,
@@ -1206,7 +1277,80 @@
       "LehmerMahler.singleCopyB2Deg16_lp_collapse": 5,
       "LehmerMahler.singleCopyB4Deg20_lp_collapse": 5,
       "LehmerMahler.singleCopyB6Deg26_lp_collapse": 5,
-      "LehmerMahler.singleCopyB8Deg50_lp_collapse": 5
+      "LehmerMahler.singleCopyB8Deg50_lp_collapse": 5,
+      "LehmerMahler.smyth_theorem": 4,
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": 10,
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": 13,
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": 12,
+      "LehmerMahler.self_inversive_below_theta0_unconditional": 6,
+      "LehmerMahler.prefilter_gcd_sound_unconditional": 6
+    },
+    "witness_coverage": {
+      "LehmerMahler.log_mahlerMeasure_eq_circleAverage": "required",
+      "LehmerMahler.mahlerMeasureC_expand": "required",
+      "LehmerMahler.mahlerMeasure_expand": "required",
+      "LehmerMahler.recipPoly_eq_constCoeff_mul_of_mahler_eq_one": "required",
+      "LehmerMahler.plasticPoly_mahlerMeasure_bracket": "inapplicable",
+      "LehmerMahler.lehmerTracePoly_eval_gammaSub": "inapplicable",
+      "LehmerMahler.lehmerTracePoly_roots_structure": "inapplicable",
+      "LehmerMahler.omega0_gt_lo": "inapplicable",
+      "LehmerMahler.omega0_lt_hi": "inapplicable",
+      "LehmerMahler.omega0_lt_six_fifths": "inapplicable",
+      "LehmerMahler.six_fifths_lt_theta0": "inapplicable",
+      "LehmerMahler.mahlerMeasure_monomial_barrier": "required",
+      "LehmerMahler.mahlerMeasure_binomial_barrier": "required",
+      "LehmerMahler.trinomial_unit_dichotomy": "required",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier": "required",
+      "LehmerMahler.newmanTrinomial_deg5_mahlerMeasure": "inapplicable",
+      "LehmerMahler.quadrinomial_diff_factorization": "required",
+      "LehmerMahler.quadrinomial_diff_eq_zero_iff": "required",
+      "LehmerMahler.quadrinomial_height1_selfRecip_factor": "required",
+      "LehmerMahler.quadrinomial_equal_inner_barrier": "required",
+      "LehmerMahler.quadrinomial_height1_barrier": "required",
+      "LehmerMahler.quadrinomial_theta0_witnesses": "inapplicable",
+      "LehmerMahler.self_inversive_below_theta0": "required",
+      "LehmerMahler.height1_pentanomial_selfRecip_canonical": "required",
+      "LehmerMahler.prefilter_eval_four_lower_bound": "required",
+      "LehmerMahler.prefilter_gcd_sound": "required",
+      "LehmerMahler.prop1C_pentanomial_omega0_witnesses": "inapplicable",
+      "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": "inapplicable",
+      "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": "inapplicable",
+      "LehmerMahler.salem_even_gross_mcmullen": "required",
+      "LehmerMahler.salem_even_mod8_second_branch": "required",
+      "LehmerMahler.salemPoly_mod8_dichotomy": "required",
+      "LehmerMahler.salemDeg8Branch1_sharp": "inapplicable",
+      "LehmerMahler.salemDeg8Branch2_sharp": "inapplicable",
+      "LehmerMahler.twoBlockPoly_mahlerMeasure_lower_bound": "required",
+      "LehmerMahler.twoBlockPoly_mahlerMeasure_ge_two": "required",
+      "LehmerMahler.twoBlockPoly_c2_deg4_cyclotomic": "inapplicable",
+      "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure": "required",
+      "LehmerMahler.arcsine_jensen_nonneg": "required",
+      "LehmerMahler.theta_excision_duality": "required",
+      "LehmerMahler.finite_resultant_cone_pos_sup": "required",
+      "LehmerMahler.finite_resultant_cone_impossibility": "required",
+      "LehmerMahler.lehmerTracePoly_irreducible_rat": "inapplicable",
+      "LehmerMahler.cyclotomicTracePoly_lehmer_resultant_ge_one": "required",
+      "LehmerMahler.universal_d12_continuous_lp_collapse_all_B": "required",
+      "LehmerMahler.universal_d12_lp_bound_all_B": "required",
+      "LehmerMahler.mem_cyclotomicOrdersB8_iff": "inapplicable",
+      "LehmerMahler.universalD12Cert_weights_and_domain": "inapplicable",
+      "LehmerMahler.universalD12Cert_sound_B8": "required",
+      "LehmerMahler.universalD12Cert_lp_collapse_B8": "required",
+      "LehmerMahler.singleCopyB1Deg8_cert": "inapplicable",
+      "LehmerMahler.singleCopyB1Deg8_lp_collapse": "required",
+      "LehmerMahler.sos_deg8_poly_identity": "inapplicable",
+      "LehmerMahler.deg8_salem_mahlerMeasure_gt_six_fifths": "required",
+      "LehmerMahler.deg8_barrier_crossing": "required",
+      "LehmerMahler.singleCopyB2Deg16_lp_collapse": "required",
+      "LehmerMahler.singleCopyB4Deg20_lp_collapse": "required",
+      "LehmerMahler.singleCopyB6Deg26_lp_collapse": "required",
+      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "required",
+      "LehmerMahler.smyth_theorem": "required",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": "required",
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": "required",
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": "required",
+      "LehmerMahler.self_inversive_below_theta0_unconditional": "required",
+      "LehmerMahler.prefilter_gcd_sound_unconditional": "required"
     },
     "nonvacuity": {
       "LehmerMahler.log_mahlerMeasure_eq_circleAverage": "∃ (P : Polynomial ℤ) (_ : P ≠ 0), True",
@@ -1223,18 +1367,18 @@
       "LehmerMahler.mahlerMeasure_monomial_barrier": "∃ (c : ℤ) (_ : c ≠ 0), True",
       "LehmerMahler.mahlerMeasure_binomial_barrier": "∃ (d : ℕ) (_ : 1 ≤ d) (c₁ : ℤ) (c₀ : ℤ) (_ : c₁ ≠ 0) (_ : c₀ ≠ 0), True",
       "LehmerMahler.trinomial_unit_dichotomy": "∃ (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d * a_d = 1) (_ : a_0 * a_0 = 1) (_ : c ≠ 0), True",
-      "LehmerMahler.trinomial_mahlerMeasure_barrier": "∃ (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier": "∃ (_ : LehmerMahler.SmythHypothesis) (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True",
       "LehmerMahler.newmanTrinomial_deg5_mahlerMeasure": "True",
       "LehmerMahler.quadrinomial_diff_factorization": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : σ * σ = 1) (_ : η * η = 1), True",
       "LehmerMahler.quadrinomial_diff_eq_zero_iff": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1), True",
       "LehmerMahler.quadrinomial_height1_selfRecip_factor": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1) (_ : a + b = d), True",
-      "LehmerMahler.quadrinomial_equal_inner_barrier": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬(a + b = d ∧ σ = η)), True",
-      "LehmerMahler.quadrinomial_height1_barrier": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ : ℤ) (c₁ : ℤ) (σ : ℤ) (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True",
+      "LehmerMahler.quadrinomial_equal_inner_barrier": "∃ (_ : LehmerMahler.SmythHypothesis) (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬(a + b = d ∧ σ = η)), True",
+      "LehmerMahler.quadrinomial_height1_barrier": "∃ (_ : LehmerMahler.SmythHypothesis) (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ : ℤ) (c₁ : ℤ) (σ : ℤ) (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True",
       "LehmerMahler.quadrinomial_theta0_witnesses": "True",
-      "LehmerMahler.self_inversive_below_theta0": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
+      "LehmerMahler.self_inversive_below_theta0": "∃ (_ : LehmerMahler.SmythHypothesis) (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
       "LehmerMahler.height1_pentanomial_selfRecip_canonical": "∃ (a : ℕ) (b : ℕ) (c : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < c) (_ : c < d) (c₁ : ℤ) (c₂ : ℤ) (c₃ : ℤ) (σ : ℤ) (_ : c₁ * c₁ = 1) (_ : c₂ * c₂ = 1) (_ : c₃ * c₃ = 1) (_ : σ * σ = 1) (_ : LehmerMahler.recipPoly (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ) = Polynomial.C σ * (Polynomial.X ^ d + Polynomial.C c₃ * Polynomial.X ^ c + Polynomial.C c₂ * Polynomial.X ^ b + Polynomial.C c₁ * Polynomial.X ^ a + Polynomial.C σ)), True",
       "LehmerMahler.prefilter_eval_four_lower_bound": "∃ (R : Polynomial ℤ) (r : ℕ) (_ : LehmerMahler.IsSelfRecip R) (_ : R.Monic) (_ : R.natDegree = 2 * r) (_ : 2 ≤ r) (_ : LehmerMahler.mahlerMeasure R < 1324718 / 1000000), True",
-      "LehmerMahler.prefilter_gcd_sound": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
+      "LehmerMahler.prefilter_gcd_sound": "∃ (_ : LehmerMahler.SmythHypothesis) (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": "True",
       "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": "∃ (Q : Polynomial ℤ), True",
       "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": "∃ (Q : Polynomial ℤ), True",
@@ -1267,7 +1411,13 @@
       "LehmerMahler.singleCopyB2Deg16_lp_collapse": "∃ (w : ℕ → ℝ) (M : ℝ) (_ : ∀ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, 0 ≤ w n) (_ : 0 ≤ M) (_ : ∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB2.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M), True",
       "LehmerMahler.singleCopyB4Deg20_lp_collapse": "∃ (w : ℕ → ℝ) (M : ℝ) (_ : ∀ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, 0 ≤ w n) (_ : 0 ≤ M) (_ : ∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB4.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M), True",
       "LehmerMahler.singleCopyB6Deg26_lp_collapse": "∃ (w : ℕ → ℝ) (M : ℝ) (_ : ∀ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, 0 ≤ w n) (_ : 0 ≤ M) (_ : ∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB6.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M), True",
-      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "∃ (w : ℕ → ℝ) (M : ℝ) (_ : ∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) (_ : 0 ≤ M) (_ : ∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M), True"
+      "LehmerMahler.singleCopyB8Deg50_lp_collapse": "∃ (w : ℕ → ℝ) (M : ℝ) (_ : ∀ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, 0 ≤ w n) (_ : 0 ≤ M) (_ : ∀ u ∈ Set.Icc (-2) 2, ∏ n ∈ LehmerMahler.cyclotomicOrdersB8.toFinset, |(Polynomial.aeval u) (LehmerMahler.cyclotomicTracePoly n)| ^ w n ≤ M), True",
+      "LehmerMahler.smyth_theorem": "∃ (P : Polynomial ℤ) (_ : Irreducible P) (_ : P.coeff 0 ≠ 0) (_ : ¬LehmerMahler.IsSignedSelfRecip P), True",
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": "∃ (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True",
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬(a + b = d ∧ σ = η)), True",
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ : ℤ) (c₁ : ℤ) (σ : ℤ) (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True",
+      "LehmerMahler.self_inversive_below_theta0_unconditional": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True",
+      "LehmerMahler.prefilter_gcd_sound_unconditional": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
     },
     "witnesses": {
       "LehmerMahler.arcsine_jensen_eq_log_mahlerMeasure": [
@@ -1319,9 +1469,7 @@
       "LehmerMahler.mahlerMeasure_monomial_barrier": [
         "LehmerMahler.Sanity.mahlerMeasure_monomial_barrier_nonvacuous"
       ],
-      "LehmerMahler.mem_cyclotomicOrdersB8_iff": [
-        "LehmerMahler.Sanity.mem_cyclotomicOrdersB8_iff_nonvacuous"
-      ],
+      "LehmerMahler.mem_cyclotomicOrdersB8_iff": [],
       "LehmerMahler.newmanTrinomial_deg5_mahlerMeasure": [],
       "LehmerMahler.omega0_gt_lo": [],
       "LehmerMahler.omega0_lt_hi": [],
@@ -1334,6 +1482,10 @@
         "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
         "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous"
       ],
+      "LehmerMahler.prefilter_gcd_sound_unconditional": [
+        "LehmerMahler.Sanity.prefilter_gcd_sound_unconditional_nonvacuous",
+        "LehmerMahler.Sanity.self_inversive_below_theta0_unconditional_nonvacuous"
+      ],
       "LehmerMahler.prop1C_pentanomial_omega0_witnesses": [],
       "LehmerMahler.quadrinomial_diff_eq_zero_iff": [
         "LehmerMahler.Sanity.quadrinomial_diff_eq_zero_iff_nonvacuous"
@@ -1344,8 +1496,14 @@
       "LehmerMahler.quadrinomial_equal_inner_barrier": [
         "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_nonvacuous"
       ],
+      "LehmerMahler.quadrinomial_equal_inner_barrier_unconditional": [
+        "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_unconditional_nonvacuous"
+      ],
       "LehmerMahler.quadrinomial_height1_barrier": [
         "LehmerMahler.Sanity.quadrinomial_height1_barrier_nonvacuous"
+      ],
+      "LehmerMahler.quadrinomial_height1_barrier_unconditional": [
+        "LehmerMahler.Sanity.quadrinomial_height1_barrier_unconditional_nonvacuous"
       ],
       "LehmerMahler.quadrinomial_height1_selfRecip_factor": [
         "LehmerMahler.Sanity.quadrinomial_height1_selfRecip_factor_nonvacuous"
@@ -1369,6 +1527,10 @@
         "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
         "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous"
       ],
+      "LehmerMahler.self_inversive_below_theta0_unconditional": [
+        "LehmerMahler.Sanity.prefilter_gcd_sound_unconditional_nonvacuous",
+        "LehmerMahler.Sanity.self_inversive_below_theta0_unconditional_nonvacuous"
+      ],
       "LehmerMahler.singleCopyB1Deg8_cert": [],
       "LehmerMahler.singleCopyB1Deg8_lp_collapse": [
         "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous"
@@ -1387,21 +1549,21 @@
         "LehmerMahler.Sanity.universalD12Cert_lp_collapse_B8_nonvacuous"
       ],
       "LehmerMahler.six_fifths_lt_theta0": [],
+      "LehmerMahler.smyth_theorem": [
+        "LehmerMahler.Sanity.smyth_theorem_nonvacuous"
+      ],
       "LehmerMahler.sos_deg8_poly_identity": [],
       "LehmerMahler.theta_excision_duality": [
         "LehmerMahler.Sanity.finite_resultant_cone_pos_sup_nonvacuous",
         "LehmerMahler.Sanity.theta_excision_duality_nonvacuous"
       ],
-      "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": [
-        "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
-        "LehmerMahler.Sanity.trace_eval_two_sub_neg_two_mod_four_nonvacuous"
-      ],
-      "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": [
-        "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
-        "LehmerMahler.Sanity.trace_eval_two_sub_neg_two_mod_four_nonvacuous"
-      ],
+      "LehmerMahler.trace_eval_two_add_neg_two_sub_two_zero_mod_eight": [],
+      "LehmerMahler.trace_eval_two_sub_neg_two_mod_four": [],
       "LehmerMahler.trinomial_mahlerMeasure_barrier": [
         "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_nonvacuous"
+      ],
+      "LehmerMahler.trinomial_mahlerMeasure_barrier_unconditional": [
+        "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_unconditional_nonvacuous"
       ],
       "LehmerMahler.trinomial_unit_dichotomy": [
         "LehmerMahler.Sanity.trinomial_unit_dichotomy_nonvacuous"
@@ -2114,6 +2276,17 @@
       {
         "axioms": [
           "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_unconditional_nonvacuous",
+        "statement": "∃ (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True"
+      },
+      {
+        "axioms": [
+          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -2160,6 +2333,21 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
+        "constants": [
+          "LehmerMahler.mahlerMeasure",
+          "LehmerMahler.theta0"
+        ],
+        "name": "LehmerMahler.Sanity.prefilter_gcd_sound_unconditional_nonvacuous",
+        "statement": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
         "constants": [],
         "name": "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous",
         "statement": "∃ (w₁ : ℝ) (w₂ : ℝ) (M : ℝ) (_ : 0 ≤ w₁) (_ : 0 ≤ w₂) (_ : 0 ≤ M) (_ : ∀ u ∈ Set.Icc (-2) 2, |u - 2| ^ w₁ * |u + 2| ^ w₂ ≤ M), True"
@@ -2195,13 +2383,16 @@
       {
         "axioms": [
           "propext",
+          "Classical.choice",
           "Quot.sound"
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [],
+        "constants": [
+          "LehmerMahler.SmythHypothesis"
+        ],
         "name": "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_nonvacuous",
-        "statement": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬(a + b = d ∧ σ = η)), True"
+        "statement": "∃ (_ : LehmerMahler.SmythHypothesis) (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬(a + b = d ∧ σ = η)), True"
       },
       {
         "axioms": [
@@ -2361,6 +2552,17 @@
       {
         "axioms": [
           "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_unconditional_nonvacuous",
+        "statement": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₁ : ℤ) (σ : ℤ) (η : ℤ) (_ : c₁ ≠ 0) (_ : σ * σ = 1) (_ : η * η = 1) (_ : ¬(a + b = d ∧ σ = η)), True"
+      },
+      {
+        "axioms": [
+          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -2419,13 +2621,16 @@
       {
         "axioms": [
           "propext",
+          "Classical.choice",
           "Quot.sound"
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [],
+        "constants": [
+          "LehmerMahler.SmythHypothesis"
+        ],
         "name": "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_nonvacuous",
-        "statement": "∃ (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True"
+        "statement": "∃ (_ : LehmerMahler.SmythHypothesis) (a : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < d) (a_d : ℤ) (c : ℤ) (a_0 : ℤ) (_ : a_d ≠ 0) (_ : c ≠ 0) (_ : a_0 ≠ 0), True"
       },
       {
         "axioms": [
@@ -2619,13 +2824,16 @@
       {
         "axioms": [
           "propext",
+          "Classical.choice",
           "Quot.sound"
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [],
+        "constants": [
+          "LehmerMahler.SmythHypothesis"
+        ],
         "name": "LehmerMahler.Sanity.quadrinomial_height1_barrier_nonvacuous",
-        "statement": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ : ℤ) (c₁ : ℤ) (σ : ℤ) (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True"
+        "statement": "∃ (_ : LehmerMahler.SmythHypothesis) (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ : ℤ) (c₁ : ℤ) (σ : ℤ) (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True"
       },
       {
         "axioms": [
@@ -2668,6 +2876,17 @@
         ],
         "name": "LehmerMahler.Sanity.pentaDeg12B_neg",
         "statement": "Polynomial.eval 0 LehmerMahler.pentaDeg12B ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LehmerMahler.Sanity.quadrinomial_height1_barrier_unconditional_nonvacuous",
+        "statement": "∃ (a : ℕ) (b : ℕ) (d : ℕ) (_ : 0 < a) (_ : a < b) (_ : b < d) (c₂ : ℤ) (c₁ : ℤ) (σ : ℤ) (_ : c₂ * c₂ = 1) (_ : c₁ * c₁ = 1) (_ : σ * σ = 1), True"
       },
       {
         "axioms": [
@@ -3039,10 +3258,26 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "LehmerMahler.SmythHypothesis",
           "LehmerMahler.mahlerMeasure",
           "LehmerMahler.theta0"
         ],
         "name": "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous",
+        "statement": "∃ (_ : LehmerMahler.SmythHypothesis) (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LehmerMahler.mahlerMeasure",
+          "LehmerMahler.theta0"
+        ],
+        "name": "LehmerMahler.Sanity.self_inversive_below_theta0_unconditional_nonvacuous",
         "statement": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
       },
       {
@@ -3278,11 +3513,12 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "LehmerMahler.SmythHypothesis",
           "LehmerMahler.mahlerMeasure",
           "LehmerMahler.theta0"
         ],
         "name": "LehmerMahler.Sanity.prefilter_gcd_sound_nonvacuous",
-        "statement": "∃ (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
+        "statement": "∃ (_ : LehmerMahler.SmythHypothesis) (P : Polynomial ℤ) (_ : P.Monic) (σ : ℤ) (_ : σ = 1 ∨ σ = -1) (_ : P.coeff 0 = σ) (_ : LehmerMahler.mahlerMeasure P < LehmerMahler.theta0), True"
       },
       {
         "axioms": [
@@ -3400,6 +3636,20 @@
         ],
         "name": "LehmerMahler.Sanity.gammaSup_aff",
         "statement": "LehmerMahler.gammaSup = 2026418 / 1000000"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LehmerMahler.IsSignedSelfRecip"
+        ],
+        "name": "LehmerMahler.Sanity.smyth_theorem_nonvacuous",
+        "statement": "∃ (P : Polynomial ℤ) (_ : Irreducible P) (_ : P.coeff 0 ≠ 0) (_ : ¬LehmerMahler.IsSignedSelfRecip P), True"
       },
       {
         "axioms": [
@@ -3591,61 +3841,45 @@
         "LehmerMahler.Sanity.twoBlockPoly_neg",
         "LehmerMahler.Sanity.universalD12CertNodes_neg"
       ]
-    },
-    "cited_hypotheses": [
-      "LehmerMahler.SmythHypothesis"
-    ],
-    "cited_binders": {
-      "LehmerMahler.prefilter_gcd_sound": [
-        "hS"
-      ],
-      "LehmerMahler.quadrinomial_equal_inner_barrier": [
-        "hS"
-      ],
-      "LehmerMahler.quadrinomial_height1_barrier": [
-        "hS"
-      ],
-      "LehmerMahler.self_inversive_below_theta0": [
-        "hS"
-      ],
-      "LehmerMahler.trinomial_mahlerMeasure_barrier": [
-        "hS"
-      ]
     }
   },
   "target": "LehmerMahler",
   "spec_file": "Challenge.lean",
   "sanity_file": "LehmerMahler/Sanity.lean",
-  "source_files": 8,
-  "sources_sha256": "dad069560e2d0d2eedea64339a2df3e0108880937cef91a36da66259eb6cc16e",
+  "source_files": 10,
+  "sources_sha256": "d67f30d4ee6af012d64fb314830d20fa3d667237efee926c783e34ef2350bf96",
   "per_file_sha256": {
-    "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
+    "LehmerMahler.lean": "61da3258a20dab9ee9fea39a1d1aee6b92587663978f8e4a33fdd0c59086b3dc",
     "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
     "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
     "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
     "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
-    "LehmerMahler/Sanity.lean": "35c92005ca703d825e3c55355a32300330ae40d92df13f8c05e383fed136e272",
+    "LehmerMahler/Sanity.lean": "adb56ca24a3f9fb3e0422b120f4e8466065f04c34cf3fd2ee809b3cfd8340d85",
+    "LehmerMahler/Smyth.lean": "07448e3447d93742640a99d25c77dd4159a11b157093386216a47777fd27326f",
+    "LehmerMahler/SmythKernel.lean": "ae5212c8c98b9f990883df7e4ba0333f30230d13be485c6fe3a0fc7f988b576c",
     "LehmerMahler/SparsityAndPrefilter.lean": "14bce20f3c73d3155f53f8ecc9c976461607b878b0153e60304cf9bf0e7bc9c5",
-    "LehmerMahler/Verify.lean": "3c3feb067e4c19c765933b181636e4d5974a85a3c67883552a79fb4f791e14ba"
+    "LehmerMahler/Verify.lean": "8abfb808782874375b750d1f09712f9ec6dec66f064f70417bc28620b698908d"
   },
   "inputs_sha256": {
-    "LehmerMahler/Verify.lean": "3c3feb067e4c19c765933b181636e4d5974a85a3c67883552a79fb4f791e14ba",
-    "LehmerMahler.lean": "9f0982b4ebcc2e2839694e72533cc0c061fbf2b98faa7a104ae8d58db97c0760",
+    "LehmerMahler/Verify.lean": "8abfb808782874375b750d1f09712f9ec6dec66f064f70417bc28620b698908d",
+    "LehmerMahler.lean": "61da3258a20dab9ee9fea39a1d1aee6b92587663978f8e4a33fdd0c59086b3dc",
     "LehmerMahler/Basic.lean": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
     "LehmerMahler/Defs.lean": "f7b26663bbc61769b59d612f87385dc2dde6a6a12adba9f08386c8fe368d4753",
     "LehmerMahler/LPCollapseAndSOS.lean": "b84f90f407c339de11e5dfea5f3cfc2ab0325bb36b4a4f410dfbba96599fe5e3",
     "LehmerMahler/Mod8SalemAndTwoBlock.lean": "d013b5c369cf4be4e34adc5030069f34f918d31bb0951707a1a761448abfa54a",
+    "LehmerMahler/Smyth.lean": "07448e3447d93742640a99d25c77dd4159a11b157093386216a47777fd27326f",
+    "LehmerMahler/SmythKernel.lean": "ae5212c8c98b9f990883df7e4ba0333f30230d13be485c6fe3a0fc7f988b576c",
     "LehmerMahler/SparsityAndPrefilter.lean": "14bce20f3c73d3155f53f8ecc9c976461607b878b0153e60304cf9bf0e7bc9c5",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "be7e0ac07eb81cb0b5b22ad51772b056e8655e9f23ea807a8e878a75bd3874d3"
   },
   "per_file_code_signatures": {
     "LehmerMahler.lean": {
-      "code_sha256": "fdf16469933d68565336f7314ebd54cf6726564a24840d39c66146760ffdf0d1",
-      "code_lines": 6,
+      "code_sha256": "1ddd21e6c9e53ff0f4d295f0b915f9f9145157e2055e2f1c759e3fda7c94f8e8",
+      "code_lines": 8,
       "doc_slots": [
         [
-          6,
+          8,
           false,
           "mod_doc"
         ]
@@ -4221,8 +4455,8 @@
       "unclosed_string": false
     },
     "LehmerMahler/Sanity.lean": {
-      "code_sha256": "f36212cab182bc7e6a67c66f496e529166b63aebd056b690a2370266b5a61a6c",
-      "code_lines": 428,
+      "code_sha256": "809ade2999bc1666cb1a2dbb156e8d6cb78a91e7675fefa7f1640cdcb7e6fa95",
+      "code_lines": 469,
       "doc_slots": [
         [
           3,
@@ -4235,14 +4469,282 @@
           "mod_doc"
         ],
         [
+          36,
+          false,
+          "mod_doc"
+        ],
+        [
+          264,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/Smyth.lean": {
+      "code_sha256": "3c0849256c19c4bd09f0242155923b76eb7a5f97a30548060fe96376007bacd7",
+      "code_lines": 536,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
           27,
           false,
           "mod_doc"
         ],
         [
-          223,
+          52,
           false,
           "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "mod_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          288,
+          false,
+          "mod_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "mod_doc"
+        ],
+        [
+          488,
+          false,
+          "mod_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          510,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LehmerMahler/SmythKernel.lean": {
+      "code_sha256": "9ac2a01e1e5f33284ecd6a3e812571ce6061320aa0014b6a455b861b915c496b",
+      "code_lines": 482,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "mod_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "mod_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "mod_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "decl_doc"
         ]
       ],
       "has_guard_msgs": false,
@@ -4434,8 +4936,8 @@
       "unclosed_string": false
     },
     "LehmerMahler/Verify.lean": {
-      "code_sha256": "799f0acadc86917af19f24c0178f1c26a1e96e03966191228861968527080122",
-      "code_lines": 488,
+      "code_sha256": "7395c454fa2ed2634c3a75aecbe0b8b0cbeaeff62b7ccd660aa9ec75ce4a681a",
+      "code_lines": 600,
       "doc_slots": [
         [
           2,
@@ -4471,9 +4973,11 @@
       "LehmerMahler.Sanity.salem_even_gross_mcmullen_nonvacuous",
       "LehmerMahler.Sanity.cyclotomicOrdersB4_neg",
       "LehmerMahler.Sanity.mahlerMeasureC_expand_nonvacuous",
+      "LehmerMahler.Sanity.trinomial_mahlerMeasure_barrier_unconditional_nonvacuous",
       "LehmerMahler.Sanity.prefilter_eval_four_lower_bound_nonvacuous",
       "LehmerMahler.Sanity.isNormalizedSalemPoly_neg",
       "LehmerMahler.Sanity.singleCopyB2Deg16CertNodes_neg",
+      "LehmerMahler.Sanity.prefilter_gcd_sound_unconditional_nonvacuous",
       "LehmerMahler.Sanity.singleCopyB1Deg8_lp_collapse_nonvacuous",
       "LehmerMahler.Sanity.cyclotomicTracePoly_aff",
       "LehmerMahler.Sanity.isSelfRecip_aff",
@@ -4490,6 +4994,7 @@
       "LehmerMahler.Sanity.isNormalizedSalemTrace_aff",
       "LehmerMahler.Sanity.singleCopyB8Deg50CertNodes_neg",
       "LehmerMahler.Sanity.singleCopyB6Deg26CertNodes_neg",
+      "LehmerMahler.Sanity.quadrinomial_equal_inner_barrier_unconditional_nonvacuous",
       "LehmerMahler.Sanity.pentaNewmanDeg14_neg",
       "LehmerMahler.Sanity.tracePoly_aff",
       "LehmerMahler.Sanity.tracePolyAux_aff",
@@ -4513,6 +5018,7 @@
       "LehmerMahler.Sanity.pentaDeg12A_neg",
       "LehmerMahler.Sanity.theta0_neg",
       "LehmerMahler.Sanity.pentaDeg12B_neg",
+      "LehmerMahler.Sanity.quadrinomial_height1_barrier_unconditional_nonvacuous",
       "LehmerMahler.Sanity.gammaSub_neg",
       "LehmerMahler.Sanity.isNormalizedSalemTrace_neg",
       "LehmerMahler.Sanity.pentaDeg14Neg_aff",
@@ -4541,6 +5047,7 @@
       "LehmerMahler.Sanity.trace_eval_two_add_neg_two_sub_two_zero_mod_eight_nonvacuous",
       "LehmerMahler.Sanity.lehmerPoly_neg",
       "LehmerMahler.Sanity.self_inversive_below_theta0_nonvacuous",
+      "LehmerMahler.Sanity.self_inversive_below_theta0_unconditional_nonvacuous",
       "LehmerMahler.Sanity.mahlerMeasure_neg_test",
       "LehmerMahler.Sanity.cyclotomicOrdersB6_neg",
       "LehmerMahler.Sanity.recipFromTrace_neg",
@@ -4567,6 +5074,7 @@
       "LehmerMahler.Sanity.salem_even_mod8_second_branch_nonvacuous",
       "LehmerMahler.Sanity.salemPoly_mod8_dichotomy_nonvacuous",
       "LehmerMahler.Sanity.gammaSup_aff",
+      "LehmerMahler.Sanity.smyth_theorem_nonvacuous",
       "LehmerMahler.Sanity.universalD12Cert_sound_B8_nonvacuous",
       "LehmerMahler.Sanity.gammaSup_neg",
       "LehmerMahler.Sanity.universal_d12_continuous_lp_collapse_all_B_nonvacuous",
@@ -4577,12 +5085,11 @@
       "LehmerMahler.Sanity.mahlerMeasure_binomial_barrier_nonvacuous",
       "LehmerMahler.Sanity.twoBlockPoly_mahlerMeasure_ge_two_nonvacuous"
     ],
-    "nonvacuous_witnesses": 42,
+    "nonvacuous_witnesses": 45,
     "positive_tests": 36,
     "negative_tests": 36,
     "errors": []
   },
-  "axioms_out": "LehmerMahler/axioms.out",
   "reader_copy_rewrites": {
     "lake-manifest.json": {
       "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
