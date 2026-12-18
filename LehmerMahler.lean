@@ -56,9 +56,11 @@ coupled mod-8 Salem congruences, all-degree two-block reciprocal bounds, univers
   (`Smyth.core`): if `F = G * D` with `F`, `D` contractions for the truncated coefficient
   energy, `G` an integer series with `G(0) = 1` and `G ≠ 1`, and `c = D(0) > 0`, then
   `c ^ 3 + c ^ 2 - 1 ≤ 0`.
-- `LehmerMahler.Smyth`: Smyth's theorem `smyth_theorem : SmythHypothesis` (Smyth 1971,
-  `M(P) ≥ θ₀` for every non-signed-self-reciprocal `P ∈ ℤ[X]` with `P(0) ≠ 0`; irreducibility
-  is not used), via finite Blaschke-factor contractions of formal power series, and the five
+- `LehmerMahler.Smyth`: Smyth's theorem `smyth_theorem : SmythHypothesis` (Smyth 1971),
+  whose formal signature in `Challenge.lean` requires `Irreducible P` together with `P(0) ≠ 0`
+  and non-signed-self-reciprocity (`¬ IsSignedSelfRecip P`) to conclude `M(P) ≥ θ₀` (callers
+  supply `Irreducible P`, while the proof itself dispenses with that premise), via finite
+  Blaschke-factor contractions of formal power series, and the five
   hypothesis-free corollaries `trinomial_mahlerMeasure_barrier_unconditional`,
   `quadrinomial_equal_inner_barrier_unconditional`, `quadrinomial_height1_barrier_unconditional`,
   `self_inversive_below_theta0_unconditional`, and `prefilter_gcd_sound_unconditional`.

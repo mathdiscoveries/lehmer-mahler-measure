@@ -15,9 +15,10 @@ import Mathlib.Tactic
 
 Pure-kernel proof of Smyth's theorem (C. J. Smyth, *On the product of the conjugates
 outside the unit circle of an algebraic integer*, Bull. London Math. Soc. 3 (1971),
-169–175) in the form `SmythHypothesis`: an integer polynomial `P` with `P(0) ≠ 0` that
-is not `± P*` has Mahler measure at least `θ₀`, the real root of `X³ - X - 1`.
-The proof below does not use irreducibility.
+169–175) in the form `SmythHypothesis` (`Challenge.lean`): every irreducible integer
+polynomial `P` (`Irreducible P`) with `P(0) ≠ 0` that is not `± P*` has Mahler measure
+at least `θ₀`, the real root of `X³ - X - 1`. Callers of `smyth_theorem : SmythHypothesis`
+must supply the `Irreducible P` hypothesis, although the proof below does not use it.
 
 Route (formal power series, no complex analysis):
 * If the leading or the constant coefficient is not `±1`, then `M(P) ≥ 2 > θ₀`.

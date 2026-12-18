@@ -3,6 +3,23 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
+      "path": "LehmerMahler.lean",
+      "source_sha256": "30470f7205aba16f6dafebd86bfab6b528de5abe67d2ae24c51d80c4a6047ff5",
+      "source_lines": 69,
+      "reader_sha256": "30470f7205aba16f6dafebd86bfab6b528de5abe67d2ae24c51d80c4a6047ff5",
+      "reader_lines": 69,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "61da3258a20dab9ee9fea39a1d1aee6b92587663978f8e4a33fdd0c59086b3dc",
+      "dossier_code_sha256": "1ddd21e6c9e53ff0f4d295f0b915f9f9145157e2055e2f1c759e3fda7c94f8e8",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "LehmerMahler/Basic.lean",
       "source_sha256": "4255076ec50646417ea9e79b2ee4e1bb426512b833be05a8f8ba1cd04d1e51a8",
       "source_lines": 1799,
@@ -564,19 +581,151 @@
       ]
     },
     {
+      "path": "LehmerMahler/Smyth.lean",
+      "source_sha256": "c844fe9e736124a217bf4ddc77ff0424e77433d65d1e15fa9dbbdc9e73819867",
+      "source_lines": 660,
+      "reader_sha256": "c844fe9e736124a217bf4ddc77ff0424e77433d65d1e15fa9dbbdc9e73819867",
+      "reader_lines": 660,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "07448e3447d93742640a99d25c77dd4159a11b157093386216a47777fd27326f",
+      "dossier_code_sha256": "3c0849256c19c4bd09f0242155923b76eb7a5f97a30548060fe96376007bacd7",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "mod_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          288,
+          false,
+          "mod_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "mod_doc"
+        ],
+        [
+          488,
+          false,
+          "mod_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          510,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "LehmerMahler/fidelity.json",
-      "source_sha256": "ff4dc98dbfaa3f877608628529536f0b57a3fd0ad4230cf3ad9cd6f210ed4d87",
-      "source_lines": 1518,
-      "reader_sha256": "68c6b8683b13548bff5bc3ba1856eab3cb1735a83fbde5fee519ccd5e3bc8827",
-      "reader_lines": 1108,
+      "source_sha256": "68d37b8443764a76d2792717b786fc84aac55373cc2bb02d8eb0b514b2f623ed",
+      "source_lines": 1182,
+      "reader_sha256": "67c3c935b7a983f0eae3583175c864fc83f3769d579adc389ac458045486a2d2",
+      "reader_lines": 1101,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LehmerMahler/receipt.json",
-      "source_sha256": "e763bdfe604908be6fcf28f049859a58ad17a67215021d453b6cbfc99f3edfae",
-      "source_lines": 5360,
-      "reader_sha256": "2aa410db18a2e474e2c292d3b514458d09e94cb83e3f50168784be9a46e2a9a4",
-      "reader_lines": 5100,
+      "source_sha256": "912aae180ac0ee351a0cb6ac2c96e7aaf3e313d5efc64234ca2786a70129a331",
+      "source_lines": 5399,
+      "reader_sha256": "9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e",
+      "reader_lines": 5101,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
