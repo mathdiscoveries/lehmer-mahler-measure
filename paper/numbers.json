@@ -1,0 +1,983 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "plastic_bracket",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lehmer_bracket",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lehmer_trace_brackets",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "quadrinomial_sweeps_clean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pentanomial_runnerups_certified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "twoblock_min_certified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_partition_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deg8_sos_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_clean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_smyth_discharged",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "ppm_den",
+      "note": "input_param: Parts-per-million mesh denominator",
+      "raw": "1000000"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "b8_orders_count": {
+      "auxiliary": false,
+      "key": "b8_orders_count",
+      "note": "Cyclotomic orders with phi(n) <= 8",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "census_cyc": {
+      "auxiliary": false,
+      "key": "census_cyc",
+      "note": "Remaining census entries resolved by complete cyclotomic factorization",
+      "ratio": null,
+      "raw": "217",
+      "tex": "217",
+      "word": "two hundred seventeen"
+    },
+    "census_fast_skip": {
+      "auxiliary": false,
+      "key": "census_fast_skip",
+      "note": "Candidates fast-skipped by 64 q^2 >= 125 P(4) under Thm 23/Smyth",
+      "ratio": null,
+      "raw": "228232",
+      "tex": "228,232",
+      "word": "two hundred twenty-eight thousand two hundred thirty-two"
+    },
+    "census_graeffe": {
+      "auxiliary": false,
+      "key": "census_graeffe",
+      "note": "Remaining census entries resolved by zero-float Graeffe bounds",
+      "ratio": null,
+      "raw": "4325",
+      "tex": "4,325",
+      "word": "four thousand three hundred twenty-five"
+    },
+    "census_interval": {
+      "auxiliary": false,
+      "key": "census_interval",
+      "note": "Remaining census entries resolved by exact Mahler interval certification",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "census_l10": {
+      "auxiliary": false,
+      "key": "census_l10",
+      "note": "Remaining census entries matching L_10(+-x) after cyclotomic removal",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "census_q_nonzero": {
+      "auxiliary": false,
+      "key": "census_q_nonzero",
+      "note": "Quadrinomial and Newman candidates with q(4) != 0",
+      "ratio": null,
+      "raw": "228332",
+      "tex": "228,332",
+      "word": "two hundred twenty-eight thousand three hundred thirty-two"
+    },
+    "d8_blind_test_dec": {
+      "auxiliary": false,
+      "key": "d8_blind_test_dec",
+      "note": "Exact decimal 47089/625",
+      "ratio": null,
+      "raw": "75.3424",
+      "tex": "75.3424",
+      "word": null
+    },
+    "d8_blind_test_den": {
+      "auxiliary": false,
+      "key": "d8_blind_test_den",
+      "note": "Denominator of blind d=8 RHS test",
+      "ratio": null,
+      "raw": "625",
+      "tex": "625",
+      "word": "six hundred twenty-five"
+    },
+    "d8_blind_test_num": {
+      "auxiliary": false,
+      "key": "d8_blind_test_num",
+      "note": "Numerator of blind d=8 RHS test",
+      "ratio": null,
+      "raw": "47089",
+      "tex": "47,089",
+      "word": "forty-seven thousand eighty-nine"
+    },
+    "d8_gamma_test_den": {
+      "auxiliary": false,
+      "key": "d8_gamma_test_den",
+      "note": "Denominator of gamma = 6/5 + 5/6",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "d8_gamma_test_num": {
+      "auxiliary": false,
+      "key": "d8_gamma_test_num",
+      "note": "Numerator of gamma = 6/5 + 5/6",
+      "ratio": null,
+      "raw": "61",
+      "tex": "61",
+      "word": "sixty-one"
+    },
+    "d8_six_fifths_dec": {
+      "auxiliary": false,
+      "key": "d8_six_fifths_dec",
+      "note": "Exact decimal 27^3 g(61/30)",
+      "ratio": null,
+      "raw": "2.9403",
+      "tex": "2.9403",
+      "word": null
+    },
+    "d8_six_fifths_den": {
+      "auxiliary": false,
+      "key": "d8_six_fifths_den",
+      "note": "Denominator of 27^3 g(61/30)",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10,000",
+      "word": "ten thousand"
+    },
+    "d8_six_fifths_num": {
+      "auxiliary": false,
+      "key": "d8_six_fifths_num",
+      "note": "Numerator of 27^3 g(61/30)",
+      "ratio": null,
+      "raw": "29403",
+      "tex": "29,403",
+      "word": "twenty-nine thousand four hundred three"
+    },
+    "gamma_sub_dec": {
+      "auxiliary": false,
+      "key": "gamma_sub_dec",
+      "note": "Decimal lower trace bound gamma_sub",
+      "ratio": null,
+      "raw": "2.026417",
+      "tex": "2.026417",
+      "word": null
+    },
+    "gamma_sub_num": {
+      "auxiliary": false,
+      "key": "gamma_sub_num",
+      "note": "Lower trace bound gamma_sub numerator",
+      "ratio": null,
+      "raw": "2026417",
+      "tex": "2,026,417",
+      "word": null
+    },
+    "gamma_sup_dec": {
+      "auxiliary": false,
+      "key": "gamma_sup_dec",
+      "note": "Decimal upper trace bound gamma_sup",
+      "ratio": null,
+      "raw": "2.026418",
+      "tex": "2.026418",
+      "word": null
+    },
+    "gamma_sup_num": {
+      "auxiliary": false,
+      "key": "gamma_sup_num",
+      "note": "Upper trace bound gamma_sup numerator",
+      "ratio": null,
+      "raw": "2026418",
+      "tex": "2,026,418",
+      "word": null
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "Verified Lean declarations",
+      "ratio": null,
+      "raw": "299",
+      "tex": "299",
+      "word": "two hundred ninety-nine"
+    },
+    "lean_lib_files": {
+      "auxiliary": false,
+      "key": "lean_lib_files",
+      "note": "Hashed Lean files",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "lean_nonvac_witnesses": {
+      "auxiliary": false,
+      "key": "lean_nonvac_witnesses",
+      "note": "Nonvacuous witnesses",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "lean_perm_axioms": {
+      "auxiliary": false,
+      "key": "lean_perm_axioms",
+      "note": "Standard axioms",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "lean_sanity_neg": {
+      "auxiliary": false,
+      "key": "lean_sanity_neg",
+      "note": "Negative definition tests",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "lean_sanity_pos": {
+      "auxiliary": false,
+      "key": "lean_sanity_pos",
+      "note": "Positive definition tests",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "lean_sanity_total": {
+      "auxiliary": false,
+      "key": "lean_sanity_total",
+      "note": "Sanity theorems",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "lean_smyth_claims": {
+      "auxiliary": false,
+      "key": "lean_smyth_claims",
+      "note": "Smyth-conditional Lean claims",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "lean_tracked_claims": {
+      "auxiliary": false,
+      "key": "lean_tracked_claims",
+      "note": "Comparator theorems",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "lean_uncond_claims": {
+      "auxiliary": false,
+      "key": "lean_uncond_claims",
+      "note": "Unconditional Lean claims",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "lp_d12_denom": {
+      "auxiliary": false,
+      "key": "lp_d12_denom",
+      "note": "Common weight denominator N=12 derived from weight sum",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "lp_d12_nodes": {
+      "auxiliary": false,
+      "key": "lp_d12_nodes",
+      "note": "Rational nodes in universal d=12 LP certificate",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "lp_d12_weight_sum": {
+      "auxiliary": false,
+      "key": "lp_d12_weight_sum",
+      "note": "Scaled weight sum sum_k p_k = 60",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "n1_b1_basis": {
+      "auxiliary": false,
+      "key": "n1_b1_basis",
+      "note": "Basis size for B=1",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "n1_b1_deg": {
+      "auxiliary": false,
+      "key": "n1_b1_deg",
+      "note": "N=1 dual upper bound degree for B=1",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "n1_b1_m1": {
+      "auxiliary": false,
+      "key": "n1_b1_m1",
+      "note": "m-1 for N=1 B=1",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n1_b1_node_abs_num": {
+      "auxiliary": false,
+      "key": "n1_b1_node_abs_num",
+      "note": "Numerator abs of d=8 single-copy node -41/30",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "n1_b1_node_den": {
+      "auxiliary": false,
+      "key": "n1_b1_node_den",
+      "note": "Denominator of d=8 single-copy node -41/30",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "n1_b1_nodes": {
+      "auxiliary": false,
+      "key": "n1_b1_nodes",
+      "note": "Support node count for N=1 B=1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "n1_b2_basis": {
+      "auxiliary": false,
+      "key": "n1_b2_basis",
+      "note": "Basis size for B=2",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "n1_b2_deg": {
+      "auxiliary": false,
+      "key": "n1_b2_deg",
+      "note": "N=1 dual upper bound degree for B=2",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "n1_b2_m1": {
+      "auxiliary": false,
+      "key": "n1_b2_m1",
+      "note": "m-1 for N=1 B=2",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "n1_b2_nodes": {
+      "auxiliary": false,
+      "key": "n1_b2_nodes",
+      "note": "Support node count for N=1 B=2",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "n1_b4_basis": {
+      "auxiliary": false,
+      "key": "n1_b4_basis",
+      "note": "Basis size for B=4",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "n1_b4_deg": {
+      "auxiliary": false,
+      "key": "n1_b4_deg",
+      "note": "N=1 dual upper bound degree for B=4",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "n1_b4_m1": {
+      "auxiliary": false,
+      "key": "n1_b4_m1",
+      "note": "m-1 for N=1 B=4",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "n1_b4_nodes": {
+      "auxiliary": false,
+      "key": "n1_b4_nodes",
+      "note": "Support node count for N=1 B=4",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "n1_b6_basis": {
+      "auxiliary": false,
+      "key": "n1_b6_basis",
+      "note": "Basis size for B=6",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "n1_b6_deg": {
+      "auxiliary": false,
+      "key": "n1_b6_deg",
+      "note": "N=1 dual upper bound degree for B=6",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "n1_b6_m1": {
+      "auxiliary": false,
+      "key": "n1_b6_m1",
+      "note": "m-1 for N=1 B=6",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n1_b6_nodes": {
+      "auxiliary": false,
+      "key": "n1_b6_nodes",
+      "note": "Support node count for N=1 B=6",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n1_b8_basis": {
+      "auxiliary": false,
+      "key": "n1_b8_basis",
+      "note": "Basis size for B=8",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "n1_b8_deg": {
+      "auxiliary": false,
+      "key": "n1_b8_deg",
+      "note": "N=1 dual upper bound degree for B=8",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "n1_b8_m1": {
+      "auxiliary": false,
+      "key": "n1_b8_m1",
+      "note": "m-1 for N=1 B=8",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "n1_b8_nodes": {
+      "auxiliary": false,
+      "key": "n1_b8_nodes",
+      "note": "Support node count for N=1 B=8",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "newman_p5_24_total": {
+      "auxiliary": false,
+      "key": "newman_p5_24_total",
+      "note": "Coprime Newman pentanomials d<=24",
+      "ratio": null,
+      "raw": "10061",
+      "tex": "10,061",
+      "word": "ten thousand sixty-one"
+    },
+    "newman_p5_45_total": {
+      "auxiliary": false,
+      "key": "newman_p5_45_total",
+      "note": "Coprime Newman pentanomials d<=45",
+      "ratio": null,
+      "raw": "140209",
+      "tex": "140,209",
+      "word": "one hundred forty thousand two hundred nine"
+    },
+    "newman_p5_cyc": {
+      "auxiliary": false,
+      "key": "newman_p5_cyc",
+      "note": "Cyclotomic Newman pentanomials d<=45",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "newman_p5_omega_hits": {
+      "auxiliary": false,
+      "key": "newman_p5_omega_hits",
+      "note": "Newman pentanomials attaining Omega_0",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "omega_hi_dec": {
+      "auxiliary": false,
+      "key": "omega_hi_dec",
+      "note": "Decimal upper bound for Omega_0",
+      "ratio": null,
+      "raw": "1.176281",
+      "tex": "1.176281",
+      "word": null
+    },
+    "omega_hi_num": {
+      "auxiliary": false,
+      "key": "omega_hi_num",
+      "note": "Upper rational numerator for Omega_0",
+      "ratio": null,
+      "raw": "1176281",
+      "tex": "1,176,281",
+      "word": null
+    },
+    "omega_lo_dec": {
+      "auxiliary": false,
+      "key": "omega_lo_dec",
+      "note": "Decimal lower bound for Omega_0",
+      "ratio": null,
+      "raw": "1.176280",
+      "tex": "1.176280",
+      "word": null
+    },
+    "omega_lo_num": {
+      "auxiliary": false,
+      "key": "omega_lo_num",
+      "note": "Lower rational numerator for Omega_0",
+      "ratio": null,
+      "raw": "1176280",
+      "tex": "1,176,280",
+      "word": null
+    },
+    "penta_new18_lo": {
+      "auxiliary": false,
+      "key": "penta_new18_lo",
+      "note": "Runner-up degree-18 Newman pentanomial",
+      "ratio": null,
+      "raw": "1.216391",
+      "tex": "1.216391",
+      "word": null
+    },
+    "penta_run14_lo": {
+      "auxiliary": false,
+      "key": "penta_run14_lo",
+      "note": "Runner-up degree-14 reciprocal H=1 pentanomial",
+      "ratio": null,
+      "raw": "1.202616",
+      "tex": "1.202616",
+      "word": null
+    },
+    "penta_run20_lo": {
+      "auxiliary": false,
+      "key": "penta_run20_lo",
+      "note": "Runner-up degree-20 reciprocal H=1 pentanomial",
+      "ratio": null,
+      "raw": "1.200026",
+      "tex": "1.200026",
+      "word": null
+    },
+    "ppm_den": {
+      "auxiliary": false,
+      "key": "ppm_den",
+      "note": "input_param: Parts-per-million mesh denominator",
+      "ratio": null,
+      "raw": "1000000",
+      "tex": "1,000,000",
+      "word": null
+    },
+    "q_l10_gamma_sub_abs_num": {
+      "auxiliary": false,
+      "key": "q_l10_gamma_sub_abs_num",
+      "note": "Numerator |Q_{L_10}(gamma_sub)|",
+      "ratio": null,
+      "raw": "37717322096892811638008143",
+      "tex": "37,717,322,096,892,811,638,008,143",
+      "word": null
+    },
+    "q_l10_gamma_sup_den": {
+      "auxiliary": false,
+      "key": "q_l10_gamma_sup_den",
+      "note": "Reduced denominator Q_{L_10}(gamma_sup)",
+      "ratio": null,
+      "raw": "31250000000000000000000000000",
+      "tex": "31,250,000,000,000,000,000,000,000,000",
+      "word": null
+    },
+    "q_l10_gamma_sup_num": {
+      "auxiliary": false,
+      "key": "q_l10_gamma_sup_num",
+      "note": "Reduced numerator Q_{L_10}(gamma_sup)",
+      "ratio": null,
+      "raw": "63097925425564408185049",
+      "tex": "63,097,925,425,564,408,185,049",
+      "word": null
+    },
+    "quad_h1_d18_cyc": {
+      "auxiliary": false,
+      "key": "quad_h1_d18_cyc",
+      "note": "Cyclotomic monic H=1 quadrinomials d<=18",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    },
+    "quad_h1_d18_total": {
+      "auxiliary": false,
+      "key": "quad_h1_d18_total",
+      "note": "Coprime monic H=1 quadrinomials d<=18",
+      "ratio": null,
+      "raw": "5696",
+      "tex": "5,696",
+      "word": "five thousand six hundred ninety-six"
+    },
+    "quad_h2_d18_total": {
+      "auxiliary": false,
+      "key": "quad_h2_d18_total",
+      "note": "Coprime monic |a_0|=1 inner-H=2 quadrinomials d<=18",
+      "ratio": null,
+      "raw": "17088",
+      "tex": "17,088",
+      "word": "seventeen thousand eighty-eight"
+    },
+    "quad_h2_d30_cyc": {
+      "auxiliary": false,
+      "key": "quad_h2_d30_cyc",
+      "note": "Cyclotomic monic |a_0|=1 inner-H=2 quadrinomials d<=30",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "quad_h2_d30_total": {
+      "auxiliary": false,
+      "key": "quad_h2_d30_total",
+      "note": "Coprime monic |a_0|=1 inner-H=2 quadrinomials d<=30",
+      "ratio": null,
+      "raw": "83328",
+      "tex": "83,328",
+      "word": "eighty-three thousand three hundred twenty-eight"
+    },
+    "recip_p5_40_total": {
+      "auxiliary": false,
+      "key": "recip_p5_40_total",
+      "note": "Coprime H=1 reciprocal pentanomials 2m<=40",
+      "ratio": null,
+      "raw": "508",
+      "tex": "508",
+      "word": "five hundred eight"
+    },
+    "recip_p5_80_total": {
+      "auxiliary": false,
+      "key": "recip_p5_80_total",
+      "note": "Coprime H=1 reciprocal pentanomials 2m<=80",
+      "ratio": null,
+      "raw": "1956",
+      "tex": "1,956",
+      "word": "one thousand nine hundred fifty-six"
+    },
+    "recip_p5_cyc": {
+      "auxiliary": false,
+      "key": "recip_p5_cyc",
+      "note": "Cyclotomic H=1 reciprocal pentanomials 2m<=80",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "recip_p5_omega_hits": {
+      "auxiliary": false,
+      "key": "recip_p5_omega_hits",
+      "note": "Reciprocal pentanomials attaining Omega_0",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "salem_d12_b1_count": {
+      "auxiliary": false,
+      "key": "salem_d12_b1_count",
+      "note": "Branch 1 saturators among cyclotomic-free canonical H=1 at d=12",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "salem_d12_b2_count": {
+      "auxiliary": false,
+      "key": "salem_d12_b2_count",
+      "note": "Branch 2 saturators among cyclotomic-free canonical H=1 at d=12",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "salem_d12_count": {
+      "auxiliary": false,
+      "key": "salem_d12_count",
+      "note": "Cyclotomic-free canonical H=1 Salem polys at d=12",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "salem_d12_min_dec": {
+      "auxiliary": false,
+      "key": "salem_d12_min_dec",
+      "note": "Min cyclotomic-free canonical H=1 Salem root at d=12",
+      "ratio": null,
+      "raw": "1.240726",
+      "tex": "1.240726",
+      "word": null
+    },
+    "salem_d16_b1_count": {
+      "auxiliary": false,
+      "key": "salem_d16_b1_count",
+      "note": "Branch 1 saturators among cyclotomic-free canonical H=1 at d=16",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "salem_d16_b2_count": {
+      "auxiliary": false,
+      "key": "salem_d16_b2_count",
+      "note": "Branch 2 saturators among cyclotomic-free canonical H=1 at d=16",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "salem_d16_count": {
+      "auxiliary": false,
+      "key": "salem_d16_count",
+      "note": "Cyclotomic-free canonical H=1 Salem polys at d=16",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "salem_d16_min_dec": {
+      "auxiliary": false,
+      "key": "salem_d16_min_dec",
+      "note": "Min cyclotomic-free canonical H=1 Salem root at d=16",
+      "ratio": null,
+      "raw": "1.236317",
+      "tex": "1.236317",
+      "word": null
+    },
+    "salem_d8_b1_count": {
+      "auxiliary": false,
+      "key": "salem_d8_b1_count",
+      "note": "Branch 1 saturators among cyclotomic-free canonical H=1 at d=8",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "salem_d8_b2_count": {
+      "auxiliary": false,
+      "key": "salem_d8_b2_count",
+      "note": "Branch 2 saturators among cyclotomic-free canonical H=1 at d=8",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "salem_d8_count": {
+      "auxiliary": false,
+      "key": "salem_d8_count",
+      "note": "Cyclotomic-free canonical H=1 Salem polys at d=8",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "salem_d8_min_dec": {
+      "auxiliary": false,
+      "key": "salem_d8_min_dec",
+      "note": "Min cyclotomic-free canonical H=1 Salem root at d=8",
+      "ratio": null,
+      "raw": "1.280638",
+      "tex": "1.280638",
+      "word": null
+    },
+    "salem_tot_count": {
+      "auxiliary": false,
+      "key": "salem_tot_count",
+      "note": "Total cyclotomic-free canonical H=1 Salem polys for d in {8,12,16}",
+      "ratio": null,
+      "raw": "165",
+      "tex": "165",
+      "word": "one hundred sixty-five"
+    },
+    "sos_const": {
+      "auxiliary": false,
+      "key": "sos_const",
+      "note": "Exact supremum (2-u)^3(2+u) at u=-1",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "theta_hi_dec": {
+      "auxiliary": false,
+      "key": "theta_hi_dec",
+      "note": "Decimal upper bound for theta_0",
+      "ratio": null,
+      "raw": "1.324718",
+      "tex": "1.324718",
+      "word": null
+    },
+    "theta_hi_num": {
+      "auxiliary": false,
+      "key": "theta_hi_num",
+      "note": "Upper rational numerator for theta_0",
+      "ratio": null,
+      "raw": "1324718",
+      "tex": "1,324,718",
+      "word": null
+    },
+    "theta_lo_dec": {
+      "auxiliary": false,
+      "key": "theta_lo_dec",
+      "note": "Decimal lower bound for theta_0",
+      "ratio": null,
+      "raw": "1.324717",
+      "tex": "1.324717",
+      "word": null
+    },
+    "theta_lo_num": {
+      "auxiliary": false,
+      "key": "theta_lo_num",
+      "note": "Lower rational numerator for theta_0",
+      "ratio": null,
+      "raw": "1324717",
+      "tex": "1,324,717",
+      "word": null
+    },
+    "twoblock_24_total": {
+      "auxiliary": false,
+      "key": "twoblock_24_total",
+      "note": "Coprime two-block |c| in {2,3}, 2m<=24",
+      "ratio": null,
+      "raw": "360",
+      "tex": "360",
+      "word": "three hundred sixty"
+    },
+    "twoblock_50_total": {
+      "auxiliary": false,
+      "key": "twoblock_50_total",
+      "note": "Coprime two-block |c| in {2,3}, 2m<=50",
+      "ratio": null,
+      "raw": "1592",
+      "tex": "1,592",
+      "word": "one thousand five hundred ninety-two"
+    },
+    "twoblock_cyc": {
+      "auxiliary": false,
+      "key": "twoblock_cyc",
+      "note": "Cyclotomic two-block |c| in {2,3} hits",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "twoblock_min_hi_dec": {
+      "auxiliary": false,
+      "key": "twoblock_min_hi_dec",
+      "note": "Decimal upper bound on non-cyc two-block min",
+      "ratio": null,
+      "raw": "1.401269",
+      "tex": "1.401269",
+      "word": null
+    },
+    "twoblock_min_hits": {
+      "auxiliary": false,
+      "key": "twoblock_min_hits",
+      "note": "Two-block minimum witness hits",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "twoblock_min_lo_dec": {
+      "auxiliary": false,
+      "key": "twoblock_min_lo_dec",
+      "note": "Decimal lower bound on non-cyc two-block min",
+      "ratio": null,
+      "raw": "1.401268",
+      "tex": "1.401268",
+      "word": null
+    }
+  }
+}
