@@ -11,7 +11,7 @@ Reproduces all exact Mahler-measure computations over Z[x] and Q:
      single-copy (N=1) rational dual upper bounds (d = 8, 16, 20, 26, 50),
      and exact degree-8 SOS identity & mod-8 barrier crossing.
   5. Lean 4 receipt census from inputs/lean/{axioms.out, comparator.json,
-     axioms.out, comparator.json, receipt.json}.
+     receipt.json}.
 """
 
 from __future__ import annotations
@@ -1041,24 +1041,47 @@ def main() -> None:
     ax_decls = re.findall(r"^'([^']+)'", ax_text, re.M)
     comp = json.loads((LEAN_INPUTS / 'comparator.json').read_text(encoding='utf-8'))
     rec = json.loads((LEAN_INPUTS / 'receipt.json').read_text(encoding='utf-8'))
-    san = rec.get('sanity', {})
+    san = rec['sanity']
+    fidelity = rec['kernel_fidelity']
+    # Count all witness declarations, including those for statements for
+    # which the receipt's coverage policy does not require a witness.
+    sanity_names = san['theorems']
+    witnesses = {name for name in sanity_names if name.endswith('_nonvacuous')}
+    positive = set(fidelity['definition_tests']['affirmative'])
+    negative = set(fidelity['definition_tests']['negative'])
     e.check(
         'lean_receipt_clean',
         rec.get('status') == 'PASS'
-        and rec.get('declarations_verified') == len(ax_decls),
+        and rec.get('declarations_verified') == len(ax_decls)
+        and san['ok'] and fidelity['ok']
+        and len(sanity_names) == len(set(sanity_names))
+        and set(sanity_names) == witnesses | positive | negative
+        and len(sanity_names) == len(witnesses) + len(positive) + len(negative)
+        and len(positive) == san['positive_tests'] and len(negative) == san['negative_tests'],
     )
     n_tracked = len(comp.get('theorem_names', []))
-    n_smyth = len((rec.get('kernel_fidelity') or {}).get('cited_binders', {}))
-    e.check('lean_smyth_discharged', n_smyth == 0 and n_tracked == 65)
+    statements = {name: ' '.join(stmt.split()) for name, stmt in fidelity['statements'].items()}
+    hypothesis = 'LehmerMahler.SmythHypothesis'
+    prefix = hypothesis + ' → '
+    with_smyth = [name for name, stmt in statements.items() if stmt.startswith(prefix)]
+    n_smyth = len(with_smyth)
+    e.check(
+        'lean_smyth_discharged',
+        n_tracked == len(statements) == 65 and set(comp['theorem_names']) == set(statements)
+        and statements['LehmerMahler.smyth_theorem'] == hypothesis
+        and n_smyth == 5
+        and all(statements[name + '_unconditional'] == statements[name][len(prefix):]
+                for name in with_smyth),
+    )
     e.emit('lean_tracked_claims', n_tracked, fmt=',', note='Comparator theorems')
-    e.emit('lean_uncond_claims', n_tracked - n_smyth, fmt=',', note='Unconditional Lean claims')
-    e.emit('lean_smyth_claims', n_smyth, fmt=',', note='Smyth-conditional Lean claims')
+    e.emit('lean_uncond_claims', n_tracked - n_smyth, fmt=',', note='Statements without a SmythHypothesis binder')
+    e.emit('lean_smyth_claims', n_smyth, fmt=',', note='Statements with a SmythHypothesis binder and an unconditional restatement')
     e.emit('lean_decls', len(ax_decls), fmt=',', note='Verified Lean declarations')
     e.emit('lean_lib_files', len(rec.get('per_file_sha256', {})), fmt=',', note='Hashed Lean files')
-    e.emit('lean_sanity_total', len(san.get('theorems', [])), fmt=',', note='Sanity theorems')
-    e.emit('lean_nonvac_witnesses', san.get('nonvacuous_witnesses', 0), fmt=',', note='Nonvacuous witnesses')
-    e.emit('lean_sanity_pos', san.get('positive_tests', 0), fmt=',', note='Positive definition tests')
-    e.emit('lean_sanity_neg', san.get('negative_tests', 0), fmt=',', note='Negative definition tests')
+    e.emit('lean_sanity_total', len(sanity_names), fmt=',', note='Sanity theorems')
+    e.emit('lean_nonvac_witnesses', len(witnesses), fmt=',', note='Distinct _nonvacuous declarations in sanity.theorems')
+    e.emit('lean_sanity_pos', len(positive), fmt=',', note='Positive definition tests')
+    e.emit('lean_sanity_neg', len(negative), fmt=',', note='Negative definition tests')
     e.emit('lean_perm_axioms', len(comp.get('permitted_axioms', [])), fmt=',', note='Standard axioms')
 
     e.save()

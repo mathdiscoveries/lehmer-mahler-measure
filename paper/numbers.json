@@ -253,11 +253,11 @@
     "lean_nonvac_witnesses": {
       "auxiliary": false,
       "key": "lean_nonvac_witnesses",
-      "note": "Nonvacuous witnesses",
+      "note": "Distinct _nonvacuous declarations in sanity.theorems",
       "ratio": null,
-      "raw": "45",
-      "tex": "45",
-      "word": "forty-five"
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
     },
     "lean_perm_axioms": {
       "auxiliary": false,
@@ -298,11 +298,11 @@
     "lean_smyth_claims": {
       "auxiliary": false,
       "key": "lean_smyth_claims",
-      "note": "Smyth-conditional Lean claims",
+      "note": "Statements with a SmythHypothesis binder and an unconditional restatement",
       "ratio": null,
-      "raw": "0",
-      "tex": "0",
-      "word": "zero"
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
     },
     "lean_tracked_claims": {
       "auxiliary": false,
@@ -316,11 +316,11 @@
     "lean_uncond_claims": {
       "auxiliary": false,
       "key": "lean_uncond_claims",
-      "note": "Unconditional Lean claims",
+      "note": "Statements without a SmythHypothesis binder",
       "ratio": null,
-      "raw": "65",
-      "tex": "65",
-      "word": "sixty-five"
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
     },
     "lp_d12_denom": {
       "auxiliary": false,

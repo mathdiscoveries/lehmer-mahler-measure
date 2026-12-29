@@ -4,26 +4,30 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic 100% zero-float exact verification script for lehmer-mahler-measure. | Sections 2, 3 | 45 s |
+| `paper/compute.py` | Hermetic 100% zero-float exact verification script for lehmer-mahler-measure. | Sections 2, 3 | 6 s |
+| `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
 
-| Statement | Proof | Program |
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Primitive zero-float scans find 0 cases in (1, theta_0) across 5,696 monic H=1 (d<=18) and 83,328 monic \|a_0\|=1 inner-H=2 (d<=30) quadrinomials and 1,592 \|c\| in {2,3}, 2m<=50 two-blocks (with two d=4, c=+2 M=1 cases), and 0 cases in (1, Omega_0) across 1,956 monic H=1 reciprocal (2m<=80) and 140,209 Newman (d<=45) pentanomials. | by the program, not in Lean | `paper/compute.py` |
+| Primitive zero-float scans find 0 cases in (1, theta_0) across 5,696 monic H=1 (d<=18) and 83,328 monic \|a_0\|=1 inner-H=2 (d<=30) quadrinomials and 1,592 \|c\| in {2,3}, 2m<=50 two-blocks (with two d=4, c=+2 M=1 cases), and 0 cases in (1, Omega_0) across 1,956 monic H=1 reciprocal (2m<=80) and 140,209 Newman (d<=45) pentanomials. | The full claim relies on a certificate. Theorem 23 (proved unconditionally in Lean 4) for the implemented fast filter 64 q^2 >= 125 P(4) (selecting 228,232 of the 228,332 q=(sigma\*P-P\*)(4)!=0 entries: 5,496 H=1 quads, 82,718 inner-H=2 quads, 140,018 Newman pents), plus deterministic zero-float checks in bundled compute.py on the remaining 4,549 entries (4,325 Graeffe coefficient bounds, 217 complete cyclotomic factorizations, 5 exact L_10(+-x) matches after factor removal, and 2 exact Mahler-measure interval certifications; Tables 1-2). | `paper/compute.py` |
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files again byte for byte.
-They need Python 3 and no other package.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed runs used Python 3.11.2.
+The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-12-v6 of the paper.
+These files belong to the edition 2026-12-28-v7 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `inputs/lean/receipt.json`: the receipt as the Lean package here holds it. SHA-256 of the original: `e763bdfe604908be6fcf28f049859a58ad17a67215021d453b6cbfc99f3edfae`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `57340f6f61f4c3f91d745ef5b5204a5beb6cb703dd3639b8638baeb9851ec2c3`; of this copy: `51c7ff6f0b08badbd90860551779800088000a32c7c410dbfe2361ec2c508225`.
-- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.
-- `receipt.json`: the receipt as the Lean package here holds it. SHA-256 of the original: `a321a1a1b5a296c17d4023c61f27c96cbe04d3882a869d9f658748fcd2596232`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `912aae180ac0ee351a0cb6ac2c96e7aaf3e313d5efc64234ca2786a70129a331`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b07681b69d5d2cf4fb298f61d2677c88b93e3b60675424b8b03eaf9c592cd5ac`; of this copy: `9d1458d0cc5b6d0cf5d427a5b6b5adc0ea527ab159d6fa3022bebbbccd35464b`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
+- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `a3edada80cd538f442d28b8aca0f94ae7abcd6cf52d3490d448db0e1cdec91c8`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
