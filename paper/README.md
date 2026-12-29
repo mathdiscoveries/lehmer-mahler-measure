@@ -21,7 +21,7 @@ Go to the folder of a program and start it there with `python3`. The programs wi
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-28-v7 of the paper.
+These files belong to the edition 2026-12-29-v8 of the paper.
 
 ## Checksums
 
@@ -30,4 +30,4 @@ These files belong to the edition 2026-12-28-v7 of the paper.
 - `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `912aae180ac0ee351a0cb6ac2c96e7aaf3e313d5efc64234ca2786a70129a331`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b07681b69d5d2cf4fb298f61d2677c88b93e3b60675424b8b03eaf9c592cd5ac`; of this copy: `9d1458d0cc5b6d0cf5d427a5b6b5adc0ea527ab159d6fa3022bebbbccd35464b`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
-- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `a3edada80cd538f442d28b8aca0f94ae7abcd6cf52d3490d448db0e1cdec91c8`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `1f7205d9e26ca45a8c15aa44866ac07e33dac5393655c839138c38dc78657ac2`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
