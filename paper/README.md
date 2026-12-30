@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic 100% zero-float exact verification script for lehmer-mahler-measure. | Sections 2, 3 | 7 s |
+| `paper/compute.py` | Hermetic 100% zero-float exact verification script for lehmer-mahler-measure. | Sections 2, 3 | 6 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -26,7 +26,7 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-30-v9 of the paper.
+These files belong to the edition 2026-12-30-v10 of the paper.
 
 ## Checksums
 
@@ -35,4 +35,4 @@ These files belong to the edition 2026-12-30-v9 of the paper.
 - `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `963880c225f75fbd93a29970ef6b3dc32634f5487ea66e244ce02f6c14570aea`; of this copy: `fe56ef16cd80c5d467fe1df3309f74abf35de781570d88594a4bd1c002ec5898`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b07681b69d5d2cf4fb298f61d2677c88b93e3b60675424b8b03eaf9c592cd5ac`; of this copy: `9d1458d0cc5b6d0cf5d427a5b6b5adc0ea527ab159d6fa3022bebbbccd35464b`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
-- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `a9e498ec94c6214898ffb25583a44d075a04c70614dae12f02312a2a99a1e9f6`; of this copy: `fe56ef16cd80c5d467fe1df3309f74abf35de781570d88594a4bd1c002ec5898`.
+- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `e34c648491cdf0cc92153c5d6545cfa35dc35957951ee163f99b71e2f11d5ef7`; of this copy: `fe56ef16cd80c5d467fe1df3309f74abf35de781570d88594a4bd1c002ec5898`.
