@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic 100% zero-float exact verification script for lehmer-mahler-measure. | Sections 2, 3 | 6 s |
+| `paper/compute.py` | Hermetic 100% zero-float exact verification script for lehmer-mahler-measure. | Sections 2, 3 | 7 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -15,19 +15,24 @@ Programs may also serve as cross-checks. A cross-check repeats a result establis
 | --- | --- | --- |
 | Primitive zero-float scans find 0 cases in (1, theta_0) across 5,696 monic H=1 (d<=18) and 83,328 monic \|a_0\|=1 inner-H=2 (d<=30) quadrinomials and 1,592 \|c\| in {2,3}, 2m<=50 two-blocks (with two d=4, c=+2 M=1 cases), and 0 cases in (1, Omega_0) across 1,956 monic H=1 reciprocal (2m<=80) and 140,209 Newman (d<=45) pentanomials. | The full claim relies on a certificate. Theorem 23 (proved unconditionally in Lean 4) for the implemented fast filter 64 q^2 >= 125 P(4) (selecting 228,232 of the 228,332 q=(sigma\*P-P\*)(4)!=0 entries: 5,496 H=1 quads, 82,718 inner-H=2 quads, 140,018 Newman pents), plus deterministic zero-float checks in bundled compute.py on the remaining 4,549 entries (4,325 Graeffe coefficient bounds, 217 complete cyclotomic factorizations, 5 exact L_10(+-x) matches after factor removal, and 2 exact Mahler-measure interval certifications; Tables 1-2). | `paper/compute.py` |
 
+The paper lists these external checks.
+
+- `paper/compute.py` checks the hypothesis Exhaustive primitive integer-arithmetic scans across 232,781 candidates (5,696 H=1 d<=18 and 83,328 inner-H=2 d<=30 quadrinomials; 1,592 two-blocks \|c\| in {2,3}, 2m<=50; 1,956 monic H=1 reciprocal 2m<=80 and 140,209 Newman d<=45 pentanomials): the implemented test 64 q^2 >= 125 P(4) selects 228,232 of the 228,332 entries with q=(sigma\*P-P\*)(4)!=0 (5,496 H=1 quads, 82,718 inner-H=2 quads, 140,018 Newman pents), pruning them under unconditional Theorem 23; the remaining 4,549 entries are resolved deterministically without floats via 4,325 Graeffe coefficient bounds, 217 complete cyclotomic factorizations, 5 exact L_10(+-x) matches after cyclotomic factor removal, and 2 exact Mahler-measure interval certifications.
+
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-29-v8 of the paper.
+These files belong to the edition 2026-12-30-v9 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `912aae180ac0ee351a0cb6ac2c96e7aaf3e313d5efc64234ca2786a70129a331`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `963880c225f75fbd93a29970ef6b3dc32634f5487ea66e244ce02f6c14570aea`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b07681b69d5d2cf4fb298f61d2677c88b93e3b60675424b8b03eaf9c592cd5ac`; of this copy: `9d1458d0cc5b6d0cf5d427a5b6b5adc0ea527ab159d6fa3022bebbbccd35464b`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
-- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `1f7205d9e26ca45a8c15aa44866ac07e33dac5393655c839138c38dc78657ac2`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `a9e498ec94c6214898ffb25583a44d075a04c70614dae12f02312a2a99a1e9f6`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.

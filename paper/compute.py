@@ -6,7 +6,9 @@ Reproduces all exact Mahler-measure computations over Z[x] and Q:
   2. Prong 1: Quadrinomial sweeps (H=1 d<=18; H=2 d<=30) & k=5 sharpness
      (reciprocal H=1 pentanomials 2m<=80; Newman {0,1} pentanomials d<=45).
   3. Prong 2: Height-1 mod-8 Salem census (d in {8, 12, 16}) and two-block
-     family bounds (|c| >= 4 lower bounds; |c| in {2, 3} sweep 2m <= 50).
+     sweep for |c| in {2, 3}, 1 <= a < m, gcd(a, m) = 1, 2m <= 50 and
+     both signs of epsilon. Mod8SalemAndTwoBlock.lean proves the general
+     two-block lower bound for |c| >= 4.
   4. Prong 3: Universal continuous Farkas dual at d = 12 (phi(n) <= 8),
      single-copy (N=1) rational dual upper bounds (d = 8, 16, 20, 26, 50),
      and exact degree-8 SOS identity & mod-8 barrier crossing.
