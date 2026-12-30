@@ -29,8 +29,8 @@ coupled mod-8 Salem congruences, all-degree two-block reciprocal bounds, univers
   (`mahlerMeasure_expand`), unconditional unit-circle self-inversiveness
   (`recipPoly_eq_constCoeff_mul_of_mahler_eq_one`, zero Kronecker hypothesis), plastic
   (`theta0`) and Lehmer (`omega0`, `lehmerTracePoly`) constants with unconditional exact
-  rational root brackets, and the statement `SmythHypothesis` of Smyth's 1971 theorem
-  (proved in `LehmerMahler.Smyth` as `smyth_theorem`) with zero custom axioms.
+  rational root brackets (while `SmythHypothesis` is defined in `LehmerMahler.Defs` and
+  proved in `LehmerMahler.Smyth` as `smyth_theorem`, with zero custom axioms).
 - `LehmerMahler.SparsityAndPrefilter`: All-degree arbitrary-height `k ≤ 3` sparsity barrier
   (Theorem 1A, conditional on `SmythHypothesis`), unconditional unit-outer equal-inner
   quadrinomial factorization and `SmythHypothesis`-conditional height-1 barrier (Theorem 1B),

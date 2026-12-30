@@ -28,8 +28,8 @@ Foundational pure-kernel infrastructure for Mahler-measure and Salem polynomial 
   (`omega0`), its trace polynomial `Q_{L_10}`, unconditional exact root-structure and
   rational brackets `2026417/1000000 < omega0 + omega0⁻¹ < 2026418/1000000` and
   `1176280/1000000 < omega0 < 1176281/1000000 < 6/5 < 1324717/1000000 < theta0 < 1324718/1000000`.
-- Explicit classical external-theorem hypothesis `SmythHypothesis` (Smyth 1971) with zero
-  custom axioms.
+- Re-exports `SmythHypothesis` (Smyth 1971) from `LehmerMahler.Defs`; `LehmerMahler.Smyth`
+  proves it as `smyth_theorem` with zero custom axioms.
 
 Generated and checked by AI systems.
 -/
@@ -1609,7 +1609,7 @@ theorem six_fifths_lt_theta0 : (6 : ℝ) / 5 < theta0 := by
   have := theta0_gt_lo
   linarith
 
-/-! ## Classical External Hypothesis (Zero Custom Axioms), Unit-Circle Reciprocity, & UFD Helpers -/
+/-! ## Unit-Circle Reciprocity and Irreducible Factor Extraction -/
 
 /-- Unconditional complex-conjugation proof (no Kronecker hypothesis needed): every monic
 integer polynomial `P` with `P(0) ≠ 0` and `M(P) = 1` has all complex roots on the unit circle

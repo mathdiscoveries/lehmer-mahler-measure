@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse",
+  "title": "Lehmer Mahler Measure: Mod-8 Salem Law & d=12 LP Collapse",
   "description": "Pure-kernel Lean 4 formalization with Mathlib (lehmer-mahler-measure; 65 compared theorems: 60 with no SmythHypothesis hypothesis, including a proof of Smyth's 1971 theorem, and 5 that keep SmythHypothesis as an explicit hypothesis discharged by that proof). Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 65 intentional Palomar Comparator sorry placeholders (Palomar Comparator checks Solution.lean against Challenge.lean after submission). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/lehmer-mahler-measure",
   "upload_type": "software",
   "access_right": "open",
@@ -120,6 +120,41 @@
       "identifier": "https://doi.org/10.1216/RMJ-2014-44-1-113",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1912.12545",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.11486",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.20468",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.37886",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.35409",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.30277",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.33631",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

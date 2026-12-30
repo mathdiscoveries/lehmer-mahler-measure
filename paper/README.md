@@ -32,7 +32,7 @@ These files belong to the edition 2026-12-30-v9 of the paper.
 
 `SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `963880c225f75fbd93a29970ef6b3dc32634f5487ea66e244ce02f6c14570aea`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `inputs/lean/receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `963880c225f75fbd93a29970ef6b3dc32634f5487ea66e244ce02f6c14570aea`; of this copy: `fe56ef16cd80c5d467fe1df3309f74abf35de781570d88594a4bd1c002ec5898`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `b07681b69d5d2cf4fb298f61d2677c88b93e3b60675424b8b03eaf9c592cd5ac`; of this copy: `9d1458d0cc5b6d0cf5d427a5b6b5adc0ea527ab159d6fa3022bebbbccd35464b`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
-- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `a9e498ec94c6214898ffb25583a44d075a04c70614dae12f02312a2a99a1e9f6`; of this copy: `9e96520887b21c858947b20ac9d7a0e2b4ae365dda3283192af18aa518c8937e`.
+- `receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `a9e498ec94c6214898ffb25583a44d075a04c70614dae12f02312a2a99a1e9f6`; of this copy: `fe56ef16cd80c5d467fe1df3309f74abf35de781570d88594a4bd1c002ec5898`.

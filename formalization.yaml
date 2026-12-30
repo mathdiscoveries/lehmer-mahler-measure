@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Lehmer Mahler Measure and Salem Polynomial Theory: Sparsity Barriers, Coupled Mod-8 Salem Congruences, Degree-8 Salem Crossing, and Universal d = 12 Continuous-LP Collapse"
-  description: "For nonzero integer or complex polynomials, substituting x^g (g>=1) preserves Mahler measure. Monic integer P with P(0)!=0 and M(P)=1 satisfies P*=P(0)P unconditionally. Smyth's 1971 theorem is proved: irreducible integer P with P(0)!=0 and P*!=±P has M(P)>=theta_0. Hence arbitrary-height trinomials and monic height-1 quadrinomials satisfy M=1 or M>=theta_0, and monic P with P(0)=sigma in {-1,1} and M<theta_0 gives P*=sigma P. Four pentanomials attain Omega_0. Monic self-reciprocal R of degree 2r>=4 with M(R)<1324718/10^6 gives |R(4)|>47089/625>75. Normalized even-degree Salem traces with |Q(±2)|=2, Q(0)!=0 give 4 | Q(0) and |Q(2)Q(-2)Q(0)^2|>=64. Two-block polynomials (1<=a<m, ε=±1, |c|>=4) satisfy M>=(|c|+sqrt(c^2-16))/2>=2. Nonempty finite nonconstant trace families admit theta-excision impossibility. Degree-12 continuous cyclotomic LPs collapse on every nonempty finite positive order set, with an explicit degree-12 N=12 certificate at B=8; five separate single-copy N=1 certificates apply at degrees 8, 16, 20, 26, and 50 for B = 1, 2, 4, 6, and 8, respectively. Signed/reflected normalized degree-8 Salems and integer polynomials with |lc|>=2 satisfy M>6/5>Omega_0. https://mathdiscoveries.org/results/lehmer-mahler-measure"
+  name: "Lehmer Mahler Measure: Mod-8 Salem Law & d=12 LP Collapse"
+  description: "For nonzero integer or complex polynomials, substituting x^g (g>=1) preserves Mahler measure. Monic integer P with P(0)!=0 and M(P)=1 satisfies P*=P(0)P unconditionally. Smyth's 1971 theorem is proved: irreducible integer P with P(0)!=0 and P*!=±P has M(P)>=theta_0. Hence arbitrary-height trinomials and monic height-1 quadrinomials satisfy M=1 or M>=theta_0, and monic P with P(0)=sigma in {-1,1} and M<theta_0 gives P*=sigma P. Four known pentanomials attain Omega_0. Monic self-reciprocal R of degree 2r>=4 with M(R)<1324718/10^6 gives |R(4)|>47089/625>75. Normalized even-degree Salem traces with |Q(±2)|=2, Q(0)!=0 give 4 | Q(0) and |Q(2)Q(-2)Q(0)^2|>=64. Two-block polynomials (1<=a<m, ε=±1, |c|>=4) satisfy M>=(|c|+sqrt(c^2-16))/2>=2. Nonempty finite nonconstant trace families admit theta-excision impossibility. Degree-12 continuous cyclotomic LPs collapse on every nonempty finite positive order set, with an explicit degree-12 N=12 certificate at B=8; five separate single-copy N=1 certificates apply at degrees 8, 16, 20, 26, and 50 for B = 1, 2, 4, 6, and 8, respectively. Signed/reflected normalized degree-8 Salems and integer polynomials with |lc|>=2 satisfy M>6/5>Omega_0. https://mathdiscoveries.org/results/lehmer-mahler-measure"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["11R06", "11C08", "12D10"]
 
 sources:
-  - title: "Lehmer Mahler Measure and Salem Polynomials: Sparsity Barriers, Mod-8 Congruences, and Continuous-LP Collapse"
+  - title: "Lehmer Mahler Measure: Mod-8 Salem Law & d=12 LP Collapse"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25026218"
@@ -39,9 +39,9 @@ sources:
     id: "doi:10.1112/blms/3.2.169"
     type: paper
     location: "https://doi.org/10.1112/blms/3.2.169"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1 (prior published result; no priority claimed). Proved from first principles in this package's smyth_theorem : SmythHypothesis (every irreducible integer polynomial P with P(0) != 0 that is neither P* nor -P* satisfies M(P) >= theta_0) without porting the journal proof: the 1971 article itself was not read, and the cited statement and the outline of its method were taken from Smyth's 2008 survey listed below. The five compared theorems that take SmythHypothesis as an explicit hypothesis are kept unchanged, and each is restated without that hypothesis."
+    note: "Bull. London Math. Soc. 3 (1971), no. 2, 169-175, Theorem 1 (prior published result; no priority claimed), as quoted in P. M. Voutier, Section 1.1 (arXiv:2612.35409v1, p. 2, listed below), and in C. J. Smyth, Section 5.1, inequality (15) of the 2008 survey listed below (arXiv:math/0701397v2, p. 328). The 1971 article itself was not read. The survey states the bound for nonreciprocal algebraic integers, and Voutier states it for irreducible polynomials P of positive degree with P(0) != 0 and P != P*, -P*. Neither gives a theorem number. This package's smyth_theorem : SmythHypothesis (every irreducible integer polynomial P with P(0) != 0 that is neither P* nor -P* satisfies M(P) >= theta_0) adapts the method outlined in the survey, which expands P(0)P(z)/(z^d P(1/z)) as a power series with integer coefficients. Where the outline uses two holomorphic functions bounded by 1 on the unit disc, the Lean proof uses formal power series and finite coefficient sums. The five compared theorems that take SmythHypothesis as an explicit hypothesis are kept unchanged, and each is restated without that hypothesis."
   - title: "On the Irreducibility of Certain Trinomials and Quadrinomials"
     authors:
       - "Wilhelm Ljunggren"
@@ -50,7 +50,7 @@ sources:
     location: "https://doi.org/10.7146/math.scand.a-10593"
     relationship: background
     author_endorsement: not-contacted
-    note: "Math. Scand. 8 (1960), 65-70. Prior work on factorization and irreducibility of sparse height-1 polynomials (bibliographic metadata checked via Crossref). This package's trinomial and quadrinomial theorems give the factorizations and the Mahler-measure bounds proved here, which rest on Smyth's theorem."
+    note: "Math. Scand. 8 (1960), 65-70. Prior work on factorization and irreducibility of sparse height-1 polynomials (bibliographic metadata checked via Crossref). Smyth's bound forces signed reciprocity below theta_0 for monic polynomials with unit constant term. Power substitution then reduces trinomials to quadratics, and monic height-1 quadrinomials split into binomials."
   - title: "The Factorization of Certain Quadrinomials"
     authors:
       - "W. H. Mills"
@@ -69,7 +69,7 @@ sources:
     location: "https://doi.org/10.1016/S0021-8693(02)00552-5"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "J. Algebra 257 (2002), no. 2, 265-290, Proposition 3.3 (prior published result; no priority claimed). Restated in trace form and proved from first principles in this package's salem_even_gross_mcmullen (|Q(2)Q(-2)| >= 3 at d = 0 mod 4) without porting the journal proof (bibliographic metadata and cited statement verified; full journal proof not read), and extended by the coupled mod-8 second branch salem_even_mod8_second_branch."
+    note: "J. Algebra 257 (2002), no. 2, 265-290. For the Salem endpoint obstruction, see Proposition 3.3 and its proof, checked on pp. 9–10 of the author's full text. The package derives the endpoint sum and product bounds for normalized even-degree Salem traces directly from the mod-4 congruence in salem_even_gross_mcmullen. The second branch uses the coupled mod-8 congruence."
   - title: "Minimal Mahler Measures"
     authors:
       - "Michael J. Mossinghoff"
@@ -78,9 +78,9 @@ sources:
     id: "doi:10.1080/10586458.2008.10128872"
     type: paper
     location: "https://doi.org/10.1080/10586458.2008.10128872"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Experimental Mathematics 17 (2008), no. 4, 451-458. Exhaustive small-Mahler frontier using non-cyclotomic auxiliary polynomials (together with the smaller even-degree normalized minima ~ 2.618034 at degree 2, ~ 1.722084 at degree 4, and ~ 1.401268 at degree 6, giving the classical minimum ~ 1.280638 > 6/5 across the entire IsNormalizedSalemPoly · 4 domain, both irreducible and reducible), contrasting with the pure cyclotomic LP collapse proved in Theorem 3B and contextualizing Theorem 3C's direct SOS crossing M(P) > 6/5 > Omega_0 over IsNormalizedSalemPoly · 4."
+    note: "Experimental Mathematics 17 (2008), no. 4, 451-458, as quoted in Y. Chervonyi, S. Gukov and T. Luong, Table 1 (arXiv:2610.30277v2, p. 5). The 2008 article itself was not read. The table gives its result as the exhaustive bound M(P) >= M(L), about 1.17628, for non-cyclotomic integer polynomials of degree d <= 55 (even d <= 54). deg8_salem_mahlerMeasure_gt_six_fifths (Theorem 3C) independently proves the degree-8 Salem case, in the form M(P) > 6/5 and M(P) > Omega_0 (with Omega_0 < 6/5 by omega0_lt_six_fifths) for every normalized degree-8 Salem polynomial (IsNormalizedSalemPoly P 4, reducible ones included), by a sum-of-squares identity and a mod-4 congruence and without a search. The classical degree-8 Salem minimum of about 1.280638 is larger and is not formalized here."
   - title: "On a question of Lehmer and the number of irreducible factors of a polynomial"
     authors:
       - "E. Dobrowolski"
@@ -146,9 +146,9 @@ sources:
     id: "doi:10.1017/cbo9780511721274.021"
     type: paper
     location: "https://doi.org/10.1017/cbo9780511721274.021"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "In Number Theory and Polynomials, LMS Lecture Note Ser. 352, Cambridge Univ. Press (2008), 322-349 (bibliographic metadata checked via Crossref; the passage on Smyth's 1971 theorem was read in the arXiv version arXiv:math/0701397v2). Standard survey of Kronecker's theorem, Salem numbers, resultant methods, and Lehmer's problem; source of the statement of Smyth's 1971 theorem and of the outline of its method used for smyth_theorem."
+    note: "In Number Theory and Polynomials, LMS Lecture Note Ser. 352, Cambridge Univ. Press (2008), 322-349 (bibliographic metadata checked via Crossref; the passage on Smyth's 1971 theorem was read in the arXiv version arXiv:math/0701397v2). Standard survey of Kronecker's theorem, Salem numbers, resultant methods, and Lehmer's problem; source of the statement of Smyth's 1971 theorem (Section 5.1, inequality (15), p. 328 of the arXiv version) and of the outline of its method, which smyth_theorem adapts to formal power series and finite coefficient sums."
   - title: "A proof of the Schinzel-Zassenhaus conjecture on polynomials"
     authors:
       - "V. Dimitrov"
@@ -165,9 +165,9 @@ sources:
     id: "doi:10.4153/s0008439524000900"
     type: paper
     location: "https://doi.org/10.4153/s0008439524000900"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Canad. Math. Bull. 68 (2025), 603-619 (bibliographic metadata checked via Crossref; paywalled full text not read). Recent bounds linking Mahler measure to house and polynomial shortness/sparsity."
+    note: "Canad. Math. Bull. 68 (2025), 603-619. Open access under CC BY 4.0; Remark 2.1 and Table 1 were checked on pp. 605 and 609–610 of the full text. Table 1 lists z^12+z^7-z^6+z^5+1 and z^14+z^11+z^7+z^3+1 with Mahler measure 1.17628082, and the text on p. 609 adds the two polynomials obtained by changing the sign of z. prop1C_pentanomial_omega0_witnesses (Proposition 1C) formalizes these four length-5 examples of Table 1 and verifies their cyclotomic factorizations, Mahler measure Omega_0, five-term supports and coefficient bounds. The paper also says that no other primitive monic reciprocal polynomial of length 5 has this measure, which is not formalized here. For the factors of the two sign-changed forms, see the related work of McKee and Smyth, Short Salem polynomials (arXiv:2605.19013)."
   - title: "Algorithmic aspects of Newman polynomials and their divisors"
     authors:
       - "M. Idris"
@@ -177,7 +177,7 @@ sources:
     location: "https://arxiv.org/abs/2601.11486"
     relationship: background
     author_endorsement: not-contacted
-    note: "arXiv:2601.11486 (2026; title and complete abstract verified via arXiv API). Newman multiples of L_10(-x)^2 and non-divisibility upper bounds versus our minimal 5-term Newman pentanomial witness N_{14,5}(x)."
+    note: "arXiv:2601.11486 (2026; title and complete abstract verified via arXiv API). Newman multiples of L_10(-x)^2 and non-divisibility upper bounds related to the known five-term Newman polynomial N_{14,5}(x)."
   - title: "Finding New Limit Points of Mahler Measure by Methods of Missing Data Restoration"
     authors:
       - "J.-M. Sac-Epee"
@@ -199,6 +199,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "arXiv:2609.37886 (2026; title and complete abstract verified via arXiv API). Sharp threshold M(x+y+1) for non-reciprocal height-1 trinomials, distinct from our unified arbitrary-height M >= theta_0 barrier."
+  - title: "On Boyd's conjecture and the spectrum of the Mahler measure for non-reciprocal polynomials"
+    authors:
+      - "P. M. Voutier"
+    id: "arXiv:2612.35409"
+    type: paper
+    location: "https://arxiv.org/abs/2612.35409"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "arXiv:2612.35409 (2026). Section 1.1 (p. 2), read in version 1, states Smyth's 1971 theorem in the form that smyth_theorem proves: M(P) >= M(z^3 - z - 1) = theta_0 for every irreducible P in Z[z] of positive degree with P(0) != 0 and P != P*, -P*. The paper is listed for this statement alone. The method of smyth_theorem comes from Smyth's 2008 survey, and the paper's own theorems on Mahler measures below 1.3956 are not used or formalized here."
   - title: "Breaking the high-degree barrier in Lehmer's problem with a human-AI discovery loop"
     authors:
       - "Y. Chervonyi"
@@ -273,23 +282,23 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud build worker"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Of the 65 compared theorems (covering all 10 structural theorem families and Smyth's 1971 theorem, including all five single-copy N = 1 cyclotomic LP certificates at degrees 8, 16, 20, 26, and 50 for B in {1, 2, 4, 6, 8}), 60 carry no SmythHypothesis hypothesis (including unconditional unit-circle self-inversiveness for monic P with P(0) != 0 and M(P) = 1 without Kronecker's theorem, Smyth's 1971 theorem itself as smyth_theorem : SmythHypothesis, and the five _unconditional restatements), and 5 (trinomial_mahlerMeasure_barrier, quadrinomial_equal_inner_barrier, quadrinomial_height1_barrier, self_inversive_below_theta0, prefilter_gcd_sound) keep Smyth's 1971 theorem as the explicit Prop hypothesis SmythHypothesis for backward compatibility, with zero custom axioms; smyth_theorem discharges that hypothesis, so no compared theorem depends on an unproved literature hypothesis. smyth_theorem is stated for irreducible integer polynomials, as in SmythHypothesis, although its Lean proof does not use irreducibility. Five grouped finite bounded polynomial sweeps (grouped as in BARRIERS.md: (1) a paired monic unit-constant coprime-exponent quadrinomial sweep covering 83,328 height-2 and 5,696 height-1 polynomials, (2) 1,956 monic constant-1 reciprocal pentanomials, (3) 140,209 monic constant-1 Newman pentanomials, (4) 165 canonical height-1 Salems, and (5) 1,592 coprime two-block |c| in {2, 3} polynomials) were executed externally in zero-float Python on the companion archive and are not shipped or re-executed inside this standalone Lean package."
+  divergences: "Of the 65 compared theorems (covering all 10 structural theorem families and Smyth's 1971 theorem, including all five single-copy N = 1 cyclotomic LP certificates at degrees 8, 16, 20, 26, and 50 for B in {1, 2, 4, 6, 8}), 60 carry no SmythHypothesis hypothesis (including unconditional unit-circle self-inversiveness for monic P with P(0) != 0 and M(P) = 1 without Kronecker's theorem, Smyth's 1971 theorem itself as smyth_theorem : SmythHypothesis, and the five _unconditional restatements), and 5 (trinomial_mahlerMeasure_barrier, quadrinomial_equal_inner_barrier, quadrinomial_height1_barrier, self_inversive_below_theta0, prefilter_gcd_sound) keep Smyth's 1971 theorem as the explicit Prop hypothesis SmythHypothesis for backward compatibility, with zero custom axioms; smyth_theorem discharges that hypothesis, so no compared theorem depends on an unproved literature hypothesis. smyth_theorem is stated for irreducible integer polynomials, as in SmythHypothesis, although its Lean proof does not use irreducibility. Five grouped finite bounded polynomial sweeps (grouped as in BARRIERS.md: (1) a paired monic unit-constant coprime-exponent quadrinomial sweep covering 83,328 height-2 and 5,696 height-1 polynomials, (2) 1,956 monic constant-1 reciprocal pentanomials, (3) 140,209 monic constant-1 Newman pentanomials, (4) 165 canonical height-1 Salems, and (5) 1,592 coprime two-block |c| in {2, 3} polynomials) run outside Lean in zero-float Python. The bundled program https://github.com/mathdiscoveries/lehmer-mahler-measure/blob/main/paper/compute.py runs all five, and https://github.com/mathdiscoveries/lehmer-mahler-measure/blob/main/paper/numbers.json records their results. The sweeps supply no premises to the 65 compared theorems, and Lean does not re-execute them."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via LehmerMahler/Verify.lean (299 explicitly queried declarations across the seven core library modules) and separately via LehmerMahler/Sanity.lean (120 public sanity theorems): Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 65 intentional Palomar Comparator sorry placeholders. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped all 65 formal Lean theorem statements against their informal mathematical statements; the pinned LehmerMahler/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs across all 65 statements (0 unproved external hypotheses). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via LehmerMahler/Verify.lean (299 explicitly queried declarations across the seven core library modules) and separately via LehmerMahler/Sanity.lean (120 public theorems comprising 48 witnesses, 36 affirmative tests and 36 negative tests): Solution.lean and the audited LehmerMahler library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 65 intentional Palomar Comparator sorry placeholders. Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped all 65 formal Lean theorem statements against their informal mathematical statements; the pinned LehmerMahler/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs across all 65 statements (0 unproved external hypotheses). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LehmerMahler"
@@ -347,13 +356,13 @@ alignment:
     - name: "prefilter_gcd_sound"
       informal: "Lemma 1.2(2): given `SmythHypothesis`, every monic `P` with `P(0) = σ ∈ {±1}` and `M(P) < θ₀` satisfies `Q = 0` for `Q = σ P - P*` (equivalently `σ P = P*`, which directly implies the weaker base-4 GCD check `Q(4) = 0`)."
     - name: "prop1C_pentanomial_omega0_witnesses"
-      informal: "Proposition 1C: the four named height-1 / Newman `{0, 1}` pentanomial witnesses (`pentaDeg12A`, `pentaDeg12B`, `pentaDeg14Neg`, `pentaNewmanDeg14`) satisfy exact cyclotomic factorizations into `L_10(±x)`, exact Mahler measure `Ω₀`, 5-term supports, and coefficient bounds."
+      informal: "Proposition 1C: the four known height-1 / Newman `{0, 1}` pentanomial witnesses (`pentaDeg12A`, `pentaDeg12B`, `pentaDeg14Neg`, `pentaNewmanDeg14`) satisfy exact cyclotomic factorizations into `L_10(±x)`, exact Mahler measure `Ω₀`, 5-term supports, and coefficient bounds."
     - name: "trace_eval_two_sub_neg_two_mod_four"
       informal: "Theorem 2A(1a): universal mod-4 congruence `4 ∣ Q(2) - Q(-2)` for every `Q ∈ ℤ[t]`."
     - name: "trace_eval_two_add_neg_two_sub_two_zero_mod_eight"
       informal: "Theorem 2A(1b): universal coupled mod-8 congruence `8 ∣ Q(2) + Q(-2) - 2 Q(0)` for every `Q ∈ ℤ[t]`."
     - name: "salem_even_gross_mcmullen"
-      informal: "Theorem 2A(2a) (Gross-McMullen 2002, Prop. 3.3): every normalized Salem trace polynomial `Q` of even degree `2s ≥ 2` satisfies `|Q(2)| + |Q(-2)| ≥ 4` and `|Q(2) Q(-2)| ≥ 3`."
+      informal: "Theorem 2A(2a) gives the endpoint bounds from the mod-4 congruence. Every normalized Salem trace polynomial `Q` of even degree `2s ≥ 2` satisfies `|Q(2)| + |Q(-2)| ≥ 4` and `|Q(2) Q(-2)| ≥ 3`."
     - name: "salem_even_mod8_second_branch"
       informal: "Theorem 2A(2b) (coupled mod-8 second branch): for every normalized Salem trace polynomial `Q` of even degree `2s ≥ 2`, when `|Q(2)| = |Q(-2)| = 2` and `Q(0) ≠ 0`, necessarily `Q(2) = -2`, `Q(-2) = 2`, `4 ∣ Q(0)`, `|Q(0)| ≥ 4`, and `|Q(2) Q(-2) Q(0)^2| ≥ 64`."
     - name: "salemPoly_mod8_dichotomy"
